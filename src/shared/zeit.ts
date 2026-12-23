@@ -69,3 +69,10 @@ export const uhrzeit = (zeitpunkt: number) =>
 
 export const tagUndZeit = (zeitpunkt: number) =>
   `${new Intl.DateTimeFormat('de-AT', { timeZone: ZEITZONE, weekday: 'short', day: 'numeric', month: 'numeric' }).format(zeitpunkt)}, ${uhrzeit(zeitpunkt)}`
+
+/** Zeitangabe für Menschen: heute nur die Uhrzeit, sonst „morgen, 08:40“ oder mit Datum. */
+export function wann(zeitpunkt: number, jetzt: number): string {
+  const tag = (t: number) => { const w = wandzeit(t); return Date.UTC(w.jahr, w.monat - 1, w.tag) / 86_400_000 }
+  const abstand = tag(zeitpunkt) - tag(jetzt)
+  return abstand === 0 ? uhrzeit(zeitpunkt) : abstand === 1 ? `morgen, ${uhrzeit(zeitpunkt)}` : tagUndZeit(zeitpunkt)
+}

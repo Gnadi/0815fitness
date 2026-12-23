@@ -36,7 +36,34 @@ Browser den Standort nur melden, solange die Seite sichtbar ist.
 
 **Leitsatz: „Unser Taxiunternehmen als App“, kein Marktplatz.** Jedes Unternehmen hat `name.<domain>` mit QR-Karte für seine Kunden.
 
-Drei Dinge unterscheiden es von einem Uber-Nachbau:
+### Der Ansatz: das Licht
+
+**Kein Auto suchen. Eine Zusage bekommen.** Der Bildschirm ist das Dachschild: Er leuchtet, wenn jemand frei ist, geht mit der
+Bestellung aus und füllt sich wieder, während das Auto näher kommt.
+
+- **Warum das passt:** So arbeitet das echte Schild. Nach § 15 Abs. 4 der Oö. Taxi-Betriebsordnung heißt beleuchtet „frei“ und dunkel „bestellt oder besetzt“;
+  kurz vor der Ankunft darf es wieder an sein (gelesen in der Fassung vom 24.1.2023, vor öffentlicher Verwendung die aktuelle im RIS prüfen).
+- **Warum keine Karte im Mittelpunkt:** Wir fanden keinen Beleg, dass das fahrende Auto auf der Karte die gefühlte Wartezeit senkt. Eingehaltene, enge
+  Zeitangaben helfen. Von zehn geprüften Taxi-Seiten zeigte keine, ob gerade jemand frei ist.
+- **Der Gegner heißt „Ich ruf halt an“, nicht Uber.** Deshalb: zuerst der Abholort, eigene letzte Fahrten oben, Telefonnummer immer sichtbar.
+- **Die weiße Karte ist die Zusage.** Sie erscheint erst, wenn ein Mensch angenommen hat.
+- **Die Autofarbe gehört dem Unternehmen, das Licht ist für alle gleich.**
+
+Geprüft und verworfen: Bestellen per Sprache (am iPhone unzuverlässig, am Android nicht lokal), Abfahrtstafel (die Zeilen mit Ziel und Preis
+blieben), Zeitband (daraus wurde „Dort sein um“), Türklingel (daraus wurde der QR-Code, der den Abholort kennt), Bestellung als ausfüllbarer Satz.
+
+**Noch offen, weil nur am Computer ausprobiert:**
+
+- Mit fünf Menschen über 65 testen: Verstehen sie den Unterschied zwischen „Gesendet“ und „Fix“? Was denken sie bei „Licht aus“?
+- Gelb und das gedämpfte Nachtlicht auf echten Handys prüfen, in der Sonne und im Dunkeln.
+- „Frei“ braucht ein frisches Lebenszeichen vom Fahrerhandy. Fehlt es, steht dort „Bitte ruf an“ statt „Frei“.
+- Das Licht darf bei Verspätung nicht sinken. Stattdessen steht dort in Worten „3 Minuten später als gedacht“.
+- Abfragen der Wartezeit je Gerät begrenzen. Sonst ließe sich ein stehender Fahrer mit vielen Abholorten trotz 5-Minuten-Stufen einkreisen.
+- Echte Ortung: Knöpfe erst nach 10 s Stillstand freigeben, nicht an jeder Ampel.
+- „Dort sein um“ rechnet ohne Verkehrslage und mit 10 min Reserve. Der Anwalt soll prüfen, dass das nicht als Garantie gelesen wird.
+
+### Was sonst anders ist
+
 1. **Ehrlicher Status:** frei / besetzt, wieder frei ca. 14:50 / Pause / Feierabend. Nie eine Sackgasse: immer Anrufen oder Vorbestellen.
 2. **Fixpreis vor der Bestellung**, geprüft gegen die Preisregel des Gebiets.
 3. **Vorbestellung gleichwertig zur Sofortfahrt** (Flughafen, Arzt, Bahnhof).
@@ -122,7 +149,7 @@ Realtime Database
   zufällige Schlüssel: *Ansicht* für den Fahrgast, *Aktion* für Storno und Bestätigung, *Teilen* für Angehörige, einzeln widerrufbar.
   Sie stehen im Link hinter `#`, landen also nicht in Server-Protokollen. Nach der Fahrt zeigt der Link nur eine Zusammenfassung ohne Adressen.
 - **Der Standort des Fahrers ist geschützt.** Sichtbar wird er erst, wenn der Fahrer zu diesem Fahrgast losfährt. Vorher gibt es
-  nur grobe Wartezeiten in 5-Minuten-Stufen, sonst könnte man ihn mit mehreren Testadressen einkreisen. Rund um seine Wohnadresse steht nie ein Punkt auf der Karte.
+  nur grobe Wartezeiten in 5-Minuten-Stufen, sonst könnte man ihn mit mehreren Testadressen einkreisen. „Wieder frei um“ hängt gar nicht vom Abholort ab. Rund um seine Wohnadresse steht nie ein Punkt auf der Karte.
 - **Eine Schnittstelle für Positionen** (`/ortung`) für Browser und Fahrer-App. Punkte außerhalb der Schicht oder nach Fahrtende werden verworfen, es gibt kein Bewegungsarchiv.
 - **`fahrerId` und `fahrzeugId` getrennt:** Fahrer wechseln das Auto.
 - **Tarif als Regel je Gebiet:** Preisband (Wien ±20 %), Mindestentgelt (Linz, Graz, Innsbruck), frei (OÖ ohne Tarifgebiet).

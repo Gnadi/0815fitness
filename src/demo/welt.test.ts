@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ANTWORTFRIST } from '../shared/fahrt'
-import { aktiveFahrt, anfragenFuer, bestelle, fahrerVon, fahrtVon, handle, lage, neueWelt, rollt, schritt, setzeDienst, telefonfahrt, wartezeit, type Bestellung, type Welt } from './welt'
+import { aktiveFahrt, anfragenFuer, bestelle, fahrerVon, fahrtVon, handle, lage, neueWelt, rollt, schritt, setzeDienst, telefonfahrt, wartezeit, wiederFreiUm, type Bestellung, type Welt } from './welt'
 import { ORTE, route } from './karte-daten'
 
 const START = Date.parse('2026-11-24T09:00:00Z')
@@ -77,6 +77,17 @@ describe('Kollegen', () => {
 describe('Fahrersuche', () => {
   it('fragt nur Wagen mit genug Plätzen', () => {
     expect(fahrtVon(bestelle(neueWelt(START), { ...auftrag, personen: 6 })!, 'F1')!.wartetAuf).toEqual(['bogdan'])
+  })
+  it('verrät mit „wieder frei“ nicht, wohin ein besetzter Wagen fährt', () => {
+    const allein = ['bogdan', 'christa', 'deniz'].reduce((w, id) => setzeDienst(w, id, 'pause'), neueWelt(START))
+    expect(wiederFreiUm(allein)).toBeNull()
+    const zeit = wiederFreiUm(telefonfahrt(allein, 'jku', 'flughafen')!)!
+    expect(zeit).toBeGreaterThan(START)
+    expect(zeit % (15 * 60_000)).toBe(0)
+  })
+  it('fragt niemanden, bei dem gerade jemand eingestiegen ist', () => {
+    const w = bestelle(setzeDienst(neueWelt(START), 'ayla', 'besetzt'), auftrag)!
+    expect(fahrtVon(w, 'F1')!.wartetAuf).not.toContain('ayla')
   })
   it('nimmt keine Sofortbestellung an, wenn niemand frei ist, aber eine Vorbestellung', () => {
     const zu = ['ayla', 'bogdan', 'christa', 'deniz'].reduce((w, id) => setzeDienst(w, id, 'feierabend'), neueWelt(START))

@@ -14,14 +14,22 @@ npm run build     # Typprüfung und Build
 npm run preview   # Build mit denselben Sicherheits-Headern wie auf Vercel
 ```
 
+## Der Ansatz: das Licht
+
+Keine Karte mit Autos, sondern das Dachschild: **Der ganze Bildschirm leuchtet, wenn jemand frei ist.** Nach der Bestellung
+geht das Licht aus, ein Mensch sagt zu, und je näher das Auto kommt, desto höher steigt es wieder. Statt „Wo ist mein Auto?“
+beantwortet taksi „Kommt sicher jemand, und wann?“. Begründung und verworfene Ideen: [docs/PLAN.md](docs/PLAN.md), Abschnitt 2.
+
 ## Was die Demo zeigt
 
 Am Computer stehen Fahrgast und Fahrer nebeneinander, am Handy schaltet man oben um.
 
-- Sofort bestellen, vorbestellen, stornieren, Fixpreis vorab
+- Ziel antippen, Fixpreis sehen, bestellen; oder „Dort sein um“ angeben und die Abholzeit ausrechnen lassen
+- `/demo?ab=hauptplatz` spielt den QR-Code an einer Tür: Der Abholort steht schon fest
+- Name und Autofarbe des Unternehmens auf der Startseite wählen, die Demo übernimmt beides
 - Annehmen, ablehnen mit Grund, spätere Abholung vorschlagen
 - An einen Kollegen oder alle Freien weitergeben; Kollegen handeln von selbst
-- Telefonfahrt eintragen, Status Frei / Pause / Feierabend, Tagesliste
+- Lichtschalter Frei / Pause / Feierabend, Einsteiger und Anrufe eintragen, Tagesliste
 - Knöpfe sind gesperrt, solange das Auto rollt; neue Anfragen melden sich mit Gong und Ansage
 - Der Fahrgast sieht das Auto erst ab der Anfahrt, vorher nur grobe Wartezeiten
 
@@ -33,10 +41,10 @@ Zehn Orte in und um Linz sind wählbar. Preise sind Beispiele; das Linzer Mindes
 |---|---|
 | `src/shared/` | Fahrtablauf, Tarif, Zeit, Fahrersuche. Reines TypeScript, später auch für die Cloud Functions |
 | `src/demo/` | Demo-Welt mit Fahrern und Uhr, beide Ansichten, Orte und Routen |
-| `src/bausteine/` | Karte, Ortsliste, Dachschild |
+| `src/bausteine/` | Großschrift, Zieltafel, Zusagekarte, Ortswahl, Karte, Name und Farbe des Unternehmens |
 | `scripts/demo-daten.mjs` | Lädt die Routen einmalig neu (`npm run demo:daten`) |
 
 Karte: [MapLibre](https://maplibre.org) mit [OpenFreeMap](https://openfreemap.org), Daten © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende.
-Die Routen in `src/demo/routen.json` sind mit [OSRM](https://project-osrm.org) aus OpenStreetMap berechnet (ODbL). Schrift: Overpass (OFL).
+Die Routen in `src/demo/routen.json` sind mit [OSRM](https://project-osrm.org) aus OpenStreetMap berechnet (ODbL). Schriften: Archivo und Atkinson Hyperlegible Next (beide OFL).
 
 Lizenz: [MIT](LICENSE)

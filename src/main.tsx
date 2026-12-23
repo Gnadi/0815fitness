@@ -1,6 +1,7 @@
 import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/overpass/wght.css'
+import '@fontsource-variable/archivo/wdth.css'
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css'
 import './styles.css'
 import { Startseite } from './Startseite'
 

@@ -3,7 +3,7 @@
 import { ANTWORTFRIST, istAktiv, istOffen, wende, type Aktion, type Fahrt } from '../shared/fahrt'
 import { fixpreis, type Preis } from '../shared/tarif'
 import { MINUTE } from '../shared/zeit'
-import type { Dienst } from '../shared/verteilung'
+import { aufViertel, type Dienst } from '../shared/verteilung'
 import { gebietsregel, KOLLEGEN, TARIF } from './betrieb'
 import { lageAuf, ort, route, type Lage } from './karte-daten'
 
@@ -84,10 +84,13 @@ export function wartezeit(w: Welt, startId: string, personen = 1): number | null
   return freie.length ? Math.min(...freie.map((f) => dauerBis(w, f, startId))) : null
 }
 
-/** Wann der nächste besetzte Wagen bei `startId` sein kann, oder null, wenn alle Pause oder Feierabend haben. */
-export function wiederFreiUm(w: Welt, startId: string, personen = 1): number | null {
-  const besetzte = w.fahrer.filter((f) => f.dienst === 'frei' && f.plaetze >= personen && aktiveFahrt(w, f.id))
-  return besetzte.length ? w.uhr + Math.min(...besetzte.map((f) => dauerBis(w, f, startId))) : null
+/** Wann wieder jemand frei ist, oder null, wenn sich das nicht sagen lässt. Hängt absichtlich nicht vom Abholort ab. */
+export function wiederFreiUm(w: Welt, personen = 1): number | null {
+  const enden = w.fahrer.flatMap((f) => {
+    const a = aktiveFahrt(w, f.id)
+    return a && f.dienst === 'frei' && f.plaetze >= personen ? [dauerBis(w, f, a.zielId)] : []
+  })
+  return enden.length ? aufViertel(w.uhr + Math.min(...enden)) : null
 }
 
 export function preisFuer(b: Pick<Bestellung, 'startId' | 'zielId' | 'personen'>, abholung: number): Preis {

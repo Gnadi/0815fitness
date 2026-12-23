@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Dachschild } from '../bausteine/Dachschild'
 import { FahrerAnsicht } from './FahrerAnsicht'
 import { FahrgastAnsicht } from './FahrgastAnsicht'
 import { tue, useWelt, vonVorn } from './speicher'
@@ -39,7 +38,7 @@ export default function Demo() {
   return (
     <div className="demo">
       <header className="leiste">
-        <a href="/" aria-label="Zur Startseite"><Dachschild an /></a>
+        <a className="marke" href="/">taksi</a>
         {!breit && (
           <div className="schalter" role="group" aria-label="Ansicht">
             <button type="button" aria-pressed={ansicht === 'gast'} onClick={() => setAnsicht('gast')}>
@@ -50,7 +49,7 @@ export default function Demo() {
             </button>
           </div>
         )}
-        {breit && <p>Klick-Demo: Links bestellst du als Fahrgast, rechts antwortest du als Fahrer.</p>}
+        {breit && <p>Klick-Demo mit Beispielpreisen, es kommt kein echtes Taxi. Links bist du Fahrgast, rechts Fahrer.</p>}
         <label className="tempo">
           <span>Fahrtempo</span>
           <select value={w.zeitraffer} onChange={(e) => { const z = Number(e.target.value); tue((x) => ({ ...x, zeitraffer: z })) }}>
@@ -59,11 +58,11 @@ export default function Demo() {
             <option value={60}>60×</option>
           </select>
         </label>
-        <button type="button" className="knopf still" onClick={() => { vonVorn(); setDurchgang((n) => n + 1); setAnsicht('gast') }}>Von vorn</button>
+        <button type="button" className="knopf klein" onClick={() => { vonVorn(); setDurchgang((n) => n + 1); setAnsicht('gast') }}>Von vorn</button>
       </header>
       <main className="flaechen" key={durchgang}>
-        {(breit || ansicht === 'gast') && <FahrgastAnsicht w={w} breit={breit} melde={setHinweis} />}
-        {(breit || ansicht === 'fahrer') && <FahrerAnsicht w={w} breit={breit} melde={setHinweis} />}
+        {(breit || ansicht === 'gast') && <FahrgastAnsicht w={w} melde={setHinweis} />}
+        {(breit || ansicht === 'fahrer') && <FahrerAnsicht w={w} melde={setHinweis} />}
       </main>
       <p className={`meldung${hinweis ? ' da' : ''}`} role="status">{hinweis}</p>
     </div>

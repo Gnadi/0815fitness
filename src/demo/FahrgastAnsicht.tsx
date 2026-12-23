@@ -1,230 +1,341 @@
-import { useMemo, useState } from 'react'
-import { Dachschild } from '../bausteine/Dachschild'
-import { Karte, type Nadel } from '../bausteine/Karte'
+import { useMemo, useState, type ReactNode } from 'react'
+import { lackStil, useAuftritt } from '../bausteine/auftritt'
+import { Gross } from '../bausteine/Gross'
+import type { Nadel } from '../bausteine/Karte'
 import { OrtWahl } from '../bausteine/OrtWahl'
+import { Tafel, type Zeile } from '../bausteine/Tafel'
+import { Kennzeichen, Zusage } from '../bausteine/Zusage'
 import { istOffen, zeigtStandort, type Aktion, type Fahrt } from '../shared/fahrt'
 import { euro } from '../shared/tarif'
-import { alsEingabe, ausEingabe, MINUTE, tagUndZeit, uhrzeit } from '../shared/zeit'
-import { aufFuenf, grobeWartezeit, wartezeitText } from '../shared/verteilung'
+import { abholungFuer, aufFuenf, grobeWartezeit, wartezeitText } from '../shared/verteilung'
+import { alsEingabe, ausEingabe, MINUTE, uhrzeit, wandzeit, wann } from '../shared/zeit'
 import { BETRIEB } from './betrieb'
-import { useBlatt } from './blatt'
+import { useOben, useWach } from './blatt'
+import { KartenFenster } from './KartenFenster'
 import { ORTE, ort, route } from './karte-daten'
 import { tue } from './speicher'
 import { bestelle, fahrerVon, fahrtVon, handle, istFrei, lage, preisFuer, restweg, rollt, wartezeit, wiederFreiUm, type Welt } from './welt'
 
 type Melde = (text: string) => void
+type Wann = 'jetzt' | 'dort' | 'ab'
 
-export function FahrgastAnsicht({ w, breit, melde }: { w: Welt; breit: boolean; melde: Melde }) {
-  const [startId, setStartId] = useState('hauptplatz')
+/** Nachts wäre volles Gelb im Gesicht zu grell. Nur wenn das Auto da ist, leuchtet es ganz. */
+export const istNacht = (uhr: number) => { const { stunde } = wandzeit(uhr); return stunde >= 22 || stunde < 5 }
+
+/** Ein QR-Code am Standplatz oder im Lokal kennt den Abholort schon: /demo?ab=hauptplatz */
+const vomCode = () => { const ab = new URLSearchParams(window.location.search).get('ab'); return ORTE.some((o) => o.id === ab) ? ab! : undefined }
+
+export function FahrgastAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
+  const auftritt = useAuftritt()
+  const [startId, setStartId] = useState(vomCode)
   const [zielId, setZielId] = useState<string>()
   const [feld, setFeld] = useState<'start' | 'ziel'>()
-  const fahrt = fahrtVon(w, w.gastFahrtId)
-  const { ref, rand } = useBlatt(breit, fahrt ? `${fahrt.id}/${fahrt.status}` : feld ?? 'bestellen')
-  const fahrer = fahrt && zeigtStandort(fahrt) ? fahrerVon(w, fahrt.fahrerId) : undefined
+  const [modus, setModus] = useState<Wann>('jetzt')
+  const [zeit, setZeit] = useState(0)
+  const [personen, setPersonen] = useState(1)
 
-  const waehle = (id: string) => {
-    if ((feld ?? 'ziel') === 'start') {
-      setStartId(id)
-      if (id === zielId) setZielId(undefined)
-    } else if (id !== startId) setZielId(id)
-    setFeld(undefined)
+  const fahrt = fahrtVon(w, w.gastFahrtId)
+  const fahrer = fahrt && zeigtStandort(fahrt) ? fahrerVon(w, fahrt.fahrerId) : undefined
+  const freie = w.fahrer.filter((f) => istFrei(w, f) && f.plaetze >= personen).length
+  const wieder = wiederFreiUm(w, personen)
+  const schrittName = fahrt ? `${fahrt.id}/${fahrt.status}` : `${feld ?? ''}/${startId ?? ''}/${zielId ?? ''}`
+  const ref = useOben(schrittName)
+  useWach(fahrer !== undefined && fahrt?.status !== 'fahrt')
+
+  // Wie voll das Schild leuchtet, 0 bis 1. Während der Anfahrt steigt das Licht mit dem Auto.
+  const anfahrt = fahrer?.weg ? fahrer.weg.vergangen / fahrer.weg.dauer : 1
+  const licht = !fahrt ? (freie > 0 ? 1 : 0)
+    : fahrt.status === 'unterwegs' ? 0.08 + anfahrt * 0.72
+      : fahrt.status === 'da' || fahrt.status === 'fertig' ? 1 : 0
+
+  const waehleZeit = (m: Wann) => {
+    setModus(m)
+    if (m !== 'jetzt' && zeit <= w.uhr) setZeit(aufFuenf(w.uhr + (m === 'dort' ? 120 : 60) * MINUTE))
+  }
+  /** Gewünschte Abholung; `undefined` heißt sofort. */
+  const abholungNach = (ziel: string) =>
+    modus === 'jetzt' ? (freie > 0 || wieder === null ? undefined : wieder + 15 * MINUTE)
+      : modus === 'ab' ? zeit : abholungFuer(zeit, route(startId!, ziel).dauer)
+
+  const neu = (von?: string, nach?: string) => {
+    setStartId(von); setZielId(nach); setModus('jetzt'); setFeld(undefined)
+    tue((x) => ({ ...x, gastFahrtId: undefined }))
   }
 
-  const von = fahrt?.startId ?? startId
-  const nach = fahrt ? fahrt.zielId : zielId
-  const anfahrt = fahrt?.status === 'unterwegs' ? fahrer?.weg : undefined
-  const linie = useMemo(
-    () => (anfahrt ? route(anfahrt.von, anfahrt.nach).linie : nach && von !== nach ? route(von, nach).linie : []),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [anfahrt?.von, anfahrt?.nach, von, nach],
-  )
-  const nadeln = useMemo<Nadel[]>(() => {
-    const liste: Nadel[] = [{ ...ort(von), art: 'start' }]
-    if (nach) liste.push({ ...ort(nach), art: 'ziel' })
-    if (!fahrt) liste.push(...ORTE.filter((o) => o.id !== von && o.id !== nach).map((o) => ({ ...o, art: 'wahl' as const })))
-    return liste
-  }, [von, nach, Boolean(fahrt)])
-  const rahmen = linie.length > 1 ? linie : nadeln.map((n): [number, number] => [n.lng, n.lat])
+  let inhalt: ReactNode
+  if (fahrt) inhalt = <Verfolgen w={w} f={fahrt} melde={melde} neu={neu} />
+  else if (feld) {
+    inhalt = <OrtWahl titel={feld === 'start' ? 'Wo holen wir dich ab?' : 'Wohin?'} ohne={feld === 'ziel' ? startId : zielId} zurueck={() => setFeld(undefined)}
+      wahl={(id) => { if (feld === 'start') setStartId(id); else setZielId(id); setFeld(undefined) }} />
+  } else if (startId && zielId) {
+    inhalt = <Zettel w={w} startId={startId} zielId={zielId} abholung={abholungNach(zielId)} dortUm={modus === 'dort' ? zeit : undefined}
+      personen={personen} setPersonen={setPersonen} aendere={setFeld} zurueck={() => setZielId(undefined)} melde={melde} />
+  } else {
+    inhalt = (
+      <>
+        <Zustand freie={freie} wieder={wieder} uhr={w.uhr} />
+        {!startId ? <OrtWahl titel="Wo holen wir dich ab?" wahl={setStartId} /> : (
+          <>
+            <p className="ab"><span>Abholung: <b>{ort(startId).name}</b></span><button type="button" className="knopf klein" onClick={() => setFeld('start')}>Ändern</button></p>
+            <fieldset className="wann">
+              <legend className="nur-vorlesen">Wann?</legend>
+              {([['jetzt', 'Jetzt'], ['dort', 'Dort sein um'], ['ab', 'Abholen um']] as const).map(([m, text]) => (
+                <button key={m} type="button" aria-pressed={modus === m} onClick={() => waehleZeit(m)}>{text}</button>
+              ))}
+            </fieldset>
+            {modus !== 'jetzt' && (
+              <label className="feld"><span>{modus === 'dort' ? 'Wann musst du dort sein?' : 'Wann sollen wir dich abholen?'}</span>
+                <input type="datetime-local" required value={alsEingabe(zeit)} min={alsEingabe(w.uhr)}
+                  onChange={(e) => { const t = ausEingabe(e.target.value); if (t !== null) setZeit(t) }} />
+              </label>
+            )}
+            <h2>Wohin? Tippe auf dein Ziel.</h2>
+            <Tafel zeilen={zeilen(w, startId, personen, freie > 0, abholungNach, modus)} wahl={(id) => (id === 'anderes' ? setFeld('ziel') : setZielId(id))} />
+          </>
+        )}
+        <Geplante w={w} />
+      </>
+    )
+  }
 
   return (
-    <section className="flaeche hell" aria-label="Ansicht für Fahrgäste">
-      <Karte
-        stil="hell" beschreibung="Karte mit Strecke und Taxi" linie={linie} nadeln={nadeln} rand={rand} rahmen={rahmen}
-        rahmenSchluessel={`${von}>${nach ?? ''}>${anfahrt ? 'anfahrt' : ''}`}
-        autos={fahrer ? [{ id: fahrer.id, ...lage(fahrer), ich: true }] : []}
-        beiNadel={fahrt ? undefined : waehle}
-      />
-      <article className="blatt" ref={ref}>
-        {fahrt ? <Verfolgen w={w} f={fahrt} melde={melde} neu={() => { setZielId(undefined); tue((x) => ({ ...x, gastFahrtId: undefined })) }} />
-          : feld ? <OrtWahl titel={feld === 'start' ? 'Wo steigst du ein?' : 'Wohin?'} ohne={feld === 'ziel' ? startId : undefined} wahl={waehle} zurueck={() => setFeld(undefined)} />
-            : <Bestellen w={w} startId={startId} zielId={zielId} oeffne={setFeld} melde={melde} />}
-      </article>
+    <section className="schild" data-licht={licht === 1 ? 'an' : 'aus'} data-nacht={istNacht(w.uhr) && fahrt?.status !== 'da' ? '' : undefined} style={lackStil(auftritt.lack)} aria-label="Ansicht für Fahrgäste">
+      <div className="licht" style={{ transform: `translateY(${((1 - licht) * 100).toFixed(2)}%)` }} />
+      <div className="lauf" ref={ref} tabIndex={-1}>
+        <div className="spalte">
+          <header className="firma"><b>{auftritt.name}</b><button type="button" onClick={() => melde('In der Demo wird nicht wirklich angerufen.')}><span className="nur-vorlesen">Anrufen: </span>{BETRIEB.telefon}</button></header>
+          {inhalt}
+        </div>
+      </div>
     </section>
   )
 }
 
-function Bestellen({ w, startId, zielId, oeffne, melde }: { w: Welt; startId: string; zielId?: string; oeffne: (f: 'start' | 'ziel') => void; melde: Melde }) {
-  const [abholung, setAbholung] = useState<number>()
-  const [personen, setPersonen] = useState(1)
+function Zustand({ freie, wieder, uhr }: { freie: number; wieder: number | null; uhr: number }) {
+  if (freie) return <div className="zustand"><Gross als="h1" text="Frei" vorlesen={`${freie === 1 ? 'Ein Wagen ist' : `${freie} Wagen sind`} frei`} /><p><b>{freie === 1 ? '1 Wagen' : `${freie} Wagen`}.</b> Meist in {BETRIEB.ueblicheWartezeit} bei dir.</p></div>
+  if (wieder !== null) return <div className="zustand"><Gross als="h1" text={uhrzeit(wieder)} vorlesen={`Alle unterwegs, wieder frei gegen ${uhrzeit(wieder)}`} /><p><b>Alle unterwegs.</b> Wieder frei gegen {wann(wieder, uhr)}.</p></div>
+  return <div className="zustand"><Gross als="h1" text="Licht aus" /><p><b>Gerade ist niemand frei.</b> Ruf an oder bestelle für später.</p></div>
+}
+
+function zeilen(w: Welt, startId: string, personen: number, frei: boolean, abholungNach: (ziel: string) => number | undefined, modus: Wann): Zeile[] {
+  // Eigene Fahrten zuerst: Die meisten Stammgäste fahren immer dasselbe.
+  const eigene = w.fahrten.filter((f) => f.art !== 'telefon' && f.status === 'fertig').map((f) => f.zielId).reverse()
+  const ziele = [...new Set([...eigene, ...BETRIEB.ziele])].filter((id) => id !== startId).slice(0, 3)
+  return [
+    ...ziele.map((id): Zeile => {
+      const abholung = abholungNach(id)
+      const zuKnapp = abholung !== undefined && abholung <= w.uhr
+      const niemand = abholung === undefined && !frei
+      const zeit = abholung === undefined ? undefined : `Abholung ${wann(abholung, w.uhr)}`
+      return {
+        id, ziel: ort(id).name, gesperrt: zuKnapp || niemand, preis: euro(preisFuer({ startId, zielId: id, personen }, abholung ?? w.uhr).betrag),
+        hinweis: niemand ? 'Nur für später, wähle oben eine Zeit' : zuKnapp ? (modus === 'dort' ? 'Geht sich nicht mehr aus' : 'Diese Zeit ist vorbei') : zeit ?? (eigene.includes(id) ? 'Wie letztes Mal' : `${Math.ceil(route(startId, id).dauer / MINUTE)} min Fahrt`),
+      }
+    }),
+    { id: 'anderes', ziel: 'Anderes Ziel' },
+  ]
+}
+
+function Geplante({ w }: { w: Welt }) {
+  const geplant = w.fahrten.filter((f) => istOffen(f) && f.art !== 'telefon' && f.status === 'geplant')
+  if (!geplant.length) return null
+  return (
+    <div className="geplante">
+      <h2>Schon fix</h2>
+      {geplant.map((f) => (
+        <button key={f.id} type="button" onClick={() => tue((x) => ({ ...x, gastFahrtId: f.id }))}><b>{wann(f.abholung, w.uhr)}</b><span>{ort(f.startId).name} → {ort(f.zielId).name}</span></button>
+      ))}
+    </div>
+  )
+}
+
+interface ZettelProps {
+  w: Welt; startId: string; zielId: string; abholung?: number; dortUm?: number; personen: number
+  setPersonen: (n: number) => void; aendere: (f: 'start' | 'ziel') => void; zurueck: () => void; melde: Melde
+}
+
+function Zettel({ w, startId, zielId, abholung, dortUm, personen, setPersonen, aendere, zurueck, melde }: ZettelProps) {
   const [name, setName] = useState('Maria')
   const [telefon, setTelefon] = useState('0660 000 00 00')
   const [notiz, setNotiz] = useState('')
-
-  const freie = w.fahrer.filter((f) => istFrei(w, f)).length
   const warten = wartezeit(w, startId, personen)
-  const wieder = warten === null ? wiederFreiUm(w, startId, personen) : null
-  const spaeter = abholung !== undefined
-  const preis = zielId ? preisFuer({ startId, zielId, personen }, abholung ?? w.uhr) : undefined
-  const zuFrueh = abholung !== undefined && abholung <= w.uhr
-  const geht = spaeter ? !zuFrueh : warten !== null
-  const geplant = w.fahrten.filter((f) => istOffen(f) && f.art !== 'telefon' && f.status === 'geplant')
+  const preis = preisFuer({ startId, zielId, personen }, abholung ?? w.uhr)
+  const zuSpaet = abholung !== undefined && abholung <= w.uhr
+  const geht = abholung === undefined ? warten !== null : !zuSpaet
+  const an = abholung === undefined ? undefined : abholung + route(startId, zielId).dauer
 
   const abschicken = () => {
-    if (!zielId) return
+    if (!geht) return
     const ok = tue((x) => bestelle(x, { startId, zielId, personen, abholung, gast: { name: name.trim(), telefon: telefon.trim(), notiz: notiz.trim() } }))
     if (!ok) melde('Gerade ist niemand frei. Wähle eine spätere Zeit oder ruf an.')
   }
 
   return (
-    <form onSubmit={(e) => { e.preventDefault(); abschicken() }}>
-      <div className="kopf">
-        <Dachschild an={freie > 0} text="Taxi" />
-        <div>
-          <h1>{BETRIEB.name}</h1>
-          <p>
-            {warten !== null ? <><b>{freie} von {w.fahrer.length} Wagen frei</b>, bei dir in {wartezeitText(grobeWartezeit(warten))}</>
-              : wieder !== null ? <><b>Alle unterwegs</b>, nächster Wagen ca. {uhrzeit(aufFuenf(wieder))}</>
-                : freie > 0 ? <b>Kein freier Wagen mit genug Plätzen</b> : <><b>Gerade niemand im Dienst.</b> Vorbestellen geht.</>}
-          </p>
-        </div>
+    <form className="zettel" onSubmit={(e) => { e.preventDefault(); abschicken() }}>
+      <div className="zustand">
+        <Gross als="h1" text={abholung === undefined ? 'Jetzt' : uhrzeit(abholung)} vorlesen={abholung === undefined ? 'Abholung jetzt' : `Abholung ${wann(abholung, w.uhr)}`} />
+        <p>
+          {!geht ? (abholung === undefined ? <b>Gerade ist niemand mit genug Plätzen frei. Geh zurück und wähle eine Zeit.</b> : <b>Das geht sich nicht mehr aus. Geh zurück und wähle eine spätere Zeit.</b>)
+            : abholung === undefined ? <><b>In {wartezeitText(grobeWartezeit(warten!))}</b> bei dir, sobald jemand zusagt.</>
+              : <><b>Abholung {wann(abholung, w.uhr)}.</b> Bei normalem Verkehr bist du gegen {uhrzeit(aufFuenf(an!))} dort{dortUm !== undefined && ', mit Reserve'}.</>}
+        </p>
       </div>
-
-      <div className="strecke">
-        <button type="button" onClick={() => oeffne('start')}><span>Von</span><b>{ort(startId).name}</b></button>
-        <button type="button" onClick={() => oeffne('ziel')} className={zielId ? '' : 'leer'}><span>Nach</span><b>{zielId ? ort(zielId).name : 'Wohin?'}</b></button>
+      <dl className="strecke">
+        <div><dt>Abholung</dt><dd>{ort(startId).name}<small>{ort(startId).zusatz}</small></dd><button type="button" className="knopf klein" aria-label="Abholort ändern" onClick={() => aendere('start')}>Ändern</button></div>
+        <div><dt>Ziel</dt><dd>{ort(zielId).name}<small>{ort(zielId).zusatz}</small></dd><button type="button" className="knopf klein" aria-label="Ziel ändern" onClick={() => aendere('ziel')}>Ändern</button></div>
+      </dl>
+      <div className="felder">
+        <label className="feld"><span>Name</span><input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" /></label>
+        <label className="feld"><span>Telefon</span><input required type="tel" value={telefon} onChange={(e) => setTelefon(e.target.value)} autoComplete="off" /></label>
+        <label className="feld"><span>Personen</span><select value={personen} onChange={(e) => setPersonen(Number(e.target.value))}>{[1, 2, 3, 4, 5, 6].map((n) => <option key={n}>{n}</option>)}</select></label>
+        <label className="feld"><span>Notiz (freiwillig)</span><input value={notiz} onChange={(e) => setNotiz(e.target.value)} placeholder="z. B. Rollator" autoComplete="off" /></label>
       </div>
-
-      {!zielId && geplant.length > 0 && (
-        <div className="liste">
-          <h2>Deine geplanten Fahrten</h2>
-          {geplant.map((f) => (
-            <button key={f.id} type="button" onClick={() => tue((x) => ({ ...x, gastFahrtId: f.id }))}>
-              <b>{tagUndZeit(f.abholung)}</b><span>{ort(f.startId).name} → {ort(f.zielId).name}</span>
-            </button>
-          ))}
-        </div>
-      )}
-
-      {zielId && preis && (
-        <>
-          <div className="zeile">
-            <div className="schalter" role="group" aria-label="Abholzeit">
-              <button type="button" aria-pressed={!spaeter} onClick={() => setAbholung(undefined)}>Jetzt</button>
-              <button type="button" aria-pressed={spaeter} onClick={() => setAbholung(aufFuenf(Math.max(w.uhr + 60 * MINUTE, wieder ?? 0)))}>Später</button>
-            </div>
-            <label className="feld schmal"><span>Personen</span>
-              <select value={personen} onChange={(e) => setPersonen(Number(e.target.value))}>{[1, 2, 3, 4, 5, 6].map((n) => <option key={n}>{n}</option>)}</select>
-            </label>
-          </div>
-          {spaeter && (
-            <label className="feld"><span>Abholung</span>
-              <input type="datetime-local" required value={alsEingabe(abholung)} min={alsEingabe(w.uhr)}
-                onChange={(e) => { const t = ausEingabe(e.target.value); if (t !== null) setAbholung(t) }} />
-            </label>
-          )}
-          {zuFrueh && <p className="hinweis">Diese Zeit ist schon vorbei.</p>}
-          <div className="zwei">
-            <label className="feld"><span>Name</span><input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" /></label>
-            <label className="feld"><span>Telefon</span><input required type="tel" value={telefon} onChange={(e) => setTelefon(e.target.value)} autoComplete="off" /></label>
-          </div>
-          <label className="feld"><span>Notiz für den Fahrer (freiwillig)</span><input value={notiz} onChange={(e) => setNotiz(e.target.value)} placeholder="z. B. Rollator, Kindersitz, Hund" autoComplete="off" /></label>
-
-          <div className="preis">
-            <div><b>{euro(preis.betrag)}</b><span>Fixpreis{preis.nachttarif && preis.grundlage === 'staffel' ? ', Nachttarif' : ''}</span></div>
-            <p>Bleibt gleich, auch im Stau. Du zahlst im Auto, bar oder mit Karte.</p>
-          </div>
-          {/* Die Schlüssel sind wichtig: Ohne sie macht React aus dem Knopf „vorbestellen“ während des Klicks den
-              Absende-Knopf, und der Browser schickt die Bestellung ungefragt ab. */}
-          {geht || zuFrueh
-            ? <button key="absenden" className="knopf haupt" disabled={!geht}>Zahlungspflichtig bestellen für {euro(preis.betrag)}</button>
-            : wieder !== null
-              ? <button key="wieder" type="button" className="knopf haupt" onClick={() => setAbholung(aufFuenf(wieder))}>Für {uhrzeit(aufFuenf(wieder))} vorbestellen</button>
-              : <button key="spaeter" type="button" className="knopf haupt" onClick={() => setAbholung(aufFuenf(w.uhr + 60 * MINUTE))}>Für später vorbestellen</button>}
-        </>
-      )}
-      <Anrufen melde={melde} />
+      <p className="fixpreis"><b>{euro(preis.betrag)}</b><span>Fixpreis{preis.nachttarif && preis.grundlage === 'staffel' ? ', Nachttarif' : ''}. Bleibt gleich, auch im Stau. Du zahlst im Auto, bar oder mit Karte.</span></p>
+      <button className="knopf haupt" disabled={!geht}>Zahlungspflichtig bestellen für {euro(preis.betrag)}</button>
+      <button type="button" className="knopf still breit" onClick={zurueck}>Zurück</button>
     </form>
   )
 }
 
-const Anrufen = ({ melde }: { melde: Melde }) => (
-  <button type="button" className="knopf still breit" onClick={() => melde('In der Demo wird nicht wirklich angerufen.')}>Anrufen: {BETRIEB.telefon}</button>
-)
+/** Hat das Team die Fahrt weitergegeben, soll der Fahrgast nicht nach dem falschen Auto schauen. */
+function wechselSatz(w: Welt, f: Fahrt): string | undefined {
+  const i = f.verlauf.map((v) => v.aktion).lastIndexOf('uebernehmen')
+  if (i < 0) return undefined
+  const vorher = f.verlauf.slice(0, i).reverse().find((v) => v.aktion === 'weitergeben')
+  return `Jetzt kommt ${fahrerVon(w, f.fahrerId)?.name} statt ${fahrerVon(w, vorher?.wer)?.name}. Der Preis bleibt.`
+}
 
-function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu: () => void }) {
+function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu: (von?: string, nach?: string) => void }) {
   const fahrer = fahrerVon(w, f.fahrerId)
+  const wer = fahrer?.name ?? ''
   const mache = (a: Aktion) => { if (!tue((x) => handle(x, f.id, a))) melde('Das geht gerade nicht mehr.') }
   const rest = fahrer ? Math.max(1, Math.ceil(restweg(fahrer) / MINUTE)) : 0
-  const alleFahren = f.wartetAuf.length > 0 && f.wartetAuf.every((id) => { const x = fahrerVon(w, id); return x ? rollt(x) : false })
-  const wer = fahrer?.name ?? ''
+  const wagen = fahrer && <p className="wagen"><span>{fahrer.auto}, {fahrer.farbe}</span><Kennzeichen text={fahrer.kennzeichen} /></p>
+  const wechsel = wechselSatz(w, f)
+  const strecke = <p className="kurz">{ort(f.startId).name} → {ort(f.zielId).name}<b>{euro((f.vorschlag?.preis ?? f.preis).betrag)}</b></p>
+  const storno = <button type="button" className="knopf" onClick={() => mache({ typ: 'stornieren' })}>Stornieren</button>
+  const teilen = <button type="button" className="knopf" onClick={() => melde('In der echten App teilst du hier einen Link nur zum Mitschauen.')}>Fahrt teilen</button>
+  const karte = fahrer && <Mitschauen fahrt={f} fahrer={fahrer} />
 
-  const text: Record<Fahrt['status'], [titel: string, satz: string]> = {
-    angefragt: f.art === 'vorbestellung'
-      ? ['Vorbestellung gesendet', 'Sobald jemand zusagt, siehst du es hier. Erst dann ist die Fahrt fix.']
-      : alleFahren
-        ? ['Bestellung gesendet', 'Alle Fahrer sind gerade am Steuer und antworten beim nächsten Halt.']
-        : ['Bestellung gesendet', `${f.wartetAuf.length === 1 ? 'Ein Fahrer sieht' : `${f.wartetAuf.length} Fahrer sehen`} sie gerade. Erst mit der Zusage ist sie fix.`],
-    vorschlag: [`${fahrerVon(w, f.vorschlag?.fahrerId)?.name ?? ''} kann um ${uhrzeit(f.vorschlag?.abholung ?? 0)}`, 'Passt dir das? Der Preis gilt für diese Abholzeit.'],
-    angenommen: [`${wer} hat zugesagt`, `${wer} fährt gleich los. Dann siehst du das Auto auf der Karte.`],
-    geplant: [`Fix für ${tagUndZeit(f.abholung)}`, `${wer} holt dich ab. Das Auto siehst du, sobald es losfährt.`],
-    unterwegs: [fahrer && !rollt(fahrer) ? `${wer} ist gleich da` : `${wer} ist in ${rest} min bei dir`, `Ankunft ca. ${uhrzeit(w.uhr + (fahrer ? restweg(fahrer) : 0))}`],
-    da: [`${wer} ist da`, `Achte auf das Kennzeichen ${fahrer?.kennzeichen ?? ''}.`],
-    fahrt: [`Noch ${rest} min bis zum Ziel`, `Ankunft ca. ${uhrzeit(w.uhr + (fahrer ? restweg(fahrer) : 0))}`],
-    fertig: ['Gut angekommen', `Bezahlt ${f.zahlungsart === 'karte' ? 'mit Karte' : 'in bar'}. Den Beleg bekommst du im Auto.`],
-    abgelehnt: ['Leider keine Zusage', 'Gerade kann niemand fahren. Ruf an oder bestelle für später.'],
-    abgelaufen: ['Niemand hat geantwortet', 'Ruf am besten direkt an, dann geht es am schnellsten.'],
-    zurueckgezogen: ['Bestellung zurückgezogen', 'Es kostet dich nichts.'],
-    storniert: ['Fahrt storniert', 'Der Fahrer weiß Bescheid.'],
-    nicht_erschienen: ['Fahrt beendet', `${wer} hat gewartet und dich nicht gefunden.`],
+  switch (f.status) {
+    case 'angefragt': {
+      const alleFahren = f.wartetAuf.length > 0 && f.wartetAuf.every((id) => { const x = fahrerVon(w, id); return x ? rollt(x) : false })
+      const frist = w.fristen[f.id]
+      return (
+        <>
+          <Kopf titel="Gesendet" satz="Noch nicht fix." />
+          <Zusage fix={false}>
+            <p>{alleFahren ? 'Alle sitzen gerade am Steuer und antworten beim nächsten Halt.' : `${f.wartetAuf.length === 1 ? 'Ein Fahrer sieht' : `${f.wartetAuf.length} Fahrer sehen`} deine Bestellung.`}</p>
+            <h2>Hier steht gleich ein Name.</h2>
+            {frist !== undefined && !alleFahren && <p className="frist">Antwort in spätestens {Math.ceil(frist / 1000)} Sekunden</p>}
+          </Zusage>
+          {strecke}
+          <button type="button" className="knopf" onClick={() => mache({ typ: 'zurueckziehen' })}>Zurückziehen</button>
+        </>
+      )
+    }
+    case 'vorschlag': {
+      const v = f.vorschlag!
+      const name = fahrerVon(w, v.fahrerId)?.name
+      return (
+        <>
+          <Kopf titel={uhrzeit(v.abholung)} satz={`${name} kann dich um ${uhrzeit(v.abholung)} abholen. Passt das?`} />
+          {strecke}
+          <button type="button" className="knopf haupt" onClick={() => mache({ typ: 'vorschlagBestaetigen' })}>Zahlungspflichtig bestellen für {euro(v.preis.betrag)}</button>
+          <button type="button" className="knopf" onClick={() => mache({ typ: 'zurueckziehen' })}>Nein, zurückziehen</button>
+        </>
+      )
+    }
+    case 'angenommen':
+    case 'geplant':
+      return (
+        <>
+          <Kopf titel="Fix" satz={f.status === 'geplant' ? `${wann(f.abholung, w.uhr)} am Abholort. Du musst bis dahin nichts tun.` : 'Du kannst das Handy kurz weglegen.'} />
+          <Zusage fix>
+            <h2>{f.status === 'geplant' ? `${wer} holt dich um ${uhrzeit(f.abholung)} ab.` : `${wer} hat zugesagt und fährt gleich los.`}</h2>
+            {wechsel && <p><b>{wechsel}</b></p>}
+            {f.weitergabe && <p>{wer} fragt gerade im Team, ob jemand schneller bei dir ist. Deine Fahrt ist sicher.</p>}
+            {wagen}
+            {strecke}
+          </Zusage>
+          <div className="knoepfe">{storno}{f.status === 'geplant' && <button type="button" className="knopf" onClick={() => neu()}>Neue Fahrt</button>}</div>
+        </>
+      )
+    case 'unterwegs':
+      return (
+        <>
+          <Kopf vorlesen={`${wer} ist unterwegs zu dir`} />
+          <Zusage fix>
+            <h2>{wer} kommt.</h2>
+            {fahrer && !rollt(fahrer) ? <p className="minuten"><b>Gleich</b></p> : <p className="minuten"><b>{rest}</b> min</p>}
+            <p>Gegen {uhrzeit(w.uhr + (fahrer ? restweg(fahrer) : 0))} bei dir. Abholung: {ort(f.startId).name}.</p>
+            {wechsel && <p><b>{wechsel}</b></p>}
+            {wagen}
+            {/* Alles auf der Karte: Dahinter steigt das Licht, auf ihm oder dem Lack wäre Schrift mal unlesbar. */}
+            <div className="knoepfe">{teilen}{storno}</div>
+            {karte}
+          </Zusage>
+        </>
+      )
+    case 'da':
+      return (
+        <>
+          <Kopf vorlesen={`${wer} ist da`} />
+          <Zusage fix>
+            <h2>{wer} ist da.</h2>
+            {fahrer && <Kennzeichen text={fahrer.kennzeichen} riesig />}
+            <p>{fahrer?.auto}, {fahrer?.farbe}</p>
+            <div className="knoepfe">{teilen}{storno}</div>
+            {karte}
+          </Zusage>
+        </>
+      )
+    case 'fahrt':
+      return (
+        <>
+          <Kopf vorlesen="Du bist unterwegs" />
+          <Zusage fix>
+            <h2>Mit {wer} nach: {ort(f.zielId).name}</h2>
+            <p className="minuten"><b>{uhrzeit(w.uhr + (fahrer ? restweg(fahrer) : 0))}</b></p>
+            <p>Voraussichtliche Ankunft, noch {rest} min.</p>
+            {strecke}
+            <div className="knoepfe">{teilen}</div>
+            {karte}
+          </Zusage>
+        </>
+      )
+    case 'fertig':
+      return (
+        <>
+          <Kopf titel="Da" satz={`Gut angekommen: ${ort(f.zielId).name}.`} />
+          <Zusage fix><p>Mit {wer}, bezahlt {f.zahlungsart === 'karte' ? 'mit Karte' : 'in bar'}. Den Beleg hast du im Auto bekommen.</p>{strecke}</Zusage>
+          <button type="button" className="knopf haupt" onClick={() => neu(f.zielId, f.startId)}>Rückfahrt ansehen</button>
+          <button type="button" className="knopf" onClick={() => neu()}>Andere Fahrt</button>
+        </>
+      )
+    default: {
+      const text: Partial<Record<Fahrt['status'], [string, string]>> = {
+        abgelehnt: ['Niemand', 'Es kommt kein Taxi. Gerade kann niemand fahren. Ruf an oder bestelle für später.'],
+        abgelaufen: ['Niemand', 'Es kommt kein Taxi. Niemand hat rechtzeitig geantwortet. Bitte ruf an, das geht am schnellsten.'],
+        zurueckgezogen: ['Zurück', 'Deine Bestellung ist zurückgezogen. Es kostet dich nichts.'],
+        storniert: ['Storniert', `Es kommt kein Taxi. ${wer} weiß Bescheid.`],
+        nicht_erschienen: ['Beendet', `${wer} hat gewartet und dich nicht gefunden.`],
+      }
+      const [titel, satz] = text[f.status]!
+      return <><Kopf titel={titel} satz={satz} />{strecke}<button type="button" className="knopf haupt" onClick={() => neu(f.startId)}>Neue Fahrt</button></>
+    }
   }
-  const [titel, satz] = text[f.status]
-  const zu = !istOffen(f)
+}
 
-  return (
-    <div>
-      <div className="kopf" role="status">
-        <Dachschild an={!zu && f.status !== 'angefragt'} text="Taxi" />
-        <div><h1>{titel}</h1><p>{satz}</p></div>
-      </div>
-      {f.status === 'angefragt' && w.fristen[f.id] !== undefined && !alleFahren && (
-        <p className="frist">Antwort in spätestens {Math.ceil(w.fristen[f.id] / 1000)} Sekunden</p>
-      )}
-      {f.weitergabe && fahrer && <p className="hinweis">{fahrer.name} fragt gerade im Team, ob jemand schneller bei dir ist. Deine Fahrt ist sicher.</p>}
+/** Vorgelesen wird nur, wenn sich der Zustand ändert, nicht jede Minute. */
+const Kopf = ({ titel, satz, vorlesen }: { titel?: string; satz?: string; vorlesen?: string }) => (
+  <div className={titel ? 'zustand' : 'nur-vorlesen'} role="status">{titel ? <Gross als="h1" text={titel} /> : <h1>{vorlesen}</h1>}{satz && <p>{satz}</p>}</div>
+)
 
-      {fahrer && !zu && (
-        <dl className="wagen">
-          <div><dt>Fahrer</dt><dd>{fahrer.name}</dd></div>
-          <div><dt>Auto</dt><dd>{fahrer.auto}, {fahrer.farbe}</dd></div>
-          <div className="tafel"><dt className="nur-vorlesen">Kennzeichen</dt><dd>{fahrer.kennzeichen}</dd></div>
-        </dl>
-      )}
-      <div className="preis">
-        <div><b>{euro((f.vorschlag?.preis ?? f.preis).betrag)}</b><span>Fixpreis</span></div>
-        <p>{ort(f.startId).name} → {ort(f.zielId).name}</p>
-      </div>
-
-      {f.status === 'vorschlag' && f.vorschlag && (
-        <button type="button" className="knopf haupt" onClick={() => mache({ typ: 'vorschlagBestaetigen' })}>Zahlungspflichtig bestellen für {euro(f.vorschlag.preis.betrag)}</button>
-      )}
-      <div className="knoepfe">
-        {(f.status === 'angefragt' || f.status === 'vorschlag') && <button type="button" className="knopf" onClick={() => mache({ typ: 'zurueckziehen' })}>Zurückziehen</button>}
-        {(f.status === 'unterwegs' || f.status === 'da' || f.status === 'fahrt') && (
-          <button type="button" className="knopf" onClick={() => melde('In der echten App teilst du hier einen Link nur zum Mitschauen.')}>Fahrt teilen</button>
-        )}
-        {['angenommen', 'geplant', 'unterwegs', 'da'].includes(f.status) && <button type="button" className="knopf" onClick={() => mache({ typ: 'stornieren' })}>Stornieren</button>}
-        {(zu || f.status === 'geplant') && <button type="button" className={`knopf${zu ? ' haupt' : ''}`} onClick={neu}>Neue Fahrt</button>}
-      </div>
-      {f.status !== 'fertig' && <Anrufen melde={melde} />}
-    </div>
-  )
+function Mitschauen({ fahrt, fahrer }: { fahrt: Fahrt; fahrer: NonNullable<ReturnType<typeof fahrerVon>> }) {
+  const { weg } = fahrer
+  const [von, nach] = weg ? [weg.von, weg.nach] : [fahrt.startId, fahrt.zielId]
+  const linie = useMemo(() => route(von, nach).linie, [von, nach])
+  const nadeln = useMemo<Nadel[]>(() => [{ ...ort(fahrt.startId), art: 'start' }, ...(fahrt.status === 'fahrt' ? [{ ...ort(fahrt.zielId), art: 'ziel' as const }] : [])], [fahrt.startId, fahrt.zielId, fahrt.status])
+  return <KartenFenster titel="Karte zeigen" stil="hell" beschreibung="Karte mit Strecke und Taxi" linie={linie} nadeln={nadeln} rahmen={linie} rahmenSchluessel={`${von}>${nach}`} autos={[{ id: fahrer.id, ...lage(fahrer), ich: true }]} />
 }

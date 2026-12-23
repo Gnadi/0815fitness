@@ -1,19 +1,42 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
-/** Misst das Blatt über der Karte, damit die Karte Strecke und Auto daneben oder darüber zeigt. */
-export function useBlatt(breit: boolean, bildschirm: string) {
-  const ref = useRef<HTMLElement>(null)
-  const [hoehe, setHoehe] = useState(320)
+/** Neuer Schritt, neuer Inhalt: wieder oben anfangen, auch mit der Tastatur, wenn der gedrückte Knopf verschwunden ist. */
+export function useOben(schritt: string) {
+  const ref = useRef<HTMLDivElement>(null)
+  const hatte = useRef(false)
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    // Auf 40 px gerundet, damit die Karte nicht bei jeder kleinen Änderung nachrückt.
-    const beobachter = new ResizeObserver(() => setHoehe(Math.round(el.offsetHeight / 40) * 40))
-    beobachter.observe(el)
-    return () => beobachter.disconnect()
+    const merke = () => { hatte.current = true }
+    const vergiss = (e: FocusEvent) => { if (e.relatedTarget && !el.contains(e.relatedTarget as Node)) hatte.current = false }
+    el.addEventListener('focusin', merke)
+    el.addEventListener('focusout', vergiss)
+    return () => { el.removeEventListener('focusin', merke); el.removeEventListener('focusout', vergiss) }
   }, [])
-  // Neuer Schritt, neuer Inhalt: wieder oben anfangen.
-  useEffect(() => { ref.current?.scrollTo(0, 0) }, [bildschirm])
-  const rand = breit ? { top: 70, bottom: 70, left: 430, right: 110 } : { top: 60, bottom: hoehe + 40, left: 40, right: 95 }
-  return { ref, rand }
+  useEffect(() => {
+    ref.current?.scrollTo(0, 0)
+    if (hatte.current && document.activeElement === document.body) ref.current?.focus({ preventScroll: true })
+  }, [schritt])
+  return ref
+}
+
+/** Hält den Bildschirm an, solange jemand auf das Auto wartet. Manche Browser können das nicht, dann eben nicht. */
+export function useWach(an: boolean) {
+  useEffect(() => {
+    if (!an || !('wakeLock' in navigator)) return
+    let sperre: WakeLockSentinel | undefined
+    let weg = false
+    const hole = () => {
+      if (document.visibilityState !== 'visible') return
+      navigator.wakeLock.request('screen').then((s) => { if (weg) void s.release(); else sperre = s }).catch(() => {})
+    }
+    hole()
+    // Beim Wechsel in eine andere App gibt das Handy die Sperre von selbst frei.
+    document.addEventListener('visibilitychange', hole)
+    return () => {
+      weg = true
+      document.removeEventListener('visibilitychange', hole)
+      void sperre?.release()
+    }
+  }, [an])
 }

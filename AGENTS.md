@@ -9,4 +9,9 @@ taksi ist eine Bestellseite für Taxiunternehmen. Plan, Entscheidungen und Phase
 - **Rollt das Auto, nimmt die App vom Fahrer nichts an** (`handle` in `src/demo/welt.ts`).
 - **Knöpfe, die ihren Platz mit einem Absende-Knopf teilen, brauchen einen eigenen `key`.** Sonst schickt der Browser das Formular beim Umschalten ab.
 - Neue fremde Adressen (Karten, APIs) gehören in die CSP in `vercel.json`; `npm run preview` prüft mit denselben Headern.
-- Gelb steht nur für „leuchtet“ oder „hier ist etwas zu tun“. Bezeichner und Texte auf Deutsch, keine Semikolons, einfache Anführungszeichen.
+- **Gelb ist Licht und nie Dekoration:** „jemand ist frei“, „dein Auto ist da“, beim Fahrer „neue Fahrt“. Knöpfe sind nie gelb.
+- **Die weiße Karte (`Zusage`) gibt es erst, wenn ein Mensch zugesagt hat.** Vorher steht dort ein leerer, gestrichelter Rahmen.
+- **Fahrgäste sehen zuerst Zustand und Uhrzeit.** Die Karte öffnet sich nur auf Wunsch und wird erst dann geladen.
+- **Antippen einer Zeile bestellt nie.** Verbindlich ist nur „Zahlungspflichtig bestellen für …“.
+- „Wieder frei“ (`wiederFreiUm`) hängt nicht vom Abholort ab, sonst ließe sich der Fahrer damit einkreisen.
+- Bezeichner und Texte auf Deutsch, keine Semikolons, einfache Anführungszeichen.

@@ -5,6 +5,10 @@ export const BETRIEB = {
   name: 'Taxi Donaukiesel',
   ort: 'Linz',
   telefon: '0732 00 00 00',
+  /** Steht am Schild, bevor jemand einen Abholort nennt. Legt der Betrieb selbst fest. */
+  ueblicheWartezeit: '5 bis 15 Minuten',
+  /** Ziele, die neue Fahrgäste zuerst sehen. Wer schon gefahren ist, sieht die eigenen davor. */
+  ziele: ['klinikum', 'bahnhof', 'flughafen', 'pluscity'],
 }
 
 export const KOLLEGEN = [

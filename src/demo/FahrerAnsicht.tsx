@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Dachschild } from '../bausteine/Dachschild'
-import { Karte, type Nadel } from '../bausteine/Karte'
+import { Gross } from '../bausteine/Gross'
+import type { Nadel } from '../bausteine/Karte'
 import { OrtWahl } from '../bausteine/OrtWahl'
 import { ABLEHNGRUENDE, type Aktion, type Fahrt } from '../shared/fahrt'
 import { euro } from '../shared/tarif'
 import { gehtSichAus, type Dienst } from '../shared/verteilung'
-import { MINUTE, tagUndZeit, uhrzeit } from '../shared/zeit'
-import { useBlatt } from './blatt'
+import { MINUTE, uhrzeit, wann } from '../shared/zeit'
+import { useOben } from './blatt'
+import { istNacht } from './FahrgastAnsicht'
+import { KartenFenster } from './KartenFenster'
 import { ort, route } from './karte-daten'
 import { tue } from './speicher'
 import { gong, sage, still } from './ton'
@@ -17,17 +19,15 @@ import {
 
 type Melde = (text: string) => void
 const minuten = (ms: number) => Math.max(1, Math.ceil(ms / MINUTE))
-const DIENSTE: [Dienst, string][] = [['frei', 'Frei'], ['pause', 'Pause'], ['feierabend', 'Feierabend']]
+const DIENSTE: [Dienst, string, string][] = [['frei', 'Frei', 'Licht an, Bestellungen kommen'], ['pause', 'Pause', 'Nur Vorbestellungen'], ['feierabend', 'Feierabend', 'Nichts, auch fürs Team unsichtbar']]
 
-export function FahrerAnsicht({ w, breit, melde }: { w: Welt; breit: boolean; melde: Melde }) {
+export function FahrerAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
   const [ton, setTon] = useState(true)
   const [telefon, setTelefon] = useState<{ startId?: string }>()
   const ich = fahrerVon(w, w.ich)!
   const aktiv = aktiveFahrt(w, ich.id)
   const anfragen = anfragenFuer(w, ich.id)
-  const { ref, rand } = useBlatt(breit, `${ich.id}/${aktiv?.id ?? ''}/${aktiv?.status ?? ''}/${anfragen[0]?.id ?? ''}`)
-  const geplant = w.fahrten.filter((f) => f.fahrerId === ich.id && f.status === 'geplant').sort((a, b) => a.abholung - b.abholung)
-  const fertig = w.fahrten.filter((f) => f.fahrerId === ich.id && f.status === 'fertig')
+  const ref = useOben(`${ich.id}/${aktiv?.id ?? ''}/${aktiv?.status ?? ''}/${anfragen[0]?.id ?? ''}/${rollt(ich)}`)
 
   // Jede Anfrage meldet sich einmal je Fahrer mit Gong und Ansage.
   const gemeldet = useRef(new Set<string>())
@@ -43,96 +43,135 @@ export function FahrerAnsicht({ w, breit, melde }: { w: Welt; breit: boolean; me
   })
 
   const mache = (f: Fahrt, a: Aktion) => { if (!tue((x) => handle(x, f.id, a))) melde('Das geht gerade nicht. Vielleicht war jemand schneller.') }
-
-  const gezeigt = aktiv ?? anfragen[0]
-  const linie = useMemo(
-    () => (ich.weg ? route(ich.weg.von, ich.weg.nach).linie : gezeigt ? route(gezeigt.startId, gezeigt.zielId).linie : []),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [ich.weg?.von, ich.weg?.nach, gezeigt?.startId, gezeigt?.zielId],
-  )
-  const nadeln = useMemo<Nadel[]>(
-    () => (gezeigt ? [{ ...ort(gezeigt.startId), art: 'start' }, { ...ort(gezeigt.zielId), art: 'ziel' }] : []),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [gezeigt?.startId, gezeigt?.zielId],
-  )
-  const team = w.fahrer.filter((f) => f.dienst !== 'feierabend' || f.id === ich.id)
-  const autos = team.map((f) => ({ id: f.id, ...lage(f), kuerzel: f.id === ich.id ? 'Du' : f.name, ich: f.id === ich.id, matt: f.id !== ich.id && !istFrei(w, f) }))
+  const dienst = (d: Dienst) => tue((x) => setzeDienst(x, ich.id, d))
+  const faehrt = rollt(ich)
+  // Eine Anfrage macht den Bildschirm hell. Während der Fahrt bleibt er dunkel, dann meldet sie nur der Ton.
+  const ruft = !faehrt && !aktiv && !telefon && anfragen.length > 0
 
   return (
-    <section className="flaeche dunkel" aria-label="Ansicht für Fahrer">
-      <Karte
-        stil="dunkel" beschreibung="Karte mit dem Team und deiner Strecke" linie={linie} nadeln={nadeln} autos={autos} rand={rand}
-        rahmen={linie.length > 1 ? linie : autos.map((a) => [a.lng, a.lat])}
-        rahmenSchluessel={`${ich.id}/${ich.weg?.nach ?? ''}/${gezeigt?.id ?? ''}/${gezeigt?.status ?? ''}`}
-      />
-      <article className="blatt" ref={ref}>
-        <div className="kopf">
-          <Dachschild an={istFrei(w, ich)} text="Taxi" />
-          <label className="ichbin"><span className="nur-vorlesen">Du spielst</span>
-            <select value={ich.id} onChange={(e) => { const id = e.target.value; setTelefon(undefined); tue((x) => ({ ...x, ich: id })) }}>
-              {w.fahrer.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
-            </select>
-            <span>{ich.auto}</span>
-          </label>
-          <button type="button" className="knopf still" aria-pressed={ton} onClick={() => { if (ton) still(); setTon(!ton) }}>{ton ? 'Ton an' : 'Ton aus'}</button>
-        </div>
+    <section className="schild fahrer" data-licht={ruft ? 'an' : 'aus'} data-nacht={istNacht(w.uhr) ? '' : undefined} aria-label="Ansicht für Fahrer">
+      <div className="licht" style={{ transform: `translateY(${ruft ? 0 : 100}%)` }} />
+      <div className="lauf" ref={ref} tabIndex={-1}>
+        <div className="spalte">
+          <header className="firma">
+            <label><span className="nur-vorlesen">Du spielst</span>
+              <select value={ich.id} onChange={(e) => { const id = e.target.value; setTelefon(undefined); tue((x) => ({ ...x, ich: id })) }}>
+                {w.fahrer.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
+              </select>
+            </label>
+            <button type="button" aria-pressed={ton} onClick={() => { if (ton) still(); setTon(!ton) }}>{ton ? 'Ton an' : 'Ton aus'}</button>
+          </header>
 
-        {telefon ? (
-          <OrtWahl
-            titel={telefon.startId ? `Von ${ort(telefon.startId).name} nach …` : 'Telefonfahrt: Abholung wo?'} ohne={telefon.startId} zurueck={() => setTelefon(undefined)}
-            key={telefon.startId ?? 'start'}
-            wahl={(id) => {
-              if (!telefon.startId) return setTelefon({ startId: id })
-              const { startId } = telefon
-              if (!tue((x) => telefonfahrt(x, startId, id))) melde('Du bist gerade nicht frei.')
-              setTelefon(undefined)
-            }}
-          />
-        ) : (
-          <>
-            {rollt(ich) && <p className="sperre"><b>Du fährst.</b> Die Knöpfe gehen wieder, sobald das Auto steht.</p>}
-            {aktiv && <Aktiv w={w} ich={ich} f={aktiv} mache={mache} />}
-            {anfragen.map((f) => <Anfrage key={f.id} w={w} ich={ich} f={f} mache={mache} />)}
-
-            {!aktiv && !anfragen.length && (
-              <p className="ruhig">{ich.dienst === 'frei' ? 'Bereit. Neue Bestellungen melden sich mit Ton und Ansage.'
-                : ich.dienst === 'pause' ? 'Pause. Sofortfahrten gehen an die anderen, Vorbestellungen siehst du weiter.' : 'Feierabend. Du bekommst nichts und bist für das Team unsichtbar.'}</p>
-            )}
-
-            {!aktiv && (
-              <div className="schalter" role="group" aria-label="Dein Status">
-                {DIENSTE.map(([d, text]) => <button key={d} type="button" aria-pressed={ich.dienst === d} disabled={rollt(ich)} onClick={() => tue((x) => setzeDienst(x, ich.id, d))}>{text}</button>)}
-              </div>
-            )}
-            {!aktiv && ich.dienst === 'frei' && (
-              <button type="button" className="knopf" disabled={rollt(ich)} onClick={() => setTelefon({})}>Telefonfahrt eintragen</button>
-            )}
-
-            {geplant.length > 0 && (
-              <div className="liste">
-                <h2>Geplant</h2>
-                {geplant.map((f) => <Geplant key={f.id} w={w} ich={ich} f={f} mache={mache} />)}
-              </div>
-            )}
-
-            <div className="liste">
-              <h2>Team</h2>
-              {w.fahrer.filter((f) => f.id !== ich.id).map((f) => <p key={f.id}><b>{f.name}</b><span>{lagebericht(w, f)}</span></p>)}
-            </div>
-
-            {fertig.length > 0 && (
-              <div className="liste">
-                <h2>Heute</h2>
-                {fertig.map((f) => (
-                  <p key={f.id}><span>{ort(f.startId).name} → {ort(f.zielId).name}, {f.zahlungsart === 'karte' ? 'Karte' : 'bar'}</span><b>{euro(f.preis.betrag)}</b></p>
+          {faehrt ? <AmSteuer w={w} ich={ich} aktiv={aktiv} wartend={anfragen.length} />
+            : telefon ? (
+              <OrtWahl
+                titel={telefon.startId ? `Von ${ort(telefon.startId).name} nach …` : 'Anruf: Abholung wo?'} ohne={telefon.startId} zurueck={() => setTelefon(undefined)}
+                key={telefon.startId ?? 'start'}
+                wahl={(id) => {
+                  if (!telefon.startId) return setTelefon({ startId: id })
+                  const { startId } = telefon
+                  if (!tue((x) => telefonfahrt(x, startId, id))) melde('Du bist gerade nicht frei.')
+                  setTelefon(undefined)
+                }}
+              />
+            ) : (
+              <>
+                {aktiv && <Aktiv w={w} ich={ich} f={aktiv} mache={mache} />}
+                {anfragen.map((f) => <Anfrage key={f.id} w={w} ich={ich} f={f} mache={mache} />)}
+                {!aktiv && !ruft && (ich.dienst === 'besetzt' ? (
+                  <>
+                    <div className="zustand"><Gross als="h1" text="Besetzt" /><p>Jemand ist bei dir eingestiegen. Neue Bestellungen gehen ans Team.</p></div>
+                    <button type="button" className="knopf riesig" onClick={() => dienst('frei')}>Wieder frei</button>
+                  </>
+                ) : (
+                  <>
+                    <div className="lichtschalter" role="group" aria-label="Dein Licht">
+                      {DIENSTE.map(([d, text, satz]) => <button key={d} type="button" aria-pressed={ich.dienst === d} onClick={() => dienst(d)}><b>{text}</b><span>{satz}</span></button>)}
+                    </div>
+                    <p className="leise">Schaltet nur taksi, nicht dein Dachschild.</p>
+                    {ich.dienst === 'frei' && (
+                      <div className="zwei">
+                        <button type="button" className="knopf hoch" onClick={() => dienst('besetzt')}>Einsteiger<small>Jemand steigt so ein</small></button>
+                        <button type="button" className="knopf hoch" onClick={() => setTelefon({})}>Anruf<small>Fahrt eintragen</small></button>
+                      </div>
+                    )}
+                  </>
                 ))}
-                <p className="summe"><span>{fertig.length === 1 ? '1 Fahrt' : `${fertig.length} Fahrten`}</span><b>{euro(fertig.reduce((s, f) => s + f.preis.betrag, 0))}</b></p>
-              </div>
+                {!ruft && <><Tag w={w} ich={ich} mache={mache} /><Team w={w} ich={ich} aktiv={aktiv} /></>}
+              </>
             )}
-          </>
-        )}
-      </article>
+        </div>
+      </div>
     </section>
+  )
+}
+
+/** Alles, was man beim Fahren wissen muss, und nichts, was man antippen könnte. */
+function AmSteuer({ w, ich, aktiv, wartend }: { w: Welt; ich: Fahrer; aktiv?: Fahrt; wartend: number }) {
+  const hin = ich.weg ? ort(ich.weg.nach) : undefined
+  return (
+    <div className="amsteuer">
+      <p>{aktiv?.status === 'fahrt' ? 'Zum Ziel' : 'Zur Abholung'}</p>
+      <h1>{hin?.name}</h1>
+      <p className="minuten"><b>{minuten(restweg(ich))}</b> min</p>
+      <p>Ankunft gegen {uhrzeit(w.uhr + restweg(ich))}{aktiv?.gast.notiz && <>. „{aktiv.gast.notiz}“</>}</p>
+      <p className="leise">{wartend ? `${wartend === 1 ? 'Eine Anfrage wartet' : `${wartend} Anfragen warten`} auf den nächsten Halt.` : 'Knöpfe gibt es wieder, sobald das Auto steht.'}</p>
+    </div>
+  )
+}
+
+/** Der Arbeitstag als Reihe: gefahren, jetzt, geplant, und dazwischen die Luft. */
+function Tag({ w, ich, mache }: { w: Welt; ich: Fahrer; mache: Mache }) {
+  const meine = w.fahrten.filter((f) => f.fahrerId === ich.id && (f.status === 'fertig' || f.status === 'geplant'))
+    .map((f) => ({ f, um: f.status === 'geplant' ? f.abholung : f.verlauf.find((v) => v.aktion === 'einsteigen')?.um ?? f.abholung }))
+    .sort((a, b) => a.um - b.um)
+  if (!meine.length) return null
+  const summe = meine.filter(({ f }) => f.status === 'fertig').reduce((s, { f }) => s + f.preis.betrag, 0)
+  let ende = w.uhr
+  return (
+    <div className="tag">
+      <h2>Dein Tag{summe > 0 && <span>{euro(summe)} gefahren</span>}</h2>
+      <ol>
+        {meine.map(({ f, um }) => {
+          const los = f.abholung - dauerBis(w, ich, f.startId)
+          const luft = f.status === 'geplant' ? Math.floor((um - ende) / MINUTE) : 0
+          if (f.status === 'geplant') ende = um + route(f.startId, f.zielId).dauer
+          return (
+            <li key={f.id} className={f.status}>
+              {luft >= 10 && <p className="luft">{luft >= 90 ? `${Math.round(luft / 60)} Stunden` : `${luft} min`} Luft</p>}
+              <time>{wann(um, w.uhr)}</time>
+              <div>
+                <p>{ort(f.startId).name} → {ort(f.zielId).name}</p>
+                <p className="leise">{euro(f.preis.betrag)}{f.status === 'fertig' ? `, ${f.zahlungsart === 'karte' ? 'Karte' : 'bar'}` : `, ${f.gast.name}. Losfahren bis ${uhrzeit(los)}.`}</p>
+                {f.status === 'geplant' && (
+                  <>
+                    <button type="button" className="knopf klein" disabled={Boolean(aktiveFahrt(w, ich.id))} onClick={() => mache(f, { typ: 'losfahren', fahrerId: ich.id })}>Losfahren</button>
+                    <Weitergeben w={w} ich={ich} f={f} mache={mache} />
+                  </>
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+    </div>
+  )
+}
+
+function Team({ w, ich, aktiv }: { w: Welt; ich: Fahrer; aktiv?: Fahrt }) {
+  const linie = useMemo(() => (aktiv ? route(aktiv.startId, aktiv.zielId).linie : []), [aktiv])
+  const nadeln = useMemo<Nadel[]>(() => (aktiv ? [{ ...ort(aktiv.startId), art: 'start' }, { ...ort(aktiv.zielId), art: 'ziel' }] : []), [aktiv])
+  const autos = w.fahrer.filter((f) => f.dienst !== 'feierabend' || f.id === ich.id)
+    .map((f) => ({ id: f.id, ...lage(f), kuerzel: f.id === ich.id ? 'Du' : f.name, ich: f.id === ich.id, matt: f.id !== ich.id && !istFrei(w, f) }))
+  return (
+    <div className="team">
+      <h2>Team</h2>
+      <ul>
+        {w.fahrer.filter((f) => f.id !== ich.id).map((f) => <li key={f.id}><i className={istFrei(w, f) ? 'an' : ''} /><b>{f.name}</b><span>{lagebericht(w, f)}</span></li>)}
+      </ul>
+      <KartenFenster titel="Teamkarte zeigen" stil="dunkel" beschreibung="Karte mit dem Team" linie={linie} nadeln={nadeln} autos={autos}
+        rahmen={autos.map((a) => [a.lng, a.lat])} rahmenSchluessel={`${ich.id}/${autos.length}`} />
+    </div>
   )
 }
 
@@ -140,14 +179,13 @@ function lagebericht(w: Welt, f: Fahrer): string {
   if (f.dienst === 'feierabend') return 'Feierabend'
   const a = aktiveFahrt(w, f.id)
   if (a) return a.status === 'fahrt' ? `fährt nach ${ort(a.zielId).name}` : `holt jemanden ab: ${ort(a.startId).name}`
-  return f.dienst === 'pause' ? 'Pause' : rollt(f) ? 'frei, rollt gerade' : `frei, steht: ${ort(f.ortId).name}`
+  return f.dienst === 'pause' ? 'Pause' : f.dienst === 'besetzt' ? 'besetzt' : `frei, steht: ${ort(f.ortId).name}`
 }
 
 type Mache = (f: Fahrt, a: Aktion) => void
 
 function Anfrage({ w, ich, f, mache }: { w: Welt; ich: Fahrer; f: Fahrt; mache: Mache }) {
   const [ablehnen, setAblehnen] = useState(false)
-  const gesperrt = rollt(ich)
   const vorbestellt = f.art === 'vorbestellung' || f.status === 'geplant'
   const anfahrt = dauerBis(w, ich, f.startId)
   const naechste = vorbestellt ? undefined : naechsteVorbestellung(w, ich.id)
@@ -159,12 +197,12 @@ function Anfrage({ w, ich, f, mache }: { w: Welt; ich: Fahrer; f: Fahrt; mache: 
     <div className="anfrage">
       <p className="frist">
         {von ? `${von} gibt weiter` : vorbestellt ? 'Neue Vorbestellung' : 'Neue Fahrt'}
-        {frist !== undefined && !gesperrt && <span>noch {Math.ceil(frist / 1000)} s</span>}
+        {frist !== undefined && <span>noch {Math.ceil(frist / 1000)} s</span>}
       </p>
       <Strecke f={f} />
       <p className="fakten">
-        <b>{euro(f.preis.betrag)}</b>
-        <span>{vorbestellt ? `Abholung ${tagUndZeit(f.abholung)}` : `${minuten(anfahrt)} min Anfahrt`}</span>
+        <b className="betrag">{euro(f.preis.betrag)}</b>
+        <span>{vorbestellt ? `Abholung ${wann(f.abholung, w.uhr)}` : `${minuten(anfahrt)} min Anfahrt`}</span>
         <span>{f.personen === 1 ? '1 Person' : `${f.personen} Personen`}</span>
       </p>
       {f.gast.notiz && <p className="notiz">„{f.gast.notiz}“</p>}
@@ -173,20 +211,20 @@ function Anfrage({ w, ich, f, mache }: { w: Welt; ich: Fahrer; f: Fahrt; mache: 
       {ablehnen ? (
         <div className="gruende">
           <p>Warum nicht?</p>
-          {ABLEHNGRUENDE.map((grund) => <button key={grund} type="button" className="knopf" disabled={gesperrt} onClick={() => mache(f, { typ: 'ablehnen', fahrerId: ich.id, grund })}>{grund}</button>)}
+          {ABLEHNGRUENDE.map((grund) => <button key={grund} type="button" className="knopf" onClick={() => mache(f, { typ: 'ablehnen', fahrerId: ich.id, grund })}>{grund}</button>)}
           <button type="button" className="knopf still" onClick={() => setAblehnen(false)}>Doch nicht</button>
         </div>
       ) : von ? (
-        <button type="button" className="knopf riesig" disabled={gesperrt} onClick={() => mache(f, { typ: 'uebernehmen', fahrerId: ich.id })}>Übernehmen</button>
+        <button type="button" className="knopf riesig" onClick={() => mache(f, { typ: 'uebernehmen', fahrerId: ich.id })}>Übernehmen</button>
       ) : (
         <>
-          <button type="button" className="knopf riesig" disabled={gesperrt} onClick={() => mache(f, { typ: 'annehmen', fahrerId: ich.id })}>Annehmen</button>
+          <button type="button" className="knopf riesig" onClick={() => mache(f, { typ: 'annehmen', fahrerId: ich.id })}>Annehmen</button>
           {!vorbestellt && (
             <div className="zeile vorschlaege"><span className="nur-vorlesen">Spätere Abholung vorschlagen</span>
-              {[15, 25, 40].map((m) => <button key={m} type="button" className="knopf" disabled={gesperrt} onClick={() => tue((x) => handle(x, f.id, { typ: 'vorschlagen', fahrerId: ich.id, ...vorschlagIn(x, f, m) }))}>in {m} min</button>)}
+              {[15, 25, 40].map((m) => <button key={m} type="button" className="knopf" onClick={() => tue((x) => handle(x, f.id, { typ: 'vorschlagen', fahrerId: ich.id, ...vorschlagIn(x, f, m) }))}>in {m} min</button>)}
             </div>
           )}
-          <button type="button" className="knopf still breit" disabled={gesperrt} onClick={() => setAblehnen(true)}>Ablehnen</button>
+          <button type="button" className="knopf still breit" onClick={() => setAblehnen(true)}>Ablehnen</button>
         </>
       )}
     </div>
@@ -198,12 +236,11 @@ const Strecke = ({ f }: { f: Fahrt }) => (
 )
 
 function Aktiv({ w, ich, f, mache }: { w: Welt; ich: Fahrer; f: Fahrt; mache: Mache }) {
-  const gesperrt = rollt(ich)
   const fahrerId = ich.id
   const hin = ort(f.status === 'fahrt' ? f.zielId : f.startId)
   const titel = f.status === 'angenommen' ? 'Deine nächste Fahrt'
     : f.status === 'da' ? 'Warte auf den Fahrgast'
-      : gesperrt ? `Noch ${minuten(restweg(ich))} min bis ${hin.name}` : `Angekommen: ${hin.name}`
+      : `Angekommen: ${hin.name}`
   return (
     <div className="anfrage laufend">
       <h1>{titel}</h1>
@@ -211,13 +248,13 @@ function Aktiv({ w, ich, f, mache }: { w: Welt; ich: Fahrer; f: Fahrt; mache: Ma
       <p className="fakten"><b>{euro(f.preis.betrag)}</b><span>{f.gast.name}</span>{f.gast.telefon && <span>{f.gast.telefon}</span>}</p>
       {f.gast.notiz && <p className="notiz">„{f.gast.notiz}“</p>}
 
-      {f.status === 'angenommen' && <button type="button" className="knopf riesig" disabled={gesperrt} onClick={() => mache(f, { typ: 'losfahren', fahrerId })}>Losfahren</button>}
-      {f.status === 'unterwegs' && <button type="button" className="knopf riesig" disabled={gesperrt} onClick={() => mache(f, { typ: 'angekommen', fahrerId })}>Bin da</button>}
+      {f.status === 'angenommen' && <button type="button" className="knopf riesig" onClick={() => mache(f, { typ: 'losfahren', fahrerId })}>Losfahren</button>}
+      {f.status === 'unterwegs' && <button type="button" className="knopf riesig" onClick={() => mache(f, { typ: 'angekommen', fahrerId })}>Bin da</button>}
       {f.status === 'da' && <button type="button" className="knopf riesig" onClick={() => mache(f, { typ: 'einsteigen', fahrerId })}>Fahrgast ist da</button>}
       {f.status === 'fahrt' && (
         <div className="zwei">
-          <button type="button" className="knopf riesig" disabled={gesperrt} onClick={() => mache(f, { typ: 'beenden', fahrerId, zahlungsart: 'bar' })}>Bar bezahlt</button>
-          <button type="button" className="knopf riesig" disabled={gesperrt} onClick={() => mache(f, { typ: 'beenden', fahrerId, zahlungsart: 'karte' })}>Karte bezahlt</button>
+          <button type="button" className="knopf riesig" onClick={() => mache(f, { typ: 'beenden', fahrerId, zahlungsart: 'bar' })}>Bar bezahlt</button>
+          <button type="button" className="knopf riesig" onClick={() => mache(f, { typ: 'beenden', fahrerId, zahlungsart: 'karte' })}>Karte bezahlt</button>
         </div>
       )}
       <div className="knoepfe">
@@ -231,34 +268,19 @@ function Aktiv({ w, ich, f, mache }: { w: Welt; ich: Fahrer; f: Fahrt; mache: Ma
   )
 }
 
-function Geplant({ w, ich, f, mache }: { w: Welt; ich: Fahrer; f: Fahrt; mache: Mache }) {
-  const los = f.abholung - dauerBis(w, ich, f.startId)
-  return (
-    <div className="geplant">
-      <p><b>{tagUndZeit(f.abholung)}</b><span>{euro(f.preis.betrag)}</span></p>
-      <p><span>{ort(f.startId).name} → {ort(f.zielId).name}. Losfahren bis {uhrzeit(los)}.</span></p>
-      <div className="knoepfe">
-        <button type="button" className="knopf" disabled={rollt(ich) || Boolean(aktiveFahrt(w, ich.id))} onClick={() => mache(f, { typ: 'losfahren', fahrerId: ich.id })}>Losfahren</button>
-      </div>
-      <Weitergeben w={w} ich={ich} f={f} mache={mache} />
-    </div>
-  )
-}
-
 function Weitergeben({ w, ich, f, mache }: { w: Welt; ich: Fahrer; f: Fahrt; mache: Mache }) {
   const [offen, setOffen] = useState(false)
-  const gesperrt = rollt(ich)
   if (f.weitergabe) {
     const an = f.weitergabe.an === 'alle' ? 'das ganze Team' : fahrerVon(w, f.weitergabe.an)?.name
     return (
       <div className="zeile weitergabe"><p>Angeboten an {an}. Bis jemand übernimmt, bleibt es deine Fahrt.</p>
-        <button type="button" className="knopf" disabled={gesperrt} onClick={() => mache(f, { typ: 'weitergabeZuruecknehmen', fahrerId: ich.id })}>Behalten</button></div>
+        <button type="button" className="knopf" onClick={() => mache(f, { typ: 'weitergabeZuruecknehmen', fahrerId: ich.id })}>Behalten</button></div>
     )
   }
   const moeglich = w.fahrer
     .filter((k) => k.id !== ich.id && k.plaetze >= f.personen && (f.status === 'geplant' ? k.dienst !== 'feierabend' : istFrei(w, k)))
     .sort((a, b) => dauerBis(w, a, f.startId) - dauerBis(w, b, f.startId))
-  if (!offen) return <button type="button" className="knopf still breit" disabled={gesperrt} onClick={() => setOffen(true)}>An Kollegen weitergeben</button>
+  if (!offen) return <button type="button" className="knopf still breit" onClick={() => setOffen(true)}>An Kollegen weitergeben</button>
   const gib = (an: string) => { mache(f, { typ: 'weitergeben', fahrerId: ich.id, an }); setOffen(false) }
   return (
     <div className="gruende">

@@ -19,12 +19,24 @@
 
 ## Demo zeigen (3 Minuten)
 
-1. Am Handy `/demo` öffnen. Als Fahrgast den Flughafen wählen und bestellen.
-2. Auf „Fahrer“ wechseln, annehmen, losfahren. Auf „Fahrgast“ wechseln und das Auto kommen sehen.
+1. Am Handy die Startseite öffnen und Namen und Autofarbe des Taxlers eintragen. Dann „In der Demo öffnen“, den Flughafen antippen und bestellen.
+2. Bei „Gesendet“ kurz stoppen (Frage unten). Auf „Fahrer“ wechseln, annehmen, losfahren. Auf „Fahrgast“ wechseln und zusehen, wie das Licht steigt.
 3. „Von vorn“. Diesmal annehmen und an Kollegen weitergeben.
-4. „Von vorn“. Status auf Pause stellen und bestellen: Ein Kollege übernimmt von selbst.
+4. „Von vorn“. Das Licht auf Pause stellen und bestellen: Ein Kollege übernimmt von selbst.
 
 Dann das Handy übergeben und zuschauen. Wo zögert die Person? Das ist mehr wert als jede Meinung.
+
+## Mit Fahrgästen, am besten fünf über 65
+
+Handy in die Hand geben, nichts erklären.
+
+1. Erster Bildschirm: „Was sagt dir das?“
+2. Bei „Gesendet“: „Kommt sicher jemand?“ Richtig ist: noch nicht.
+3. Bei „Fix“ oder „Ayla kommt“: dieselbe Frage. Richtig ist: ja.
+4. „Wo ist das Auto gerade?“ Suchen sie die Karte, oder genügen die Minuten?
+5. „Würdest du so bestellen oder lieber anrufen? Warum?“
+
+Halten zwei von fünf „Gesendet“ für eine Zusage, ändern wir diesen Bildschirm zuerst.
 
 ## Entscheidung
 

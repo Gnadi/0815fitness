@@ -1,0 +1,12 @@
+# Hinweise für Coding-Agents
+
+taksi ist eine Bestellseite für Taxiunternehmen. Plan, Entscheidungen und Phasen: `docs/PLAN.md`. Vor jedem Commit: `npm test` und `npm run build`.
+
+- **Fahrten ändern nur über `wende` (`src/shared/fahrt.ts`).** Neue Übergänge brauchen einen Test.
+- **`src/shared/` importiert weder React noch den Browser noch Demo-Daten.** Der Code läuft später auch in Cloud Functions.
+- **Preise in ganzen Cent**, immer über `fixpreis` und damit gegen die Gebietsregel geprüft. Tarife und Anzeige rechnen in `Europe/Vienna`.
+- **Der Fahrgast sieht das Auto erst, wenn `zeigtStandort` es erlaubt.** Vorher nur `grobeWartezeit`, sonst ließe sich der Fahrer orten.
+- **Rollt das Auto, nimmt die App vom Fahrer nichts an** (`handle` in `src/demo/welt.ts`).
+- **Knöpfe, die ihren Platz mit einem Absende-Knopf teilen, brauchen einen eigenen `key`.** Sonst schickt der Browser das Formular beim Umschalten ab.
+- Neue fremde Adressen (Karten, APIs) gehören in die CSP in `vercel.json`; `npm run preview` prüft mit denselben Headern.
+- Gelb steht nur für „leuchtet“ oder „hier ist etwas zu tun“. Bezeichner und Texte auf Deutsch, keine Semikolons, einfache Anführungszeichen.

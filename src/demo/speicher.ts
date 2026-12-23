@@ -1,0 +1,48 @@
+// Verbindet die Demo-Welt mit React. Beide Ansichten lesen denselben Zustand.
+import { useSyncExternalStore } from 'react'
+import { neueWelt, rollt, schritt, type Welt } from './welt'
+
+let welt: Welt = neueWelt(Date.now())
+const hoerer = new Set<() => void>()
+let uhr: ReturnType<typeof setInterval> | undefined
+let zuletzt = 0
+
+const melde = () => { for (const h of hoerer) h() }
+
+function tick() {
+  // Schläft der Browser-Tab, holt die Demo höchstens eine Sekunde nach.
+  const echt = Math.min(1000, performance.now() - zuletzt)
+  // Steht alles, reicht ein ruhiger Takt für Uhr und Fristen.
+  if (echt < 500 && !welt.fahrer.some(rollt)) return
+  zuletzt = performance.now()
+  welt = schritt(welt, echt)
+  melde()
+}
+
+function abonniere(h: () => void) {
+  hoerer.add(h)
+  if (!uhr) {
+    zuletzt = performance.now()
+    uhr = setInterval(tick, 100)
+  }
+  return () => {
+    hoerer.delete(h)
+    if (!hoerer.size) {
+      clearInterval(uhr)
+      uhr = undefined
+    }
+  }
+}
+
+export const useWelt = () => useSyncExternalStore(abonniere, () => welt)
+
+/** Ändert die Welt. Gibt false zurück, wenn die Aktion nicht erlaubt war. */
+export function tue(aenderung: (w: Welt) => Welt | null): boolean {
+  const neu = aenderung(welt)
+  if (!neu) return false
+  welt = neu
+  melde()
+  return true
+}
+
+export const vonVorn = () => tue((w) => ({ ...neueWelt(Date.now()), zeitraffer: w.zeitraffer }))

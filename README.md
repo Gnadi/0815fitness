@@ -1,38 +1,42 @@
-# Die Radlbäckerin · Linz (Mockup)
+# taksi
 
-Klick-Mockup einer Webseite, auf der man Gebäck für **Sonntag** vorbestellt, das dann
-per **Lastenrad** in Linz zugestellt wird. Kein Backend – Bestellungen werden nicht verschickt,
-der Warenkorb startet bei jedem Laden leer und wird nirgends gespeichert.
+Eine eigene Bestellseite für jedes Taxiunternehmen: Fahrgäste sehen, ob jemand frei ist, bestellen zum Fixpreis und
+verfolgen das Auto auf der Karte. Das Team teilt sich die Anfragen und gibt Fahrten untereinander weiter.
+
+**Stand: Klick-Demo.** Erfundener Betrieb, simulierte Autos, kein Backend. Man kann noch kein echtes Taxi bestellen.
+Wie es weitergeht, steht in [docs/PLAN.md](docs/PLAN.md), der Leitfaden für Gespräche mit Taxlern in [docs/INTERVIEWS.md](docs/INTERVIEWS.md).
 
 ```bash
 npm install
-npm run dev     # Entwicklungsserver
-npm test        # Tests der Datums-/Preislogik
-npm run build   # Typecheck, Build, PWA und Vorrendern des Zettels
+npm run dev       # http://localhost:5173/demo
+npm test          # Tarif, Fahrtablauf, Simulation
+npm run build     # Typprüfung und Build
+npm run preview   # Build mit denselben Sicherheits-Headern wie auf Vercel
 ```
 
-### Ladezeit & PWA
+## Was die Demo zeigt
 
-- **Vorgerendert:** `npm run build` rendert den Zettel einmal zu HTML (`src/entry-server.tsx`, `scripts/prerender.mjs`,
-  Zeitzone Europe/Vienna). Er ist sofort sichtbar, React übernimmt danach mit der echten Uhrzeit.
-  CSS wird ins HTML eingebettet, die zwei wichtigsten Schriften werden vorgeladen.
-- **Schriften** liegen zugeschnitten in `src/fonts` (nur Latein + deutsche Zeichen, nur genutzte Gewichte):
-  152 KB statt 444 KB. Neu erzeugen mit `scripts/schriften-zuschneiden.sh` (braucht `pip install fonttools brotli`).
-- **Motion** wird schlank geladen (`LazyMotion`), die Animations-Features kommen als eigener Chunk nach.
-- **PWA:** installierbar (Manifest mit Screenshots, Verknüpfung, maskierbarem Icon, Apple-Icon), komplett offline
-  nutzbar, mit Install- und Offline-Hinweis. `vercel.json` setzt lange Cache-Zeiten für `assets/`.
+Am Computer stehen Fahrgast und Fahrer nebeneinander, am Handy schaltet man oben um.
 
-Die Seite ist der **Sonntagszettel** der Woche: ein Bestellzettel auf Papier, der sich mit der Woche verändert
-(Zettel offen → Teig ruht → Ofen läuft → Radl unterwegs → Danke). Oben gibt es eine Mockup-„Zeitmaschine“,
-um die Phasen vorzuführen. Schriften: Newsreader und Shantell Sans (selbst gehostet), Animationen mit [Motion](https://motion.dev).
+- Sofort bestellen, vorbestellen, stornieren, Fixpreis vorab
+- Annehmen, ablehnen mit Grund, spätere Abholung vorschlagen
+- An einen Kollegen oder alle Freien weitergeben; Kollegen handeln von selbst
+- Telefonfahrt eintragen, Status Frei / Pause / Feierabend, Tagesliste
+- Knöpfe sind gesperrt, solange das Auto rollt; neue Anfragen melden sich mit Gong und Ansage
+- Der Fahrgast sieht das Auto erst ab der Anfahrt, vorher nur grobe Wartezeiten
 
-Konzept und Business Plan: [docs/KONZEPT.md](docs/KONZEPT.md) · UX-Recherche: [docs/UX-RECHERCHE.md](docs/UX-RECHERCHE.md).
+Zehn Orte in und um Linz sind wählbar. Preise sind Beispiele; das Linzer Mindestentgelt stammt aus der Fassung von 2022 und ist überholt.
 
-## Ablauf
+## Aufbau
 
-1. Gebäck auf dem Zettel ankreuzen (oder „wie letzte Woche“)
-2. Gasse, Uhrzeit und Bezahlung einkreisen, optional ein Sackerl für die Nachbarschaft spendieren
-3. Zettel abgeben – man behält den abgerissenen Abschnitt (mit Kalendereintrag)
+| | |
+|---|---|
+| `src/shared/` | Fahrtablauf, Tarif, Zeit, Fahrersuche. Reines TypeScript, später auch für die Cloud Functions |
+| `src/demo/` | Demo-Welt mit Fahrern und Uhr, beide Ansichten, Orte und Routen |
+| `src/bausteine/` | Karte, Ortsliste, Dachschild |
+| `scripts/demo-daten.mjs` | Lädt die Routen einmalig neu (`npm run demo:daten`) |
 
-Bestellschluss ist **Freitag 20:00** für den kommenden Sonntag; danach rutscht die
-Bestellung automatisch auf den Sonntag darauf. Zustellung kostet 2,50 €, ab 20 € gratis. Gassen, Mengen und Preise sind Platzhalter in `src/data/produkte.ts`.
+Karte: [MapLibre](https://maplibre.org) mit [OpenFreeMap](https://openfreemap.org), Daten © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende.
+Die Routen in `src/demo/routen.json` sind mit [OSRM](https://project-osrm.org) aus OpenStreetMap berechnet (ODbL). Schrift: Overpass (OFL).
+
+Lizenz: [MIT](LICENSE)

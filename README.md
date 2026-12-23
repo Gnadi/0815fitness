@@ -36,3 +36,13 @@ Konzept und Business Plan: [docs/KONZEPT.md](docs/KONZEPT.md) · UX-Recherche: [
 
 Bestellschluss ist **Freitag 20:00** für den kommenden Sonntag; danach rutscht die
 Bestellung automatisch auf den Sonntag darauf. Zustellung kostet 2,50 €, ab 20 € gratis. Gassen, Mengen und Preise sind Platzhalter in `src/data/produkte.ts`.
+
+## Lizenz
+
+Copyright (C) 2026 Johannes Gnadlinger
+
+Diese Website ist freie Software unter der GNU Affero General Public License, Version 3
+oder (nach Wahl) jeder späteren Version (`AGPL-3.0-or-later`), siehe
+[LICENSE](LICENSE). Jede:r darf sie nutzen, untersuchen, ändern und weitergeben,
+auch geschäftlich. Wer eine geänderte Version weitergibt oder andere sie über ein
+Netzwerk nutzen lässt, muss ihnen deren Quellcode unter derselben Lizenz anbieten.

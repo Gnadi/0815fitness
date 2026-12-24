@@ -1,6 +1,7 @@
 // Die Welt der Demo: vier Fahrer, ihre Autos, die Aufträge und eine Uhr. Reine Funktionen ohne React und ohne
 // Browser. Ab Phase 3 ersetzen Firestore und die Realtime Database diese Datei; `shared/` bleibt.
 import { ANTWORTFRIST, istAktiv, istOffen, wende, type Aktion, type Fahrt } from '../shared/fahrt'
+import type { Wagen } from '../shared/auto'
 import { fixpreis, type Preis } from '../shared/tarif'
 import { MINUTE } from '../shared/zeit'
 import { aufViertel, type Dienst } from '../shared/verteilung'
@@ -9,8 +10,8 @@ import { luftlinie } from '../shared/adressen'
 import { lageAuf, ort, route, type Lage } from './karte-daten'
 
 export interface Weg { von: string; nach: string; dauer: number; vergangen: number }
-export interface Fahrer {
-  id: string; name: string; auto: string; farbe: string; kennzeichen: string; plaetze: number
+export interface Fahrer extends Wagen {
+  id: string; name: string; auto: string; kennzeichen: string; plaetze: number
   dienst: Dienst
   /** Wo das Auto steht oder zuletzt gestanden ist. */
   ortId: string

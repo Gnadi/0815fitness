@@ -1,4 +1,5 @@
 // Das erfundene Taxiunternehmen der Demo. Namen, Kennzeichen und Preise sind Beispiele.
+import type { Wagen } from '../shared/auto'
 import type { Betriebstarif, Gebietsregel, TagNacht } from '../shared/tarif'
 
 export const BETRIEB = {
@@ -12,11 +13,11 @@ export const BETRIEB = {
 }
 
 export const KOLLEGEN = [
-  { id: 'ayla', name: 'Ayla', auto: 'Škoda Superb Kombi', farbe: 'silber', kennzeichen: 'L DEMO 1', plaetze: 4, ortId: 'bahnhof' },
-  { id: 'bogdan', name: 'Bogdan', auto: 'VW Touran', farbe: 'schwarz', kennzeichen: 'L DEMO 2', plaetze: 6, ortId: 'designcenter' },
-  { id: 'christa', name: 'Christa', auto: 'VW ID.4', farbe: 'weiß', kennzeichen: 'L DEMO 3', plaetze: 4, ortId: 'jku' },
-  { id: 'deniz', name: 'Deniz', auto: 'Mercedes E-Klasse', farbe: 'schwarz', kennzeichen: 'L DEMO 4', plaetze: 4, ortId: 'stahlwelt' },
-] as const
+  { id: 'ayla', name: 'Ayla', auto: 'Škoda Superb Kombi', form: 'kombi', farbe: 'silber', kennzeichen: 'L DEMO 1', plaetze: 4, ortId: 'bahnhof' },
+  { id: 'bogdan', name: 'Bogdan', auto: 'VW Touran', form: 'van', farbe: 'schwarz', kennzeichen: 'L DEMO 2', plaetze: 6, ortId: 'designcenter' },
+  { id: 'christa', name: 'Christa', auto: 'VW ID.4', form: 'suv', farbe: 'weiss', kennzeichen: 'L DEMO 3', plaetze: 4, ortId: 'jku' },
+  { id: 'deniz', name: 'Deniz', auto: 'Mercedes E-Klasse', form: 'limousine', farbe: 'schwarz', kennzeichen: 'L DEMO 4', plaetze: 4, ortId: 'stahlwelt' },
+] as const satisfies readonly (Wagen & Record<string, unknown>)[]
 
 /**
  * Mindestentgelte für bestellte Fahrten in Linz, Fassung vom 13.6.2022. ÜBERHOLT: Seit 10.2.2025 gilt ein neuer

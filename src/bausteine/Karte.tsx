@@ -6,7 +6,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 setWorkerUrl(workerUrl)
 
 type Punkt = [number, number]
-export interface Auto { id: string; lng: number; lat: number; kurs: number; kuerzel?: string; matt?: boolean; ich?: boolean }
+export interface Auto { id: string; lng: number; lat: number; kurs: number; kuerzel?: string; matt?: boolean; ich?: boolean; lack?: string }
 export interface Nadel { id: string; lng: number; lat: number; name: string; art: 'start' | 'ziel' | 'wahl' }
 
 interface Eigenschaften {
@@ -129,6 +129,7 @@ export function Karte(p: Eigenschaften) {
       a.soll = auto
       const element = a.marker.getElement()
       element.classList.add('auto')
+      element.style.setProperty('--autolack', auto.lack ?? '#fff')
       element.classList.toggle('matt', Boolean(auto.matt))
       element.classList.toggle('ich', Boolean(auto.ich))
       element.querySelector('.auto-name')!.textContent = auto.kuerzel ?? ''

@@ -48,7 +48,10 @@ Bestellung aus und füllt sich wieder, während das Auto näher kommt.
   Zeitangaben helfen. Von zehn geprüften Taxi-Seiten zeigte keine, ob gerade jemand frei ist.
 - **Der Gegner heißt „Ich ruf halt an“, nicht Uber.** Deshalb: zuerst der Abholort, eigene letzte Fahrten oben, Telefonnummer immer sichtbar.
 - **Die weiße Karte ist die Zusage.** Sie erscheint erst, wenn ein Mensch angenommen hat.
-- **Die Autofarbe gehört dem Unternehmen, das Licht ist für alle gleich.**
+- **Die Seitenfarbe gehört dem Unternehmen, das Licht ist für alle gleich.**
+- **Das Auto ist zu sehen, sobald jemand zugesagt hat.** Ein Modell in Form und Farbe des echten Wagens, damit man es auf der Straße erkennt. Sein Dachschild
+  leuchtet, wenn es dasteht. Vier Formen in acht Farben statt einzelner Automarken: genügt zum Erkennen, und es braucht keine Rechte der Hersteller.
+- **Das Logo ist das Dachschild mit „taksi“.** Es steht auf jeder Seite neben dem Namen des Unternehmens und auf jedem Automodell.
 
 Geprüft und verworfen: Bestellen per Sprache (am iPhone unzuverlässig, am Android nicht lokal), Abfahrtstafel (die Zeilen mit Ziel und Preis
 blieben), Zeitband (daraus wurde „Dort sein um“), Türklingel (daraus wurde der QR-Code, der den Abholort kennt), Bestellung als ausfüllbarer Satz.

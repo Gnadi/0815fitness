@@ -20,7 +20,7 @@ Für den Pilot suchen wir ein Unternehmen mit **einer gemeinsamen Konzession**. 
 
 ## Demo zeigen (3 Minuten)
 
-1. Am Handy die Startseite öffnen und Namen und Autofarbe des Taxlers eintragen. Dann „In der Demo öffnen“, den Flughafen antippen und bestellen. Danach einmal mit „Mein Standort“ und einer Adresse, die der Taxler gerade nennt.
+1. Am Handy die Startseite öffnen und Namen, Autoform und Farbe des Taxlers eintragen. In der Demo fährt dann Ayla dieses Auto. Dann „In der Demo öffnen“, den Flughafen antippen und bestellen. Danach einmal mit „Mein Standort“ und einer Adresse, die der Taxler gerade nennt.
 2. Bei „Gesendet“ kurz stoppen (Frage unten). Auf „Fahrer“ wechseln, annehmen, losfahren. Auf „Fahrgast“ wechseln und zusehen, wie das Licht steigt.
 3. „Von vorn“. Diesmal annehmen und an Kollegen weitergeben.
 4. „Von vorn“. Das Licht auf Pause stellen und bestellen: Ein Kollege übernimmt von selbst.
@@ -34,8 +34,9 @@ Handy in die Hand geben, nichts erklären.
 1. Erster Bildschirm: „Was sagt dir das?“
 2. Bei „Gesendet“: „Kommt sicher jemand?“ Richtig ist: noch nicht.
 3. Bei „Fix“ oder „Ayla kommt“: dieselbe Frage. Richtig ist: ja.
-4. „Wo ist das Auto gerade?“ Suchen sie die Karte, oder genügen die Minuten?
-5. „Würdest du so bestellen oder lieber anrufen? Warum?“
+4. Bei „Fix“ das Handy wegnehmen: „Nach welchem Auto schaust du?“ Richtig sind Form und Farbe, noch besser das Kennzeichen.
+5. „Wo ist das Auto gerade?“ Suchen sie die Karte, oder genügen die Minuten?
+6. „Würdest du so bestellen oder lieber anrufen? Warum?“
 
 Halten zwei von fünf „Gesendet“ für eine Zusage, ändern wir diesen Bildschirm zuerst.
 

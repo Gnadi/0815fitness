@@ -1,8 +1,11 @@
 import { useState, type CSSProperties } from 'react'
-import { lackStil, setzeAuftritt, useAuftritt, VORGABE } from './bausteine/auftritt'
+import { AutoBild } from './bausteine/AutoBild'
+import { lackStil, musterWagen, setzeAuftritt, useAuftritt, VORGABE, type Auftritt } from './bausteine/auftritt'
 import { Gross } from './bausteine/Gross'
+import { Marke } from './bausteine/Marke'
 import { Kennzeichen, Zusage } from './bausteine/Zusage'
 import { ort, route } from './demo/karte-daten'
+import { AUTOFARBEN, FORMEN, type Autofarbe, type Form, type Wagen } from './shared/auto'
 import { abholungFuer, aufViertel } from './shared/verteilung'
 import { alsEingabe, ausEingabe, MINUTE, uhrzeit, wandzeit } from './shared/zeit'
 
@@ -14,16 +17,18 @@ const TERMINE = [['klinikum', 'Kepler Uniklinikum'], ['pluscity', 'PlusCity'], [
 export function Startseite() {
   const auftritt = useAuftritt()
   const [an, setAn] = useState(true)
+  const wagen = musterWagen(auftritt)
   const [wieder] = useState(() => uhrzeit(aufViertel(Date.now() + 20 * MINUTE)))
 
   return (
     <main className="start" data-licht={an ? 'an' : 'aus'} style={lackStil(auftritt.lack)}>
       <section className="buehne" data-licht={an ? 'an' : 'aus'}>
         <div className="licht" style={{ transform: `translateY(${an ? 0 : 100}%)` }} />
-        <header><b className="marke">taksi</b><a href={QUELLTEXT}>Quelltext</a></header>
+        <header><a href={QUELLTEXT}>Quelltext</a></header>
         <div className="wort">
-          <Gross text={an ? 'Frei' : wieder} vorlesen={an ? 'Beispiel: Ein Wagen ist frei' : `Beispiel: Alle unterwegs, wieder frei gegen ${wieder}`} />
-          <p>{an ? 'Das sehen Fahrgäste, wenn jemand frei ist.' : 'Das sehen sie, wenn alle unterwegs sind.'} Ein Beispiel, hier kommt kein echtes Taxi.</p>
+          <Gross text="taksi" />
+          <AutoBild wagen={wagen} an={an} />
+          <p aria-live="polite">{an ? <><b>Licht an:</b> Jemand ist frei.</> : <><b>Licht aus:</b> Alle unterwegs, wieder frei gegen {wieder}.</>} <span>Ein Beispiel, hier kommt kein echtes Taxi.</span></p>
         </div>
         <div className="unten">
           <div>
@@ -41,9 +46,9 @@ export function Startseite() {
         <h2 id="ablauf">Vier Momente, und bei jedem ist klar, ob jemand kommt.</h2>
         <ol>
           <Moment licht={0} titel="Gesendet" satz="Noch hat niemand zugesagt. Der Rahmen bleibt leer."><Zusage fix={false}><p>Hier steht gleich ein Name.</p></Zusage></Moment>
-          <Moment licht={0} titel="Fix" satz="Ein Mensch sagt zu. Erst jetzt gibt es die weiße Karte."><Zusage fix><h3>Ayla hat zugesagt.</h3><p>Škoda, silber</p></Zusage></Moment>
-          <Moment licht={0.55} titel="Unterwegs" satz="Das Licht steigt, je näher das Auto kommt."><Zusage fix><h3>Ayla kommt.</h3><p className="minuten"><b>4</b> min</p></Zusage></Moment>
-          <Moment licht={1} titel="Da" satz="Voll erleuchtet. Das Kennzeichen steht groß da."><Zusage fix><h3>Ayla ist da.</h3><Kennzeichen text="L DEMO 1" /></Zusage></Moment>
+          <Moment licht={0} titel="Fix" satz="Ein Mensch sagt zu. Erst jetzt siehst du, wer kommt und mit welchem Auto."><Zusage fix><h3>Ayla hat zugesagt.</h3><AutoBild wagen={wagen} /></Zusage></Moment>
+          <Moment licht={0.55} titel="Unterwegs" satz="Das Licht steigt, je näher das Auto kommt."><Zusage fix><h3>Ayla kommt.</h3><p className="minuten"><b>4</b> min</p><AutoBild wagen={wagen} /></Zusage></Moment>
+          <Moment licht={1} titel="Da" satz="Alles leuchtet, auch das Schild am Dach. Das Kennzeichen steht groß da."><Zusage fix><h3>Ayla ist da.</h3><AutoBild wagen={wagen} an /><Kennzeichen text="L DEMO 1" /></Zusage></Moment>
         </ol>
       </section>
 
@@ -61,7 +66,7 @@ export function Startseite() {
           <div><dt>Kann ich morgen anfangen?</dt><dd>Noch nicht. Das hier ist ein Prototyp mit erfundenem Betrieb. Wir suchen ein Taxiunternehmen in Linz mit ein paar Fahrern und einer gemeinsamen Konzession, das mitbaut. <a href={`${QUELLTEXT}/issues`}>Schreib uns auf GitHub</a>.</dd></div>
         </dl>
       </section>
-      <footer><b className="marke">taksi</b><p>Freie Software unter der <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL</a>, im Aufbau. Alle Namen, Zeiten und Preise auf dieser Seite sind Beispiele.</p><a href="/demo?ab=hauptplatz">Zur Klick-Demo</a></footer>
+      <footer><Marke /><p>Freie Software unter der <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL</a>, im Aufbau. Alle Namen, Zeiten und Preise auf dieser Seite sind Beispiele.</p><a href="/demo?ab=hauptplatz">Zur Klick-Demo</a></footer>
     </main>
   )
 }
@@ -96,22 +101,32 @@ function Rechner() {
   )
 }
 
-function Muster({ auftritt }: { auftritt: { name: string; lack: string } }) {
+function Muster({ auftritt }: { auftritt: Auftritt }) {
+  const wagen = musterWagen(auftritt)
+  const setzeWagen = (neu: Partial<Wagen>) => setzeAuftritt({ ...auftritt, wagen: { ...wagen, ...neu } })
   const [name, setName] = useState(auftritt.name === VORGABE.name ? '' : auftritt.name)
   return (
     <section className="muster" aria-labelledby="muster">
       <div>
         <h2 id="muster">Das Licht ist für alle gleich. Der Lack gehört dir.</h2>
-        <p>Gib deinem Betrieb Namen und Autofarbe. Die ganze Seite und die Demo übernehmen sie sofort. Beides bleibt nur in deinem Browser.</p>
+        <p>Gib deinem Betrieb Namen, Farbe und Auto. Die ganze Seite und die Demo übernehmen alles sofort, dort fährt Ayla deinen Wagen. Es bleibt nur in deinem Browser.</p>
         <label className="feld"><span>Name deines Unternehmens</span>
           <input maxLength={32} value={name} placeholder={VORGABE.name} autoComplete="off" onChange={(e) => { setName(e.target.value); setzeAuftritt({ ...auftritt, name: e.target.value }) }} />
         </label>
-        <div className="lacke" role="group" aria-label="Lackfarbe">
+        <h3>Farbe der Seite</h3>
+        <div className="lacke" role="group" aria-label="Farbe der Seite">
           {LACKE.map(([hex, farbe]) => <button key={hex} type="button" aria-pressed={auftritt.lack === hex} aria-label={farbe} title={farbe} style={{ background: hex }} onClick={() => setzeAuftritt({ ...auftritt, lack: hex })} />)}
           <label>Eigene<input type="color" value={auftritt.lack} onChange={(e) => setzeAuftritt({ ...auftritt, lack: e.target.value })} /></label>
         </div>
+        <h3>Dein Auto</h3>
+        <div className="formen" role="group" aria-label="Autoform">
+          {(Object.keys(FORMEN) as Form[]).map((form) => <button key={form} type="button" aria-pressed={wagen.form === form} onClick={() => setzeWagen({ form })}>{FORMEN[form]}</button>)}
+        </div>
+        <div className="lacke" role="group" aria-label="Autofarbe">
+          {(Object.keys(AUTOFARBEN) as Autofarbe[]).map((farbe) => <button key={farbe} type="button" aria-pressed={wagen.farbe === farbe} aria-label={AUTOFARBEN[farbe].name} title={AUTOFARBEN[farbe].name} style={{ background: AUTOFARBEN[farbe].hex }} onClick={() => setzeWagen({ farbe })} />)}
+        </div>
       </div>
-      <a className="tuer" href="/demo?ab=hauptplatz"><small>Muster</small><b>{auftritt.name}</b><span>In der Demo öffnen</span></a>
+      <a className="tuer" href="/demo?ab=hauptplatz"><small>Muster</small><AutoBild wagen={wagen} an /><b>{auftritt.name}</b><span>In der Demo öffnen</span></a>
     </section>
   )
 }

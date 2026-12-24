@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Marke } from '../bausteine/Marke'
 import { FahrerAnsicht } from './FahrerAnsicht'
 import { FahrgastAnsicht } from './FahrgastAnsicht'
 import { tue, useWelt, vonVorn } from './speicher'
@@ -40,7 +41,7 @@ export default function Demo() {
   return (
     <div className="demo">
       <header className="leiste">
-        <a className="marke" href="/">taksi</a>
+        <a className="heim" href="/" aria-label="taksi, zur Startseite">{breit ? <Marke /> : '←'}</a>
         {!breit && (
           <div className="schalter" role="group" aria-label="Ansicht">
             <button type="button" aria-pressed={ansicht === 'gast'} onClick={() => setAnsicht('gast')}>

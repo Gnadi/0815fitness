@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Gross } from '../bausteine/Gross'
+import { AutoBild } from '../bausteine/AutoBild'
+import { autoVon, useAuftritt } from '../bausteine/auftritt'
 import type { Nadel } from '../bausteine/Karte'
+import { Marke } from '../bausteine/Marke'
 import { OrtWahl } from '../bausteine/OrtWahl'
+import { AUTOFARBEN } from '../shared/auto'
 import { ABLEHNGRUENDE, type Aktion, type Fahrt } from '../shared/fahrt'
 import { euro } from '../shared/tarif'
 import { gehtSichAus, type Dienst } from '../shared/verteilung'
@@ -54,7 +58,7 @@ export function FahrerAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
       <div className="licht" style={{ transform: `translateY(${ruft ? 0 : 100}%)` }} />
       <div className="lauf" ref={ref} tabIndex={-1}>
         <div className="spalte">
-          <header className="firma">
+          <header className="firma"><Marke />
             <label><span className="nur-vorlesen">Du spielst</span>
               <select value={ich.id} onChange={(e) => { const id = e.target.value; setTelefon(undefined); tue((x) => ({ ...x, ich: id })) }}>
                 {w.fahrer.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
@@ -161,15 +165,16 @@ function Tag({ w, ich, mache }: { w: Welt; ich: Fahrer; mache: Mache }) {
 }
 
 function Team({ w, ich, aktiv }: { w: Welt; ich: Fahrer; aktiv?: Fahrt }) {
+  const auftritt = useAuftritt()
   const linie = useMemo(() => (aktiv ? route(aktiv.startId, aktiv.zielId).linie : []), [aktiv])
   const nadeln = useMemo<Nadel[]>(() => (aktiv ? [{ ...ort(aktiv.startId), art: 'start' }, { ...ort(aktiv.zielId), art: 'ziel' }] : []), [aktiv])
   const autos = w.fahrer.filter((f) => f.dienst !== 'feierabend' || f.id === ich.id)
-    .map((f) => ({ id: f.id, ...lage(f), kuerzel: f.id === ich.id ? 'Du' : f.name, ich: f.id === ich.id, matt: f.id !== ich.id && !istFrei(w, f) }))
+    .map((f) => ({ id: f.id, ...lage(f), kuerzel: f.id === ich.id ? 'Du' : f.name, ich: f.id === ich.id, matt: f.id !== ich.id && !istFrei(w, f), lack: AUTOFARBEN[autoVon(auftritt, f).farbe].hex }))
   return (
     <div className="team">
       <h2>Team</h2>
       <ul>
-        {w.fahrer.filter((f) => f.id !== ich.id).map((f) => <li key={f.id}><i className={istFrei(w, f) ? 'an' : ''} /><b>{f.name}</b><span>{lagebericht(w, f)}</span></li>)}
+        {w.fahrer.filter((f) => f.id !== ich.id).map((f) => <li key={f.id}><AutoBild wagen={autoVon(auftritt, f)} an={istFrei(w, f)} /><b>{f.name}</b><span>{lagebericht(w, f)}</span></li>)}
       </ul>
       <KartenFenster titel="Teamkarte zeigen" stil="dunkel" beschreibung="Karte mit dem Team" linie={linie} nadeln={nadeln} autos={autos}
         rahmen={autos.map((a) => [a.lng, a.lat])} rahmenSchluessel={`${ich.id}/${autos.length}`} />

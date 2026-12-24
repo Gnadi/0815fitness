@@ -1,10 +1,13 @@
 import { useMemo, useState, type ReactNode } from 'react'
-import { lackStil, useAuftritt } from '../bausteine/auftritt'
+import { AutoBild } from '../bausteine/AutoBild'
+import { autoVon, lackStil, useAuftritt } from '../bausteine/auftritt'
 import { Gross } from '../bausteine/Gross'
 import type { Nadel } from '../bausteine/Karte'
+import { Marke } from '../bausteine/Marke'
 import { OrtWahl } from '../bausteine/OrtWahl'
 import { Tafel, type Zeile } from '../bausteine/Tafel'
 import { Kennzeichen, Zusage } from '../bausteine/Zusage'
+import { AUTOFARBEN } from '../shared/auto'
 import { istOffen, zeigtStandort, type Aktion, type Fahrt } from '../shared/fahrt'
 import { euro } from '../shared/tarif'
 import { abholungFuer, aufFuenf, grobeWartezeit, wartezeitText } from '../shared/verteilung'
@@ -106,7 +109,7 @@ export function FahrgastAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
       <div className="licht" style={{ transform: `translateY(${((1 - licht) * 100).toFixed(2)}%)` }} />
       <div className="lauf" ref={ref} tabIndex={-1}>
         <div className="spalte">
-          <header className="firma"><b>{auftritt.name}</b><button type="button" onClick={() => melde('In der Demo wird nicht wirklich angerufen.')}><span className="nur-vorlesen">Anrufen: </span>{BETRIEB.telefon}</button></header>
+          <header className="firma"><Marke /><b>{auftritt.name}</b><button type="button" onClick={() => melde('In der Demo wird nicht wirklich angerufen.')}><span className="nur-vorlesen">Anrufen: </span>{BETRIEB.telefon}</button></header>
           {inhalt}
         </div>
       </div>
@@ -212,11 +215,16 @@ function wechselSatz(w: Welt, f: Fahrt): string | undefined {
 }
 
 function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu: (von?: string, nach?: string) => void }) {
-  const fahrer = fahrerVon(w, f.fahrerId)
+  const auftritt = useAuftritt()
+  const gefunden = fahrerVon(w, f.fahrerId)
+  const fahrer = gefunden && autoVon(auftritt, gefunden)
   const wer = fahrer?.name ?? ''
   const mache = (a: Aktion) => { if (!tue((x) => handle(x, f.id, a))) melde('Das geht gerade nicht mehr.') }
   const rest = fahrer ? Math.max(1, Math.ceil(restweg(fahrer) / MINUTE)) : 0
-  const wagen = fahrer && <p className="wagen"><span>{fahrer.auto}, {fahrer.farbe}</span><Kennzeichen text={fahrer.kennzeichen} /></p>
+  // Das Schild am Modell leuchtet wie das echte erst, wenn der Wagen dasteht.
+  const modell = fahrer && <AutoBild key="modell" wagen={fahrer} an={f.status === 'da'} />
+  const beschreibung = fahrer && `${fahrer.auto}, ${AUTOFARBEN[fahrer.farbe].name}`
+  const wagen = fahrer && <div className="wagen">{modell}<span>{beschreibung}</span><Kennzeichen text={fahrer.kennzeichen} /></div>
   const wechsel = wechselSatz(w, f)
   const strecke = <p className="kurz">{ort(f.startId).name} → {ort(f.zielId).name}<b>{euro((f.vorschlag?.preis ?? f.preis).betrag)}</b></p>
   const storno = <button type="button" className="knopf" onClick={() => mache({ typ: 'stornieren' })}>Stornieren</button>
@@ -289,8 +297,9 @@ function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu:
           <Kopf vorlesen={`${wer} ist da`} />
           <Zusage fix>
             <h2>{wer} ist da.</h2>
+            {modell}
             {fahrer && <Kennzeichen text={fahrer.kennzeichen} riesig />}
-            <p>{fahrer?.auto}, {fahrer?.farbe}</p>
+            <p>{beschreibung}</p>
             <div className="knoepfe">{teilen}{storno}</div>
             {karte}
           </Zusage>
@@ -343,5 +352,5 @@ function Mitschauen({ fahrt, fahrer }: { fahrt: Fahrt; fahrer: NonNullable<Retur
   const [von, nach] = weg ? [weg.von, weg.nach] : [fahrt.startId, fahrt.zielId]
   const linie = useMemo(() => route(von, nach).linie, [von, nach])
   const nadeln = useMemo<Nadel[]>(() => [{ ...ort(fahrt.startId), art: 'start' }, ...(fahrt.status === 'fahrt' ? [{ ...ort(fahrt.zielId), art: 'ziel' as const }] : [])], [fahrt.startId, fahrt.zielId, fahrt.status])
-  return <KartenFenster titel="Karte zeigen" stil="hell" beschreibung="Karte mit Strecke und Taxi" linie={linie} nadeln={nadeln} rahmen={linie} rahmenSchluessel={`${von}>${nach}`} autos={[{ id: fahrer.id, ...lage(fahrer), ich: true }]} />
+  return <KartenFenster titel="Karte zeigen" stil="hell" beschreibung="Karte mit Strecke und Taxi" linie={linie} nadeln={nadeln} rahmen={linie} rahmenSchluessel={`${von}>${nach}`} autos={[{ id: fahrer.id, ...lage(fahrer), ich: true, lack: AUTOFARBEN[fahrer.farbe].hex }]} />
 }

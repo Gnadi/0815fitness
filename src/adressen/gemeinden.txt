@@ -1,0 +1,2092 @@
+Eisenstadt|Burgenland|16.5262|47.8467
+Rust|Burgenland|16.6754|47.8012
+Breitenbrunn am Neusiedler See|Burgenland|16.7321|47.9461
+Donnerskirchen|Burgenland|16.6389|47.8937
+Großhöflein|Burgenland|16.4815|47.8353
+Hornstein|Burgenland|16.4388|47.8772
+Klingenbach|Burgenland|16.5399|47.7534
+Leithaprodersdorf|Burgenland|16.4802|47.9335
+Mörbisch am See|Burgenland|16.6657|47.7534
+Müllendorf|Burgenland|16.4603|47.8407
+Neufeld an der Leitha|Burgenland|16.3814|47.8656
+Oggau am Neusiedler See|Burgenland|16.6670|47.8339
+Oslip|Burgenland|16.6224|47.8294
+Purbach am Neusiedler See|Burgenland|16.6952|47.9149
+Sankt Margarethen im Burgenland|Burgenland|16.6083|47.8014
+Schützen am Gebirge|Burgenland|16.6248|47.8521
+Siegendorf|Burgenland|16.5393|47.7816
+Steinbrunn|Burgenland|16.3879|47.8374
+Trausdorf an der Wulka|Burgenland|16.5625|47.8176
+Wimpassing an der Leitha|Burgenland|16.4336|47.9153
+Wulkaprodersdorf|Burgenland|16.5005|47.7966
+Loretto|Burgenland|16.5196|47.9128
+Stotzing|Burgenland|16.5459|47.9066
+Zillingtal|Burgenland|16.4059|47.8143
+Zagersdorf|Burgenland|16.5151|47.7660
+Bocksdorf|Burgenland|16.1758|47.1415
+Burgauberg-Neudauberg|Burgenland|16.1219|47.1619
+Eberau|Burgenland|16.4541|47.1070
+Gerersdorf-Sulz|Burgenland|16.2526|47.0734
+Güssing|Burgenland|16.3250|47.0589
+Güttenbach|Burgenland|16.2901|47.1587
+Heiligenbrunn|Burgenland|16.4189|47.0153
+Kukmirn|Burgenland|16.1812|47.0739
+Neuberg im Burgenland|Burgenland|16.2591|47.1731
+Neustift bei Güssing|Burgenland|16.2660|47.0257
+Olbendorf|Burgenland|16.2071|47.1929
+Ollersdorf im Burgenland|Burgenland|16.1567|47.1848
+Sankt Michael im Burgenland|Burgenland|16.2704|47.1271
+Stegersbach|Burgenland|16.1660|47.1599
+Stinatz|Burgenland|16.1328|47.2040
+Strem|Burgenland|16.4098|47.0444
+Tobaj|Burgenland|16.3041|47.1079
+Hackerberg|Burgenland|16.1181|47.1921
+Wörterberg|Burgenland|16.0989|47.2213
+Großmürbisch|Burgenland|16.3599|47.0163
+Inzenhof|Burgenland|16.3100|47.0145
+Kleinmürbisch|Burgenland|16.3243|47.0269
+Tschanigraben|Burgenland|16.3128|47.0075
+Heugraben|Burgenland|16.1915|47.1174
+Rohr im Burgenland|Burgenland|16.1633|47.1176
+Bildein|Burgenland|16.4662|47.1312
+Rauchwart|Burgenland|16.2290|47.1335
+Moschendorf|Burgenland|16.4726|47.0580
+Deutsch Kaltenbrunn|Burgenland|16.1190|47.0942
+Eltendorf|Burgenland|16.2046|47.0153
+Heiligenkreuz im Lafnitztal|Burgenland|16.2580|46.9931
+Jennersdorf|Burgenland|16.1408|46.9486
+Minihof-Liebau|Burgenland|16.0761|46.8821
+Mogersdorf|Burgenland|16.2293|46.9620
+Neuhaus am Klausenbach|Burgenland|16.0302|46.8644
+Rudersdorf|Burgenland|16.1278|47.0498
+Sankt Martin an der Raab|Burgenland|16.1208|46.9176
+Weichselbaum|Burgenland|16.1888|46.9664
+Königsdorf|Burgenland|16.1720|47.0089
+Mühlgraben|Burgenland|16.0400|46.8901
+Draßburg|Burgenland|16.4896|47.7476
+Forchtenstein|Burgenland|16.3479|47.7116
+Hirm|Burgenland|16.4536|47.7883
+Loipersbach im Burgenland|Burgenland|16.4785|47.6969
+Marz|Burgenland|16.4143|47.7175
+Mattersburg|Burgenland|16.3978|47.7373
+Neudörfl|Burgenland|16.2938|47.8006
+Pöttelsdorf|Burgenland|16.4377|47.7534
+Pöttsching|Burgenland|16.3626|47.8054
+Rohrbach bei Mattersburg|Burgenland|16.4270|47.7079
+Bad Sauerbrunn|Burgenland|16.3275|47.7757
+Schattendorf|Burgenland|16.5090|47.7119
+Sieggraben|Burgenland|16.3811|47.6488
+Sigleß|Burgenland|16.3951|47.7760
+Wiesen|Burgenland|16.3372|47.7395
+Antau|Burgenland|16.4766|47.7734
+Baumgarten|Burgenland|16.5022|47.7381
+Zemendorf-Stöttera|Burgenland|16.4549|47.7640
+Krensdorf|Burgenland|16.4164|47.7853
+Andau|Burgenland|17.0299|47.7759
+Apetlon|Burgenland|16.8359|47.7440
+Bruckneudorf|Burgenland|16.7802|48.0182
+Deutsch Jahrndorf|Burgenland|17.1065|48.0098
+Frauenkirchen|Burgenland|16.9217|47.8371
+Gattendorf|Burgenland|16.9796|48.0150
+Gols|Burgenland|16.9110|47.8968
+Halbturn|Burgenland|16.9768|47.8702
+Illmitz|Burgenland|16.8021|47.7616
+Jois|Burgenland|16.7933|47.9608
+Kittsee|Burgenland|17.0678|48.0910
+Mönchhof|Burgenland|16.9443|47.8780
+Neusiedl am See|Burgenland|16.8442|47.9484
+Nickelsdorf|Burgenland|17.0703|47.9393
+Pama|Burgenland|17.0338|48.0456
+Pamhagen|Burgenland|16.9079|47.7009
+Parndorf|Burgenland|16.8636|47.9961
+Podersdorf am See|Burgenland|16.8354|47.8544
+Sankt Andrä am Zicksee|Burgenland|16.9174|47.7882
+Tadten|Burgenland|16.9865|47.7641
+Wallern im Burgenland|Burgenland|16.9353|47.7288
+Weiden am See|Burgenland|16.8679|47.9234
+Winden am See|Burgenland|16.7548|47.9513
+Zurndorf|Burgenland|17.0058|47.9831
+Neudorf|Burgenland|16.9306|48.0141
+Potzneusiedl|Burgenland|16.9467|48.0433
+Edelstal|Burgenland|16.9893|48.0999
+Deutschkreutz|Burgenland|16.6273|47.6004
+Draßmarkt|Burgenland|16.3965|47.5100
+Frankenau-Unterpullendorf|Burgenland|16.5802|47.4658
+Großwarasdorf|Burgenland|16.5685|47.5370
+Horitschon|Burgenland|16.5484|47.5876
+Kaisersdorf|Burgenland|16.3902|47.5380
+Kobersdorf|Burgenland|16.3910|47.5964
+Lackenbach|Burgenland|16.4632|47.5899
+Lockenhaus|Burgenland|16.4095|47.4081
+Lutzmannsburg|Burgenland|16.6348|47.4621
+Mannersdorf an der Rabnitz|Burgenland|16.5259|47.4224
+Markt Sankt Martin|Burgenland|16.4222|47.5609
+Neckenmarkt|Burgenland|16.5480|47.5993
+Neutal|Burgenland|16.4492|47.5459
+Nikitsch|Burgenland|16.6497|47.5300
+Oberpullendorf|Burgenland|16.5096|47.4997
+Pilgersdorf|Burgenland|16.3470|47.4369
+Piringsdorf|Burgenland|16.4182|47.4486
+Raiding|Burgenland|16.5310|47.5679
+Ritzing|Burgenland|16.4960|47.6123
+Steinberg-Dörfl|Burgenland|16.4857|47.4798
+Stoob|Burgenland|16.4774|47.5289
+Weppersdorf|Burgenland|16.4256|47.5847
+Lackendorf|Burgenland|16.5014|47.5887
+Unterfrauenhaid|Burgenland|16.4993|47.5710
+Unterrabnitz-Schwendgraben|Burgenland|16.3744|47.4566
+Weingraben|Burgenland|16.3621|47.5136
+Oberloisdorf|Burgenland|16.5057|47.4466
+Bad Tatzmannsdorf|Burgenland|16.2300|47.3373
+Bernstein|Burgenland|16.2581|47.4083
+Deutsch Schützen-Eisenberg|Burgenland|16.4231|47.1709
+Grafenschachen|Burgenland|16.0613|47.3647
+Großpetersdorf|Burgenland|16.3209|47.2379
+Hannersdorf|Burgenland|16.3895|47.2202
+Kemeten|Burgenland|16.1518|47.2484
+Kohfidisch|Burgenland|16.3534|47.1696
+Litzelsdorf|Burgenland|16.1643|47.2109
+Loipersdorf-Kitzladen|Burgenland|16.0770|47.3341
+Mariasdorf|Burgenland|16.2463|47.3687
+Markt Allhau|Burgenland|16.0938|47.2934
+Markt Neuhodis|Burgenland|16.3940|47.2976
+Mischendorf|Burgenland|16.3060|47.2014
+Oberdorf im Burgenland|Burgenland|16.2156|47.2213
+Oberschützen|Burgenland|16.2042|47.3533
+Oberwart|Burgenland|16.2078|47.2885
+Pinkafeld|Burgenland|16.1202|47.3738
+Rechnitz|Burgenland|16.4404|47.3057
+Riedlingsdorf|Burgenland|16.1350|47.3449
+Rotenturm an der Pinka|Burgenland|16.2526|47.2542
+Schachendorf|Burgenland|16.4274|47.2639
+Stadtschlaining|Burgenland|16.2811|47.3190
+Unterkohlstätten|Burgenland|16.3250|47.3791
+Unterwart|Burgenland|16.2325|47.2642
+Weiden bei Rechnitz|Burgenland|16.3437|47.3048
+Wiesfleck|Burgenland|16.1474|47.3878
+Wolfau|Burgenland|16.1012|47.2564
+Neustift an der Lafnitz|Burgenland|16.0284|47.3675
+Jabing|Burgenland|16.2756|47.2380
+Badersdorf|Burgenland|16.3729|47.1969
+Schandorf|Burgenland|16.4216|47.2429
+Klagenfurt am Wörthersee|Kärnten|14.3018|46.6260
+Villach|Kärnten|13.8507|46.6162
+Dellach|Kärnten|13.0799|46.6620
+Hermagor-Pressegger See|Kärnten|13.3684|46.6222
+Kirchbach|Kärnten|13.1572|46.6436
+Kötschach-Mauthen|Kärnten|12.9990|46.6708
+St. Stefan im Gailtal|Kärnten|13.5226|46.6173
+Gitschtal|Kärnten|13.2556|46.6833
+Lesachtal|Kärnten|12.7952|46.6986
+Ebenthal in Kärnten|Kärnten|14.3937|46.6079
+Feistritz im Rosental|Kärnten|14.1722|46.5250
+Ferlach|Kärnten|14.2971|46.5284
+Grafenstein|Kärnten|14.4660|46.6171
+Keutschach am See|Kärnten|14.1860|46.5910
+Köttmannsdorf|Kärnten|14.2404|46.5628
+Krumpendorf am Wörthersee|Kärnten|14.2108|46.6265
+Ludmannsdorf|Kärnten|14.1418|46.5458
+Maria Rain|Kärnten|14.2940|46.5614
+Maria Saal|Kärnten|14.3414|46.6839
+Maria Wörth|Kärnten|14.1753|46.6082
+Moosburg|Kärnten|14.1802|46.6643
+Pörtschach am Wörther See|Kärnten|14.1549|46.6351
+Poggersdorf|Kärnten|14.4531|46.6521
+St. Margareten im Rosental|Kärnten|14.4224|46.5404
+Schiefling am Wörthersee|Kärnten|14.0958|46.6014
+Techelsberg am Wörther See|Kärnten|14.0994|46.6445
+Zell|Kärnten|14.3911|46.4732
+Magdalensberg|Kärnten|14.4189|46.6823
+Althofen|Kärnten|14.4727|46.8715
+Brückl|Kärnten|14.5270|46.7450
+Deutsch-Griffen|Kärnten|14.0687|46.8599
+Eberstein|Kärnten|14.5607|46.8057
+Friesach|Kärnten|14.4050|46.9586
+Glödnitz|Kärnten|14.1067|46.8975
+Gurk|Kärnten|14.2865|46.8734
+Guttaring|Kärnten|14.5122|46.8914
+Hüttenberg|Kärnten|14.5632|46.9383
+Kappel am Krappfeld|Kärnten|14.4794|46.8313
+Klein St. Paul|Kärnten|14.5424|46.8420
+Liebenfels|Kärnten|14.2792|46.7494
+Metnitz|Kärnten|14.2120|46.9800
+Micheldorf|Kärnten|14.4284|46.9155
+Mölbling|Kärnten|14.4020|46.8491
+St. Georgen am Längsee|Kärnten|14.4346|46.7701
+St. Veit an der Glan|Kärnten|14.3602|46.7609
+Straßburg|Kärnten|14.3281|46.8968
+Weitensfeld im Gurktal|Kärnten|14.1947|46.8499
+Frauenstein|Kärnten|14.3594|46.7943
+Bad Kleinkirchheim|Kärnten|13.7754|46.8164
+Baldramsdorf|Kärnten|13.4515|46.8021
+Berg im Drautal|Kärnten|13.1305|46.7469
+Dellach im Drautal|Kärnten|13.0832|46.7424
+Großkirchheim|Kärnten|12.8968|46.9699
+Flattach|Kärnten|13.1148|46.9356
+Gmünd in Kärnten|Kärnten|13.5362|46.9087
+Greifenburg|Kärnten|13.1810|46.7486
+Heiligenblut am Großglockner|Kärnten|12.8538|47.0365
+Irschen|Kärnten|13.0238|46.7518
+Kleblach-Lind|Kärnten|13.3542|46.7693
+Lendorf|Kärnten|13.4349|46.8334
+Mallnitz|Kärnten|13.1710|46.9911
+Malta|Kärnten|13.5118|46.9520
+Millstatt am See|Kärnten|13.5802|46.8069
+Mörtschach|Kärnten|12.9115|46.9224
+Mühldorf|Kärnten|13.3470|46.8579
+Oberdrauburg|Kärnten|12.9691|46.7485
+Obervellach|Kärnten|13.1997|46.9343
+Radenthein|Kärnten|13.7006|46.7957
+Rangersdorf|Kärnten|12.9544|46.8625
+Rennweg am Katschberg|Kärnten|13.6107|47.0264
+Sachsenburg|Kärnten|13.3500|46.8284
+Seeboden am Millstätter See|Kärnten|13.5134|46.8237
+Spittal an der Drau|Kärnten|13.5031|46.7901
+Stall|Kärnten|13.0350|46.8887
+Steinfeld|Kärnten|13.2514|46.7575
+Trebesing|Kärnten|13.5077|46.8859
+Weißensee|Kärnten|13.2923|46.7179
+Winklern|Kärnten|12.8790|46.8676
+Krems in Kärnten|Kärnten|13.6047|46.9361
+Lurnfeld|Kärnten|13.3763|46.8396
+Reißeck|Kärnten|13.2972|46.8803
+Afritz am See|Kärnten|13.7867|46.7284
+Arnoldstein|Kärnten|13.7340|46.5495
+Arriach|Kärnten|13.8518|46.7324
+Bad Bleiberg|Kärnten|13.6621|46.6268
+Feistritz an der Gail|Kärnten|13.6051|46.5771
+Feld am See|Kärnten|13.7485|46.7755
+Ferndorf|Kärnten|13.6357|46.7430
+Finkenstein am Faaker See|Kärnten|13.9043|46.5613
+Fresach|Kärnten|13.6918|46.7180
+Hohenthurn|Kärnten|13.6346|46.5587
+Nötsch im Gailtal|Kärnten|13.6167|46.5940
+Paternion|Kärnten|13.6606|46.6982
+Rosegg|Kärnten|14.0105|46.5870
+St. Jakob im Rosental|Kärnten|14.0581|46.5438
+Stockenboi|Kärnten|13.5778|46.7266
+Treffen am Ossiacher See|Kärnten|13.8626|46.6691
+Velden am Wörther See|Kärnten|14.0361|46.6134
+Weißenstein|Kärnten|13.7368|46.6668
+Wernberg|Kärnten|13.9583|46.6182
+Bleiburg|Kärnten|14.7984|46.5902
+Diex|Kärnten|14.6365|46.7426
+Eberndorf|Kärnten|14.6401|46.6018
+Eisenkappel-Vellach|Kärnten|14.5905|46.4879
+Feistritz ob Bleiburg|Kärnten|14.7640|46.5715
+Gallizien|Kärnten|14.5117|46.5550
+Globasnitz|Kärnten|14.7054|46.5613
+Griffen|Kärnten|14.7297|46.7053
+Neuhaus|Kärnten|14.8884|46.6438
+Ruden|Kärnten|14.7733|46.6592
+St. Kanzian am Klopeiner See|Kärnten|14.5813|46.6093
+Sittersdorf|Kärnten|14.5977|46.5490
+Völkermarkt|Kärnten|14.6258|46.6642
+Bad St. Leonhard im Lavanttal|Kärnten|14.7958|46.9586
+Frantschach-St. Gertraud|Kärnten|14.8778|46.8645
+Lavamünd|Kärnten|14.9480|46.6606
+Preitenegg|Kärnten|14.9281|46.9386
+Reichenfels|Kärnten|14.7415|47.0065
+St. Andrä|Kärnten|14.8395|46.7653
+St. Georgen im Lavanttal|Kärnten|14.9171|46.7186
+St. Paul im Lavanttal|Kärnten|14.8631|46.7021
+Wolfsberg|Kärnten|14.8367|46.8299
+Albeck|Kärnten|14.0055|46.8457
+Feldkirchen in Kärnten|Kärnten|14.0996|46.7201
+Glanegg|Kärnten|14.2137|46.7228
+Gnesau|Kärnten|13.9500|46.7816
+Himmelberg|Kärnten|14.0402|46.7449
+Ossiach|Kärnten|13.9873|46.6767
+Reichenau|Kärnten|13.8721|46.8552
+St. Urban|Kärnten|14.1629|46.7501
+Steindorf am Ossiacher See|Kärnten|13.9788|46.6920
+Steuerberg|Kärnten|14.1077|46.7859
+Krems an der Donau|Niederösterreich|15.6060|48.4137
+St. Pölten|Niederösterreich|15.6297|48.2047
+Waidhofen an der Ybbs|Niederösterreich|14.7742|47.9591
+Wiener Neustadt|Niederösterreich|16.2366|47.8163
+Allhartsberg|Niederösterreich|14.7943|48.0270
+Amstetten|Niederösterreich|14.8631|48.1126
+Ardagger|Niederösterreich|14.8355|48.1689
+Aschbach-Markt|Niederösterreich|14.7466|48.0722
+Behamberg|Niederösterreich|14.4817|48.0357
+Biberbach|Niederösterreich|14.7128|48.0268
+Ennsdorf|Niederösterreich|14.5020|48.2114
+Ernsthofen|Niederösterreich|14.4833|48.1316
+Ertl|Niederösterreich|14.6324|47.9745
+Euratsfeld|Niederösterreich|14.9327|48.0806
+Ferschnitz|Niederösterreich|14.9832|48.0953
+Haag|Niederösterreich|14.5698|48.1080
+Haidershofen|Niederösterreich|14.4789|48.0781
+Hollenstein an der Ybbs|Niederösterreich|14.7702|47.8029
+Kematen an der Ybbs|Niederösterreich|14.7716|48.0332
+Neuhofen an der Ybbs|Niederösterreich|14.8547|48.0571
+Neustadtl an der Donau|Niederösterreich|14.9047|48.1942
+Oed-Oehling|Niederösterreich|14.7916|48.1045
+Opponitz|Niederösterreich|14.8245|47.8766
+St. Georgen am Reith|Niederösterreich|14.9144|47.8390
+St. Georgen am Ybbsfelde|Niederösterreich|14.9478|48.1218
+St. Pantaleon-Erla|Niederösterreich|14.5625|48.2128
+St. Peter in der Au|Niederösterreich|14.6180|48.0409
+St. Valentin|Niederösterreich|14.5195|48.1740
+Seitenstetten|Niederösterreich|14.6516|48.0380
+Sonntagberg|Niederösterreich|14.7470|48.0026
+Strengberg|Niederösterreich|14.6490|48.1454
+Viehdorf|Niederösterreich|14.9048|48.1503
+Wallsee-Sindelburg|Niederösterreich|14.7152|48.1620
+Weistrach|Niederösterreich|14.5840|48.0527
+Winklarn|Niederösterreich|14.8556|48.1043
+Wolfsbach|Niederösterreich|14.6684|48.0794
+Ybbsitz|Niederösterreich|14.8923|47.9461
+Zeillern|Niederösterreich|14.8039|48.1287
+Alland|Niederösterreich|16.0759|48.0559
+Altenmarkt an der Triesting|Niederösterreich|15.9776|48.0196
+Bad Vöslau|Niederösterreich|16.2129|47.9633
+Baden|Niederösterreich|16.2374|48.0032
+Berndorf|Niederösterreich|16.1063|47.9416
+Ebreichsdorf|Niederösterreich|16.4093|47.9607
+Enzesfeld-Lindabrunn|Niederösterreich|16.1853|47.9178
+Furth an der Triesting|Niederösterreich|15.9842|47.9730
+Günselsdorf|Niederösterreich|16.2617|47.9418
+Heiligenkreuz|Niederösterreich|16.1504|48.0388
+Hernstein|Niederösterreich|16.1025|47.9010
+Hirtenberg|Niederösterreich|16.1863|47.9313
+Klausen-Leopoldsdorf|Niederösterreich|16.0019|48.0951
+Kottingbrunn|Niederösterreich|16.2290|47.9481
+Leobersdorf|Niederösterreich|16.2181|47.9270
+Mitterndorf an der Fischa|Niederösterreich|16.4771|48.0022
+Oberwaltersdorf|Niederösterreich|16.3214|47.9791
+Pfaffstätten|Niederösterreich|16.2623|48.0161
+Pottendorf|Niederösterreich|16.3923|47.9081
+Pottenstein|Niederösterreich|16.0910|47.9625
+Reisenberg|Niederösterreich|16.5161|47.9913
+Schönau an der Triesting|Niederösterreich|16.2501|47.9315
+Seibersdorf|Niederösterreich|16.4801|47.9446
+Sooß|Niederösterreich|16.2166|47.9843
+Tattendorf|Niederösterreich|16.3038|47.9561
+Teesdorf|Niederösterreich|16.2839|47.9493
+Traiskirchen|Niederösterreich|16.2915|48.0149
+Trumau|Niederösterreich|16.3447|47.9964
+Weissenbach an der Triesting|Niederösterreich|16.0420|47.9867
+Blumau-Neurißhof|Niederösterreich|16.2995|47.9248
+Au am Leithaberge|Niederösterreich|16.5587|47.9222
+Bad Deutsch-Altenburg|Niederösterreich|16.9037|48.1314
+Berg|Niederösterreich|17.0406|48.1042
+Bruck an der Leitha|Niederösterreich|16.7738|48.0272
+Enzersdorf an der Fischa|Niederösterreich|16.6064|48.0764
+Göttlesbrunn-Arbesthal|Niederösterreich|16.7366|48.0617
+Götzendorf an der Leitha|Niederösterreich|16.5771|48.0144
+Hainburg a.d. Donau|Niederösterreich|16.9456|48.1435
+Haslau-Maria Ellend|Niederösterreich|16.6939|48.1128
+Höflein|Niederösterreich|16.7868|48.0695
+Hof am Leithaberge|Niederösterreich|16.5803|47.9439
+Hundsheim|Niederösterreich|16.9377|48.1192
+Mannersdorf am Leithagebirge|Niederösterreich|16.6007|47.9749
+Petronell-Carnuntum|Niederösterreich|16.8665|48.1128
+Prellenkirchen|Niederösterreich|16.9497|48.0736
+Rohrau|Niederösterreich|16.8447|48.0580
+Scharndorf|Niederösterreich|16.7972|48.1090
+Sommerein|Niederösterreich|16.6566|47.9906
+Trautmannsdorf an der Leitha|Niederösterreich|16.6478|48.0255
+Wolfsthal|Niederösterreich|17.0054|48.1338
+Ebergassing|Niederösterreich|16.5192|48.0500
+Fischamend|Niederösterreich|16.6140|48.1156
+Gramatneusiedl|Niederösterreich|16.4907|48.0280
+Himberg|Niederösterreich|16.4379|48.0792
+Klein-Neusiedl|Niederösterreich|16.6045|48.0924
+Lanzendorf|Niederösterreich|16.4406|48.1096
+Leopoldsdorf|Niederösterreich|16.3922|48.1154
+Maria-Lanzendorf|Niederösterreich|16.4191|48.0987
+Moosbrunn|Niederösterreich|16.4615|48.0178
+Rauchenwarth|Niederösterreich|16.5270|48.0817
+Schwadorf|Niederösterreich|16.5793|48.0724
+Schwechat|Niederösterreich|16.4753|48.1377
+Zwölfaxing|Niederösterreich|16.4658|48.1128
+Aderklaa|Niederösterreich|16.5351|48.2842
+Andlersdorf|Niederösterreich|16.6662|48.1792
+Angern an der March|Niederösterreich|16.8300|48.3934
+Auersthal|Niederösterreich|16.6325|48.3747
+Bad Pirawarth|Niederösterreich|16.5981|48.4539
+Deutsch-Wagram|Niederösterreich|16.5711|48.3084
+Drösing|Niederösterreich|16.8991|48.5375
+Dürnkrut|Niederösterreich|16.8467|48.4701
+Ebenthal|Niederösterreich|16.7872|48.4371
+Eckartsau|Niederösterreich|16.7953|48.1609
+Engelhartstetten|Niederösterreich|16.8812|48.1776
+Gänserndorf|Niederösterreich|16.7062|48.3126
+Glinzendorf|Niederösterreich|16.6388|48.2450
+Groß-Enzersdorf|Niederösterreich|16.5683|48.1936
+Großhofen|Niederösterreich|16.6203|48.2586
+Groß-Schweinbarth|Niederösterreich|16.6331|48.4151
+Haringsee|Niederösterreich|16.7796|48.1924
+Hauskirchen|Niederösterreich|16.7268|48.6050
+Hohenau an der March|Niederösterreich|16.9051|48.6076
+Hohenruppersdorf|Niederösterreich|16.6534|48.4632
+Jedenspeigen|Niederösterreich|16.8763|48.5014
+Lassee|Niederösterreich|16.8232|48.2232
+Leopoldsdorf im Marchfeld|Niederösterreich|16.6941|48.2218
+Mannsdorf an der Donau|Niederösterreich|16.6621|48.1514
+Marchegg|Niederösterreich|16.9093|48.2532
+Markgrafneusiedl|Niederösterreich|16.6314|48.2675
+Matzen-Raggendorf|Niederösterreich|16.6868|48.4001
+Neusiedl an der Zaya|Niederösterreich|16.7875|48.6011
+Obersiebenbrunn|Niederösterreich|16.7035|48.2626
+Orth an der Donau|Niederösterreich|16.6992|48.1486
+Palterndorf-Dobermannsdorf|Niederösterreich|16.8210|48.5942
+Parbasdorf|Niederösterreich|16.5893|48.2795
+Prottes|Niederösterreich|16.7384|48.3864
+Raasdorf|Niederösterreich|16.5690|48.2472
+Ringelsdorf-Niederabsdorf|Niederösterreich|16.8649|48.5625
+Schönkirchen-Reyersdorf|Niederösterreich|16.6885|48.3640
+Spannberg|Niederösterreich|16.7372|48.4630
+Strasshof an der Nordbahn|Niederösterreich|16.6458|48.3172
+Sulz im Weinviertel|Niederösterreich|16.6779|48.4916
+Untersiebenbrunn|Niederösterreich|16.7463|48.2559
+Velm-Götzendorf|Niederösterreich|16.7883|48.4686
+Weikendorf|Niederösterreich|16.7670|48.3448
+Zistersdorf|Niederösterreich|16.7561|48.5446
+Weiden an der March|Niederösterreich|16.8442|48.3321
+Amaliendorf-Aalfang|Niederösterreich|15.0851|48.8340
+Brand-Nagelberg|Niederösterreich|15.0083|48.8486
+Eggern|Niederösterreich|15.1511|48.9083
+Eisgarn|Niederösterreich|15.1043|48.9159
+Gmünd|Niederösterreich|14.9838|48.7698
+Großdietmanns|Niederösterreich|14.9484|48.7468
+Bad Großpertholz|Niederösterreich|14.8217|48.6241
+Großschönau|Niederösterreich|14.9422|48.6488
+Moorbad Harbach|Niederösterreich|14.7925|48.6966
+Haugschlag|Niederösterreich|15.0596|48.9939
+Heidenreichstein|Niederösterreich|15.1233|48.8656
+Hirschbach|Niederösterreich|15.1254|48.7431
+Hoheneich|Niederösterreich|15.0290|48.7712
+Kirchberg am Walde|Niederösterreich|15.0881|48.7224
+Litschau|Niederösterreich|15.0473|48.9452
+Reingers|Niederösterreich|15.1421|48.9665
+St. Martin|Niederösterreich|14.8398|48.6624
+Schrems|Niederösterreich|15.0635|48.7936
+Unserfrau-Altweitra|Niederösterreich|14.8953|48.7251
+Waldenstein|Niederösterreich|15.0171|48.7293
+Weitra|Niederösterreich|14.8925|48.6992
+Alberndorf im Pulkautal|Niederösterreich|16.1004|48.7028
+Göllersdorf|Niederösterreich|16.1197|48.4919
+Grabern|Niederösterreich|16.0454|48.6072
+Guntersdorf|Niederösterreich|16.0432|48.6474
+Hadres|Niederösterreich|16.1322|48.7071
+Hardegg|Niederösterreich|15.8421|48.8394
+Haugsdorf|Niederösterreich|16.0718|48.7064
+Heldenberg|Niederösterreich|15.9558|48.5077
+Hohenwarth-Mühlbach a.M.|Niederösterreich|15.7950|48.5140
+Hollabrunn|Niederösterreich|16.0804|48.5611
+Mailberg|Niederösterreich|16.1847|48.6725
+Maissau|Niederösterreich|15.8303|48.5742
+Nappersdorf-Kammersdorf|Niederösterreich|16.2007|48.6285
+Pernersdorf|Niederösterreich|16.0236|48.7034
+Pulkau|Niederösterreich|15.8588|48.7039
+Ravelsbach|Niederösterreich|15.8522|48.5521
+Retz|Niederösterreich|15.9529|48.7542
+Retzbach|Niederösterreich|15.9956|48.7685
+Schrattenthal|Niederösterreich|15.8971|48.7378
+Seefeld-Kadolz|Niederösterreich|16.1778|48.7157
+Sitzendorf an der Schmida|Niederösterreich|15.9362|48.5991
+Wullersdorf|Niederösterreich|16.1029|48.6294
+Zellerndorf|Niederösterreich|15.9629|48.6962
+Ziersdorf|Niederösterreich|15.9270|48.5295
+Altenburg|Niederösterreich|15.5919|48.6475
+Brunn an der Wild|Niederösterreich|15.5160|48.6921
+Burgschleinitz-Kühnring|Niederösterreich|15.7862|48.6087
+Drosendorf-Zissersdorf|Niederösterreich|15.6223|48.8640
+Eggenburg|Niederösterreich|15.8167|48.6439
+Gars am Kamp|Niederösterreich|15.6589|48.5976
+Geras|Niederösterreich|15.6745|48.7794
+Horn|Niederösterreich|15.6552|48.6679
+Irnfritz-Messern|Niederösterreich|15.5348|48.7448
+Japons|Niederösterreich|15.5687|48.7969
+Langau|Niederösterreich|15.7159|48.8318
+Meiseldorf|Niederösterreich|15.7502|48.6658
+Pernegg|Niederösterreich|15.6284|48.7383
+Röhrenbach|Niederösterreich|15.5088|48.6615
+Röschitz|Niederösterreich|15.8817|48.6675
+Rosenburg-Mold|Niederösterreich|15.6995|48.6321
+St. Bernhard-Frauenhofen|Niederösterreich|15.5992|48.6745
+Sigmundsherberg|Niederösterreich|15.7433|48.6904
+Weitersfeld|Niederösterreich|15.8087|48.7799
+Straning-Grafenberg|Niederösterreich|15.8625|48.6186
+Bisamberg|Niederösterreich|16.3617|48.3338
+Enzersfeld im Weinviertel|Niederösterreich|16.4237|48.3585
+Ernstbrunn|Niederösterreich|16.3607|48.5271
+Großmugl|Niederösterreich|16.2342|48.5015
+Großrußbach|Niederösterreich|16.4091|48.4761
+Hagenbrunn|Niederösterreich|16.4039|48.3343
+Harmannsdorf|Niederösterreich|16.3913|48.4133
+Hausleiten|Niederösterreich|16.1043|48.3941
+Korneuburg|Niederösterreich|16.3328|48.3480
+Langenzersdorf|Niederösterreich|16.3580|48.3044
+Leitzersdorf|Niederösterreich|16.2466|48.4166
+Leobendorf|Niederösterreich|16.3145|48.3793
+Rußbach|Niederösterreich|16.0418|48.4538
+Sierndorf|Niederösterreich|16.1650|48.4323
+Spillern|Niederösterreich|16.2623|48.3777
+Stetteldorf am Wagram|Niederösterreich|16.0224|48.4064
+Stetten|Niederösterreich|16.3838|48.3657
+Stockerau|Niederösterreich|16.2138|48.3886
+Niederhollabrunn|Niederösterreich|16.2982|48.4564
+Gerasdorf bei Wien|Niederösterreich|16.4722|48.2995
+Aggsbach|Niederösterreich|15.4028|48.2970
+Albrechtsberg an der Großen Krems|Niederösterreich|15.3644|48.4537
+Bergern im Dunkelsteinerwald|Niederösterreich|15.5325|48.3638
+Dürnstein|Niederösterreich|15.5329|48.3911
+Grafenegg|Niederösterreich|15.7406|48.4445
+Furth bei Göttweig|Niederösterreich|15.6118|48.3775
+Gedersdorf|Niederösterreich|15.6924|48.4177
+Gföhl|Niederösterreich|15.4898|48.5156
+Hadersdorf-Kammern|Niederösterreich|15.7197|48.4589
+Jaidhof|Niederösterreich|15.4766|48.5422
+Krumau am Kamp|Niederösterreich|15.4639|48.5925
+Langenlois|Niederösterreich|15.6790|48.4763
+Lengenfeld|Niederösterreich|15.5977|48.4725
+Lichtenau im Waldviertel|Niederösterreich|15.3866|48.4971
+Maria Laach am Jauerling|Niederösterreich|15.3448|48.3032
+Mautern an der Donau|Niederösterreich|15.5774|48.3901
+Mühldorf|Niederösterreich|15.3419|48.3728
+Paudorf|Niederösterreich|15.6279|48.3547
+Rastenfeld|Niederösterreich|15.3330|48.5727
+Rohrendorf bei Krems|Niederösterreich|15.6610|48.4188
+Rossatz-Arnsdorf|Niederösterreich|15.4855|48.3900
+St. Leonhard am Hornerwald|Niederösterreich|15.5551|48.5950
+Senftenberg|Niederösterreich|15.5606|48.4495
+Spitz|Niederösterreich|15.4050|48.3604
+Straß im Straßertale|Niederösterreich|15.7361|48.4769
+Stratzing|Niederösterreich|15.6041|48.4489
+Weinzierl am Walde|Niederösterreich|15.4286|48.4334
+Weißenkirchen in der Wachau|Niederösterreich|15.4666|48.3959
+Schönberg am Kamp|Niederösterreich|15.6890|48.5331
+Droß|Niederösterreich|15.5731|48.4647
+Annaberg|Niederösterreich|15.3586|47.8669
+Eschenau|Niederösterreich|15.5729|48.0529
+Hainfeld|Niederösterreich|15.7724|48.0366
+Hohenberg|Niederösterreich|15.6180|47.9109
+Kaumberg|Niederösterreich|15.8949|48.0240
+Kleinzell|Niederösterreich|15.7344|47.9799
+Lilienfeld|Niederösterreich|15.5864|48.0133
+Mitterbach am Erlaufsee|Niederösterreich|15.2923|47.8153
+Ramsau|Niederösterreich|15.8044|48.0042
+Rohrbach an der Gölsen|Niederösterreich|15.7407|48.0508
+St. Aegyd am Neuwalde|Niederösterreich|15.5639|47.8522
+St. Veit an der Gölsen|Niederösterreich|15.6694|48.0461
+Traisen|Niederösterreich|15.6113|48.0464
+Türnitz|Niederösterreich|15.4919|47.9314
+Artstetten-Pöbring|Niederösterreich|15.2083|48.2442
+Bergland|Niederösterreich|15.1614|48.1552
+Bischofstetten|Niederösterreich|15.4697|48.1225
+Blindenmarkt|Niederösterreich|14.9892|48.1276
+Dorfstetten|Niederösterreich|14.9838|48.3290
+Dunkelsteinerwald|Niederösterreich|15.4382|48.2537
+Erlauf|Niederösterreich|15.1837|48.1821
+Golling an der Erlauf|Niederösterreich|15.1783|48.1965
+Hofamt Priel|Niederösterreich|15.0734|48.1986
+Hürm|Niederösterreich|15.4093|48.1558
+Kilb|Niederösterreich|15.4070|48.0995
+Kirnberg an der Mank|Niederösterreich|15.3185|48.0738
+Klein-Pöchlarn|Niederösterreich|15.2178|48.2191
+Krummnußbaum|Niederösterreich|15.1596|48.2076
+Leiben|Niederösterreich|15.2722|48.2412
+Loosdorf|Niederösterreich|15.3989|48.2032
+Mank|Niederösterreich|15.3414|48.1083
+Marbach an der Donau|Niederösterreich|15.1493|48.2173
+Maria Taferl|Niederösterreich|15.1577|48.2338
+Melk|Niederösterreich|15.3423|48.2254
+Münichreith-Laimbach|Niederösterreich|15.1260|48.2726
+Neumarkt an der Ybbs|Niederösterreich|15.0626|48.1431
+Nöchling|Niederösterreich|14.9848|48.2233
+Persenbeug-Gottsdorf|Niederösterreich|15.0926|48.1883
+Petzenkirchen|Niederösterreich|15.1569|48.1429
+Pöchlarn|Niederösterreich|15.2104|48.2084
+Pöggstall|Niederösterreich|15.1964|48.3165
+Raxendorf|Niederösterreich|15.2771|48.3426
+Ruprechtshofen|Niederösterreich|15.2701|48.1342
+St. Leonhard am Forst|Niederösterreich|15.2888|48.1427
+St. Martin-Karlsbach|Niederösterreich|15.0236|48.1604
+St. Oswald|Niederösterreich|15.0332|48.2658
+Schönbühel-Aggsbach|Niederösterreich|15.4093|48.2714
+Schollach|Niederösterreich|15.3761|48.1899
+Weiten|Niederösterreich|15.2602|48.2915
+Ybbs an der Donau|Niederösterreich|15.0798|48.1719
+Zelking-Matzleinsdorf|Niederösterreich|15.2741|48.1965
+Texingtal|Niederösterreich|15.3240|48.0460
+Yspertal|Niederösterreich|15.0662|48.2870
+Emmersdorf an der Donau|Niederösterreich|15.3330|48.2434
+Altlichtenwarth|Niederösterreich|16.7942|48.6457
+Asparn an der Zaya|Niederösterreich|16.4871|48.5862
+Bernhardsthal|Niederösterreich|16.8257|48.6989
+Bockfließ|Niederösterreich|16.6017|48.3598
+Drasenhofen|Niederösterreich|16.6478|48.7545
+Falkenstein|Niederösterreich|16.5843|48.7202
+Fallbach|Niederösterreich|16.4399|48.6505
+Gaubitsch|Niederösterreich|16.3802|48.6636
+Gaweinstal|Niederösterreich|16.5890|48.4889
+Gnadendorf|Niederösterreich|16.3804|48.6131
+Großebersdorf|Niederösterreich|16.4604|48.3638
+Großengersdorf|Niederösterreich|16.5698|48.3566
+Großharras|Niederösterreich|16.2405|48.6657
+Großkrut|Niederösterreich|16.7251|48.6430
+Hausbrunn|Niederösterreich|16.8275|48.6268
+Herrnbaumgarten|Niederösterreich|16.6826|48.6969
+Hochleithen|Niederösterreich|16.5274|48.4483
+Kreuttal|Niederösterreich|16.4792|48.4449
+Kreuzstetten|Niederösterreich|16.4750|48.4822
+Laa an der Thaya|Niederösterreich|16.3880|48.7211
+Ladendorf|Niederösterreich|16.4924|48.5336
+Mistelbach|Niederösterreich|16.5694|48.5692
+Neudorf im Weinviertel|Niederösterreich|16.4945|48.7205
+Niederleis|Niederösterreich|16.3979|48.5502
+Pillichsdorf|Niederösterreich|16.5389|48.3637
+Poysdorf|Niederösterreich|16.6288|48.6658
+Rabensburg|Niederösterreich|16.9011|48.6489
+Schrattenberg|Niederösterreich|16.7197|48.7243
+Staatz|Niederösterreich|16.4940|48.6708
+Stronsdorf|Niederösterreich|16.2977|48.6477
+Ulrichskirchen-Schleinbach|Niederösterreich|16.4912|48.4182
+Unterstinkenbrunn|Niederösterreich|16.3466|48.6667
+Wildendürnbach|Niederösterreich|16.5082|48.7567
+Wilfersdorf|Niederösterreich|16.6452|48.5887
+Wolkersdorf im Weinviertel|Niederösterreich|16.5159|48.3838
+Ottenthal|Niederösterreich|16.5787|48.7566
+Achau|Niederösterreich|16.3851|48.0825
+Biedermannsdorf|Niederösterreich|16.3482|48.0842
+Breitenfurt bei Wien|Niederösterreich|16.1847|48.1361
+Brunn am Gebirge|Niederösterreich|16.2849|48.1079
+Gaaden|Niederösterreich|16.2057|48.0559
+Gießhübl|Niederösterreich|16.2442|48.0976
+Gumpoldskirchen|Niederösterreich|16.2844|48.0422
+Guntramsdorf|Niederösterreich|16.3144|48.0510
+Hennersdorf|Niederösterreich|16.3687|48.1105
+Hinterbrühl|Niederösterreich|16.2430|48.0858
+Kaltenleutgeben|Niederösterreich|16.1984|48.1169
+Laab im Walde|Niederösterreich|16.1787|48.1550
+Laxenburg|Niederösterreich|16.3517|48.0700
+Maria Enzersdorf|Niederösterreich|16.2821|48.0969
+Mödling|Niederösterreich|16.2907|48.0828
+Münchendorf|Niederösterreich|16.3836|48.0306
+Perchtoldsdorf|Niederösterreich|16.2717|48.1227
+Vösendorf|Niederösterreich|16.3300|48.1218
+Wiener Neudorf|Niederösterreich|16.3216|48.0856
+Wienerwald|Niederösterreich|16.1346|48.0908
+Altendorf|Niederösterreich|16.0139|47.6594
+Aspang-Markt|Niederösterreich|16.0947|47.5562
+Aspangberg-St. Peter|Niederösterreich|16.0653|47.5540
+Breitenau|Niederösterreich|16.1445|47.7340
+Breitenstein|Niederösterreich|15.8249|47.6616
+Buchbach|Niederösterreich|15.9822|47.6952
+Edlitz|Niederösterreich|16.1426|47.5980
+Enzenreith|Niederösterreich|15.9507|47.6690
+Feistritz am Wechsel|Niederösterreich|16.0530|47.6005
+Gloggnitz|Niederösterreich|15.9364|47.6739
+Grafenbach-St. Valentin|Niederösterreich|16.0129|47.6861
+Grimmenstein|Niederösterreich|16.1167|47.6157
+Grünbach am Schneeberg|Niederösterreich|15.9850|47.7987
+Kirchberg am Wechsel|Niederösterreich|15.9907|47.6086
+Mönichkirchen|Niederösterreich|16.0376|47.5110
+Natschbach-Loipersbach|Niederösterreich|16.1083|47.7165
+Neunkirchen|Niederösterreich|16.0860|47.7276
+Otterthal|Niederösterreich|15.9418|47.6220
+Payerbach|Niederösterreich|15.8735|47.6894
+Pitten|Niederösterreich|16.1828|47.7138
+Prigglitz|Niederösterreich|15.9281|47.6993
+Puchberg am Schneeberg|Niederösterreich|15.9068|47.7889
+Raach am Hochgebirge|Niederösterreich|15.9304|47.6435
+Reichenau an der Rax|Niederösterreich|15.8163|47.6943
+St. Corona am Wechsel|Niederösterreich|16.0115|47.5823
+St. Egyden am Steinfeld|Niederösterreich|16.1065|47.7822
+Scheiblingkirchen-Thernberg|Niederösterreich|16.1360|47.6633
+Schottwien|Niederösterreich|15.8719|47.6446
+Schrattenbach|Niederösterreich|15.9939|47.7853
+Schwarzau am Steinfeld|Niederösterreich|16.1754|47.7327
+Schwarzau im Gebirge|Niederösterreich|15.7054|47.8029
+Seebenstein|Niederösterreich|16.1516|47.6999
+Semmering|Niederösterreich|15.8301|47.6413
+Ternitz|Niederösterreich|16.0222|47.7125
+Thomasberg|Niederösterreich|16.1419|47.5877
+Trattenbach|Niederösterreich|15.8952|47.6054
+Bürg-Vöstenhof|Niederösterreich|15.9643|47.7185
+Warth|Niederösterreich|16.1249|47.6518
+Wartmannstetten|Niederösterreich|16.0761|47.6914
+Willendorf|Niederösterreich|16.0568|47.7907
+Wimpassing im Schwarzatale|Niederösterreich|16.0238|47.6996
+Würflach|Niederösterreich|16.0541|47.7706
+Zöbern|Niederösterreich|16.1318|47.5133
+Höflein an der Hohen Wand|Niederösterreich|16.0312|47.8005
+Altlengbach|Niederösterreich|15.9302|48.1541
+Asperhofen|Niederösterreich|15.9346|48.2393
+Böheimkirchen|Niederösterreich|15.7579|48.1973
+Brand-Laaben|Niederösterreich|15.8694|48.1025
+Eichgraben|Niederösterreich|15.9804|48.1741
+Frankenfels|Niederösterreich|15.3231|47.9799
+Gerersdorf|Niederösterreich|15.5536|48.1996
+Hofstetten-Grünau|Niederösterreich|15.5086|48.0980
+Hafnerbach|Niederösterreich|15.4869|48.2193
+Haunoldstein|Niederösterreich|15.4561|48.1975
+Herzogenburg|Niederösterreich|15.6964|48.2839
+Inzersdorf-Getzersdorf|Niederösterreich|15.6800|48.3188
+Kapelln|Niederösterreich|15.7614|48.2585
+Karlstetten|Niederösterreich|15.5610|48.2596
+Kasten bei Böheimkirchen|Niederösterreich|15.7799|48.1530
+Kirchberg an der Pielach|Niederösterreich|15.4294|48.0252
+Kirchstetten|Niederösterreich|15.8171|48.1897
+Loich|Niederösterreich|15.4002|47.9948
+Maria Anzbach|Niederösterreich|15.9350|48.1910
+Markersdorf-Haindorf|Niederösterreich|15.5000|48.1921
+Michelbach|Niederösterreich|15.7598|48.0995
+Neidling|Niederösterreich|15.5565|48.2385
+Neulengbach|Niederösterreich|15.8975|48.1966
+Neustift-Innermanzing|Niederösterreich|15.9070|48.1347
+Nußdorf ob der Traisen|Niederösterreich|15.6980|48.3473
+Ober-Grafendorf|Niederösterreich|15.5469|48.1492
+Obritzberg-Rust|Niederösterreich|15.6132|48.2773
+Prinzersdorf|Niederösterreich|15.5195|48.2030
+Pyhra|Niederösterreich|15.6891|48.1563
+Rabenstein an der Pielach|Niederösterreich|15.4685|48.0653
+St. Margarethen an der Sierning|Niederösterreich|15.4952|48.1583
+Schwarzenbach an der Pielach|Niederösterreich|15.3792|47.9443
+Statzendorf|Niederösterreich|15.6440|48.3087
+Stössing|Niederösterreich|15.8169|48.1221
+Traismauer|Niederösterreich|15.7444|48.3510
+Weinburg|Niederösterreich|15.5355|48.1151
+Perschling|Niederösterreich|15.8102|48.2608
+Wilhelmsburg|Niederösterreich|15.6010|48.0989
+Wölbling|Niederösterreich|15.5906|48.3175
+Gablitz|Niederösterreich|16.1491|48.2269
+Mauerbach|Niederösterreich|16.1873|48.2410
+Pressbaum|Niederösterreich|16.0649|48.1795
+Purkersdorf|Niederösterreich|16.1684|48.2005
+Tullnerbach|Niederösterreich|16.0984|48.1896
+Wolfsgraben|Niederösterreich|16.1233|48.1660
+Gaming|Niederösterreich|15.0952|47.9232
+Göstling an der Ybbs|Niederösterreich|14.9306|47.8019
+Gresten|Niederösterreich|15.0246|47.9812
+Gresten-Land|Niederösterreich|15.0232|47.9797
+Lunz am See|Niederösterreich|15.0274|47.8597
+Oberndorf an der Melk|Niederösterreich|15.2177|48.0654
+Puchenstuben|Niederösterreich|15.2870|47.9257
+Purgstall an der Erlauf|Niederösterreich|15.1361|48.0584
+Randegg|Niederösterreich|14.9720|48.0131
+Reinsberg|Niederösterreich|15.0696|47.9877
+St. Anton an der Jeßnitz|Niederösterreich|15.2074|47.9640
+St. Georgen an der Leys|Niederösterreich|15.2261|48.0315
+Scheibbs|Niederösterreich|15.1658|48.0076
+Steinakirchen am Forst|Niederösterreich|15.0470|48.0700
+Wang|Niederösterreich|15.0235|48.0471
+Wieselburg|Niederösterreich|15.1407|48.1314
+Wieselburg-Land|Niederösterreich|15.1255|48.1184
+Wolfpassing|Niederösterreich|15.0673|48.0813
+Absdorf|Niederösterreich|15.9808|48.3998
+Atzenbrugg|Niederösterreich|15.8911|48.3014
+Fels am Wagram|Niederösterreich|15.8182|48.4379
+Grafenwörth|Niederösterreich|15.7827|48.4069
+Großriedenthal|Niederösterreich|15.8832|48.4842
+Großweikersdorf|Niederösterreich|15.9829|48.4702
+Judenau-Baumgarten|Niederösterreich|16.0330|48.2837
+Kirchberg am Wagram|Niederösterreich|15.8954|48.4288
+Königsbrunn am Wagram|Niederösterreich|15.9431|48.4151
+Königstetten|Niederösterreich|16.1498|48.3025
+Langenrohr|Niederösterreich|16.0069|48.3181
+Michelhausen|Niederösterreich|15.9381|48.2882
+Sieghartskirchen|Niederösterreich|16.0206|48.2527
+Sitzenberg-Reidling|Niederösterreich|15.8119|48.3224
+Tulbing|Niederösterreich|16.1118|48.2841
+Tulln an der Donau|Niederösterreich|16.0661|48.3290
+Würmla|Niederösterreich|15.8624|48.2565
+Zeiselmauer-Wolfpassing|Niederösterreich|16.1762|48.3229
+Zwentendorf an der Donau|Niederösterreich|15.9056|48.3418
+St. Andrä-Wördern|Niederösterreich|16.2147|48.3309
+Muckendorf-Wipfing|Niederösterreich|16.1506|48.3318
+Klosterneuburg|Niederösterreich|16.3045|48.3083
+Dietmanns|Niederösterreich|15.3777|48.7941
+Dobersberg|Niederösterreich|15.3169|48.9149
+Gastern|Niederösterreich|15.2166|48.8951
+Groß-Siegharts|Niederösterreich|15.4039|48.7936
+Karlstein an der Thaya|Niederösterreich|15.4023|48.8847
+Kautzen|Niederösterreich|15.2382|48.9311
+Ludweis-Aigen|Niederösterreich|15.4856|48.7854
+Pfaffenschlag bei Waidhofen a.d.Thaya|Niederösterreich|15.1919|48.8437
+Raabs an der Thaya|Niederösterreich|15.4916|48.8523
+Thaya|Niederösterreich|15.2834|48.8560
+Vitis|Niederösterreich|15.1812|48.7619
+Waidhofen an der Thaya|Niederösterreich|15.2848|48.8134
+Waidhofen an der Thaya-Land|Niederösterreich|15.2503|48.7954
+Waldkirchen an der Thaya|Niederösterreich|15.3541|48.9517
+Windigsteig|Niederösterreich|15.2866|48.7661
+Bad Fischau-Brunn|Niederösterreich|16.1674|47.8291
+Bad Schönau|Niederösterreich|16.2356|47.4946
+Ebenfurth|Niederösterreich|16.3539|47.8794
+Eggendorf|Niederösterreich|16.2609|47.8760
+Bad Erlach|Niederösterreich|16.2120|47.7255
+Felixdorf|Niederösterreich|16.2383|47.8783
+Gutenstein|Niederösterreich|15.8901|47.8765
+Hochneukirchen-Gschaidt|Niederösterreich|16.1993|47.4543
+Hochwolkersdorf|Niederösterreich|16.2826|47.6638
+Hohe Wand|Niederösterreich|16.0612|47.8230
+Hollenthon|Niederösterreich|16.2631|47.5895
+Katzelsdorf|Niederösterreich|16.2718|47.7778
+Kirchschlag in der Buckligen Welt|Niederösterreich|16.2900|47.5033
+Krumbach|Niederösterreich|16.1948|47.5208
+Lanzenkirchen|Niederösterreich|16.2438|47.7448
+Lichtenegg|Niederösterreich|16.1983|47.5966
+Lichtenwörth|Niederösterreich|16.2965|47.8310
+Markt Piesting|Niederösterreich|16.1224|47.8728
+Matzendorf-Hölles|Niederösterreich|16.2225|47.8912
+Miesenbach|Niederösterreich|15.9815|47.8414
+Muggendorf|Niederösterreich|15.9295|47.9118
+Pernitz|Niederösterreich|15.9602|47.8984
+Rohr im Gebirge|Niederösterreich|15.7193|47.8877
+Bromberg|Niederösterreich|16.2222|47.6650
+Schwarzenbach|Niederösterreich|16.3465|47.6392
+Sollenau|Niederösterreich|16.2474|47.8970
+Theresienfeld|Niederösterreich|16.2493|47.8614
+Waidmannsfeld|Niederösterreich|15.9628|47.8889
+Waldegg|Niederösterreich|16.0654|47.8740
+Walpersbach|Niederösterreich|16.2352|47.7207
+Weikersdorf am Steinfelde|Niederösterreich|16.1444|47.8058
+Wiesmath|Niederösterreich|16.2883|47.6165
+Winzendorf-Muthmannsdorf|Niederösterreich|16.1120|47.8121
+Wöllersdorf-Steinabrückl|Niederösterreich|16.1954|47.8661
+Zillingdorf|Niederösterreich|16.3775|47.8467
+Allentsteig|Niederösterreich|15.3261|48.6976
+Arbesbach|Niederösterreich|14.9560|48.4928
+Bärnkopf|Niederösterreich|15.0062|48.3907
+Echsenbach|Niederösterreich|15.2175|48.7176
+Göpfritz an der Wild|Niederösterreich|15.3990|48.7365
+Grafenschlag|Niederösterreich|15.1665|48.4994
+Groß Gerungs|Niederösterreich|14.9597|48.5726
+Großgöttfritz|Niederösterreich|15.1893|48.5418
+Gutenbrunn|Niederösterreich|15.1179|48.3633
+Kirchschlag|Niederösterreich|15.2260|48.3909
+Kottes-Purk|Niederösterreich|15.3023|48.4168
+Langschlag|Niederösterreich|14.8810|48.5757
+Martinsberg|Niederösterreich|15.1495|48.3775
+Ottenschlag|Niederösterreich|15.2207|48.4235
+Altmelon|Niederösterreich|14.9640|48.4442
+Pölla|Niederösterreich|15.4472|48.6220
+Rappottenstein|Niederösterreich|15.0627|48.5224
+Sallingberg|Niederösterreich|15.2348|48.4688
+Schönbach|Niederösterreich|15.0401|48.4555
+Schwarzenau|Niederösterreich|15.2660|48.7409
+Schweiggers|Niederösterreich|15.0642|48.6734
+Bad Traunstein|Niederösterreich|15.1175|48.4368
+Waldhausen|Niederösterreich|15.2667|48.5369
+Zwettl-Niederösterreich|Niederösterreich|15.1645|48.6056
+Linz|Oberösterreich|14.2966|48.2877
+Steyr|Oberösterreich|14.4193|48.0452
+Wels|Oberösterreich|14.0167|48.1652
+Altheim|Oberösterreich|13.2325|48.2481
+Aspach|Oberösterreich|13.3130|48.1901
+Auerbach|Oberösterreich|13.1075|48.0667
+Braunau am Inn|Oberösterreich|13.0400|48.2511
+Burgkirchen|Oberösterreich|13.1012|48.2037
+Eggelsberg|Oberösterreich|12.9891|48.0774
+Feldkirchen bei Mattighofen|Oberösterreich|13.0447|48.0678
+Franking|Oberösterreich|12.9091|48.0528
+Geretsberg|Oberösterreich|12.9372|48.0890
+Gilgenberg am Weilhart|Oberösterreich|12.9399|48.1302
+Haigermoos|Oberösterreich|12.8800|48.0440
+Handenberg|Oberösterreich|13.0027|48.1370
+Helpfau-Uttendorf|Oberösterreich|13.1212|48.1581
+Hochburg-Ach|Oberösterreich|12.8397|48.1471
+Höhnhart|Oberösterreich|13.2679|48.1648
+Jeging|Oberösterreich|13.1484|48.0509
+Kirchberg bei Mattighofen|Oberösterreich|13.1027|48.0382
+Lengau|Oberösterreich|13.2447|48.0182
+Lochen am See|Oberösterreich|13.1719|48.0071
+Maria Schmolln|Oberösterreich|13.2171|48.1390
+Mattighofen|Oberösterreich|13.1473|48.1041
+Mauerkirchen|Oberösterreich|13.1320|48.1905
+Mining|Oberösterreich|13.1693|48.2751
+Moosbach|Oberösterreich|13.1648|48.2044
+Moosdorf|Oberösterreich|12.9880|48.0451
+Munderfing|Oberösterreich|13.1813|48.0678
+Neukirchen an der Enknach|Oberösterreich|13.0479|48.1802
+Ostermiething|Oberösterreich|12.8364|48.0472
+Palting|Oberösterreich|13.1209|48.0134
+Perwang am Grabensee|Oberösterreich|13.0818|48.0091
+Pfaffstätt|Oberösterreich|13.1454|48.0769
+Pischelsdorf am Engelbach|Oberösterreich|13.0867|48.1273
+Polling im Innkreis|Oberösterreich|13.2869|48.2294
+Roßbach|Oberösterreich|13.2518|48.2001
+St. Georgen am Fillmannsbach|Oberösterreich|13.0181|48.1248
+St. Johann am Walde|Oberösterreich|13.2829|48.1189
+St. Pantaleon|Oberösterreich|12.8733|48.0184
+St. Peter am Hart|Oberösterreich|13.0920|48.2568
+St. Radegund|Oberösterreich|12.7742|48.0941
+St. Veit im Innkreis|Oberösterreich|13.2751|48.2085
+Schalchen|Oberösterreich|13.1607|48.1167
+Schwand im Innkreis|Oberösterreich|12.9700|48.1784
+Tarsdorf|Oberösterreich|12.8278|48.0785
+Treubach|Oberösterreich|13.2094|48.1918
+Überackern|Oberösterreich|12.8756|48.1913
+Weng im Innkreis|Oberösterreich|13.1822|48.2368
+Alkoven|Oberösterreich|14.1207|48.2859
+Aschach an der Donau|Oberösterreich|14.0214|48.3671
+Eferding|Oberösterreich|14.0211|48.3089
+Fraham|Oberösterreich|14.0264|48.2902
+Haibach ob der Donau|Oberösterreich|13.9150|48.4107
+Hartkirchen|Oberösterreich|13.9957|48.3659
+Hinzenbach|Oberösterreich|13.9983|48.3072
+Prambachkirchen|Oberösterreich|13.9100|48.3138
+Pupping|Oberösterreich|14.0229|48.3204
+St. Marienkirchen an der Polsenz|Oberösterreich|13.9321|48.2636
+Scharten|Oberösterreich|14.0206|48.2566
+Stroheim|Oberösterreich|13.9546|48.3401
+Freistadt|Oberösterreich|14.5003|48.5097
+Grünbach|Oberösterreich|14.5353|48.5382
+Gutau|Oberösterreich|14.6105|48.4205
+Hagenberg im Mühlkreis|Oberösterreich|14.5201|48.3688
+Hirschbach im Mühlkreis|Oberösterreich|14.4127|48.4871
+Kaltenberg|Oberösterreich|14.7729|48.4573
+Kefermarkt|Oberösterreich|14.5347|48.4426
+Königswiesen|Oberösterreich|14.8367|48.4039
+Lasberg|Oberösterreich|14.5395|48.4747
+Leopoldschlag|Oberösterreich|14.5015|48.6151
+Liebenau|Oberösterreich|14.8063|48.5299
+Neumarkt im Mühlkreis|Oberösterreich|14.4835|48.4257
+Pierbach|Oberösterreich|14.7561|48.3496
+Pregarten|Oberösterreich|14.5340|48.3529
+Rainbach im Mühlkreis|Oberösterreich|14.4681|48.5556
+Sandl|Oberösterreich|14.6447|48.5585
+St. Leonhard bei Freistadt|Oberösterreich|14.6776|48.4446
+St. Oswald bei Freistadt|Oberösterreich|14.5896|48.5006
+Schönau im Mühlkreis|Oberösterreich|14.7277|48.3962
+Tragwein|Oberösterreich|14.6207|48.3314
+Unterweißenbach|Oberösterreich|14.7850|48.4373
+Unterweitersdorf|Oberösterreich|14.4628|48.3670
+Waldburg|Oberösterreich|14.4387|48.5113
+Wartberg ob der Aist|Oberösterreich|14.5066|48.3433
+Weitersfelden|Oberösterreich|14.7235|48.4786
+Windhaag bei Freistadt|Oberösterreich|14.5626|48.5852
+Bad Zell|Oberösterreich|14.6688|48.3518
+Altmünster|Oberösterreich|13.7567|47.8935
+Bad Goisern am Hallstättersee|Oberösterreich|13.6265|47.6339
+Bad Ischl|Oberösterreich|13.6164|47.7118
+Ebensee am Traunsee|Oberösterreich|13.7688|47.8016
+Gmunden|Oberösterreich|13.8003|47.9198
+Gosau|Oberösterreich|13.5269|47.5785
+Grünau im Almtal|Oberösterreich|13.9588|47.8573
+Gschwandt|Oberösterreich|13.8441|47.9355
+Hallstatt|Oberösterreich|13.6472|47.5557
+Kirchham|Oberösterreich|13.8971|47.9648
+Laakirchen|Oberösterreich|13.8214|47.9793
+Obertraun|Oberösterreich|13.6890|47.5565
+Ohlsdorf|Oberösterreich|13.7932|47.9574
+Pinsdorf|Oberösterreich|13.7667|47.9319
+Roitham am Traunfall|Oberösterreich|13.8295|48.0236
+St. Konrad|Oberösterreich|13.8929|47.9125
+St. Wolfgang im Salzkammergut|Oberösterreich|13.5098|47.7332
+Traunkirchen|Oberösterreich|13.7747|47.8547
+Scharnstein|Oberösterreich|13.9532|47.9022
+Vorchdorf|Oberösterreich|13.9277|48.0000
+Aistersheim|Oberösterreich|13.7429|48.1857
+Bad Schallerbach|Oberösterreich|13.9167|48.2305
+Eschenau im Hausruckkreis|Oberösterreich|13.8039|48.3923
+Gallspach|Oberösterreich|13.8115|48.2072
+Gaspoltshofen|Oberösterreich|13.7300|48.1423
+Geboltskirchen|Oberösterreich|13.6351|48.1525
+Grieskirchen|Oberösterreich|13.8276|48.2337
+Haag am Hausruck|Oberösterreich|13.6430|48.1838
+Heiligenberg|Oberösterreich|13.8208|48.3548
+Hofkirchen an der Trattnach|Oberösterreich|13.7391|48.2191
+Kallham|Oberösterreich|13.7092|48.2797
+Kematen am Innbach|Oberösterreich|13.8592|48.1759
+Meggenhofen|Oberösterreich|13.7961|48.1792
+Michaelnbach|Oberösterreich|13.8271|48.2860
+Natternbach|Oberösterreich|13.7440|48.3987
+Neukirchen am Walde|Oberösterreich|13.7769|48.4076
+Neumarkt im Hausruckkreis|Oberösterreich|13.7287|48.2733
+Pötting|Oberösterreich|13.7730|48.2822
+Pollham|Oberösterreich|13.8673|48.2604
+Pram|Oberösterreich|13.6048|48.2319
+Rottenbach|Oberösterreich|13.6803|48.2077
+St. Agatha|Oberösterreich|13.8771|48.3871
+St. Georgen bei Grieskirchen|Oberösterreich|13.7872|48.2321
+St. Thomas|Oberösterreich|13.8820|48.2852
+Schlüßlberg|Oberösterreich|13.8656|48.2231
+Steegen|Oberösterreich|13.7575|48.3432
+Taufkirchen an der Trattnach|Oberösterreich|13.7493|48.2467
+Tollet|Oberösterreich|13.8069|48.2474
+Waizenkirchen|Oberösterreich|13.8563|48.3310
+Wallern an der Trattnach|Oberösterreich|13.9459|48.2314
+Weibern|Oberösterreich|13.6993|48.1810
+Wendling|Oberösterreich|13.6669|48.2342
+Peuerbach|Oberösterreich|13.7716|48.3431
+Edlbach|Oberösterreich|14.3508|47.7110
+Grünburg|Oberösterreich|14.2358|47.9094
+Hinterstoder|Oberösterreich|14.1529|47.6958
+Inzersdorf im Kremstal|Oberösterreich|14.0783|47.9285
+Kirchdorf an der Krems|Oberösterreich|14.1230|47.9045
+Klaus an der Pyhrnbahn|Oberösterreich|14.1367|47.8060
+Kremsmünster|Oberösterreich|14.1285|48.0536
+Micheldorf in Oberösterreich|Oberösterreich|14.1337|47.8820
+Molln|Oberösterreich|14.2591|47.8869
+Nußbach|Oberösterreich|14.1500|47.9708
+Oberschlierbach|Oberösterreich|14.1615|47.9308
+Pettenbach|Oberösterreich|14.0181|47.9608
+Ried im Traunkreis|Oberösterreich|14.0722|48.0245
+Rosenau am Hengstpaß|Oberösterreich|14.3856|47.7153
+Roßleithen|Oberösterreich|14.2944|47.7216
+St. Pankraz|Oberösterreich|14.2030|47.7656
+Schlierbach|Oberösterreich|14.1200|47.9375
+Spital am Pyhrn|Oberösterreich|14.3390|47.6682
+Steinbach am Ziehberg|Oberösterreich|14.0317|47.8930
+Steinbach an der Steyr|Oberösterreich|14.2713|47.9672
+Vorderstoder|Oberösterreich|14.2272|47.7125
+Wartberg an der Krems|Oberösterreich|14.1124|47.9866
+Windischgarsten|Oberösterreich|14.3272|47.7213
+Allhaming|Oberösterreich|14.1740|48.1526
+Ansfelden|Oberösterreich|14.2668|48.2082
+Asten|Oberösterreich|14.4186|48.2230
+Eggendorf im Traunkreis|Oberösterreich|14.1472|48.1323
+Enns|Oberösterreich|14.4748|48.2146
+Hargelsberg|Oberösterreich|14.4251|48.1495
+Hörsching|Oberösterreich|14.1818|48.2156
+Hofkirchen im Traunkreis|Oberösterreich|14.3797|48.1397
+Kematen an der Krems|Oberösterreich|14.1888|48.1081
+Kirchberg-Thening|Oberösterreich|14.1604|48.2592
+Kronstorf|Oberösterreich|14.4680|48.1500
+Leonding|Oberösterreich|14.2548|48.2766
+St. Florian|Oberösterreich|14.3782|48.2065
+Neuhofen an der Krems|Oberösterreich|14.2258|48.1388
+Niederneukirchen|Oberösterreich|14.3377|48.1605
+Oftering|Oberösterreich|14.1246|48.2328
+Pasching|Oberösterreich|14.2316|48.2445
+Piberbach|Oberösterreich|14.2255|48.1148
+Pucking|Oberösterreich|14.1927|48.1869
+St. Marien|Oberösterreich|14.2766|48.1494
+Traun|Oberösterreich|14.2442|48.2285
+Wilhering|Oberösterreich|14.1775|48.2966
+Allerheiligen im Mühlkreis|Oberösterreich|14.6388|48.3020
+Arbing|Oberösterreich|14.7056|48.2288
+Baumgartenberg|Oberösterreich|14.7460|48.2153
+Dimbach|Oberösterreich|14.9067|48.3064
+Grein|Oberösterreich|14.8540|48.2305
+Katsdorf|Oberösterreich|14.4856|48.3145
+Klam|Oberösterreich|14.7831|48.2253
+Bad Kreuzen|Oberösterreich|14.8100|48.2642
+Langenstein|Oberösterreich|14.4665|48.2566
+Luftenberg an der Donau|Oberösterreich|14.4215|48.2679
+Mauthausen|Oberösterreich|14.5175|48.2461
+Mitterkirchen im Machland|Oberösterreich|14.6917|48.1902
+Münzbach|Oberösterreich|14.7133|48.2666
+Naarn im Machlande|Oberösterreich|14.6079|48.2276
+Pabneukirchen|Oberösterreich|14.8188|48.3207
+Perg|Oberösterreich|14.6344|48.2476
+Rechberg|Oberösterreich|14.7122|48.3204
+Ried in der Riedmark|Oberösterreich|14.5296|48.2765
+St. Georgen am Walde|Oberösterreich|14.9024|48.3617
+St. Georgen an der Gusen|Oberösterreich|14.4482|48.2738
+St. Nikola an der Donau|Oberösterreich|14.9058|48.2322
+St. Thomas am Blasenstein|Oberösterreich|14.7624|48.3123
+Saxen|Oberösterreich|14.7927|48.2071
+Schwertberg|Oberösterreich|14.5812|48.2728
+Waldhausen im Strudengau|Oberösterreich|14.9517|48.2750
+Windhaag bei Perg|Oberösterreich|14.6781|48.2804
+Andrichsfurt|Oberösterreich|13.5213|48.2646
+Antiesenhofen|Oberösterreich|13.4007|48.3488
+Aurolzmünster|Oberösterreich|13.4552|48.2487
+Eberschwang|Oberösterreich|13.5651|48.1543
+Eitzing|Oberösterreich|13.4310|48.2413
+Geiersberg|Oberösterreich|13.5884|48.2010
+Geinberg|Oberösterreich|13.2932|48.2633
+Gurten|Oberösterreich|13.3450|48.2427
+Hohenzell|Oberösterreich|13.5296|48.1994
+Kirchdorf am Inn|Oberösterreich|13.2836|48.2933
+Kirchheim im Innkreis|Oberösterreich|13.3627|48.2066
+Lambrechten|Oberösterreich|13.5200|48.3166
+Lohnsburg am Kobernaußerwald|Oberösterreich|13.4017|48.1453
+Mehrnbach|Oberösterreich|13.4346|48.2070
+Mettmach|Oberösterreich|13.3473|48.1663
+Mörschwang|Oberösterreich|13.3651|48.3032
+Mühlheim am Inn|Oberösterreich|13.2176|48.2806
+Neuhofen im Innkreis|Oberösterreich|13.4727|48.1914
+Obernberg am Inn|Oberösterreich|13.3348|48.3208
+Ort im Innkreis|Oberösterreich|13.4366|48.3142
+Pattigham|Oberösterreich|13.4872|48.1576
+Peterskirchen|Oberösterreich|13.5470|48.2371
+Pramet|Oberösterreich|13.4906|48.1365
+Reichersberg|Oberösterreich|13.3701|48.3335
+Ried im Innkreis|Oberösterreich|13.4877|48.2092
+St. Georgen bei Obernberg am Inn|Oberösterreich|13.3337|48.2913
+St. Marienkirchen am Hausruck|Oberösterreich|13.5774|48.1837
+St. Martin im Innkreis|Oberösterreich|13.4379|48.2924
+Schildorn|Oberösterreich|13.4646|48.1454
+Senftenbach|Oberösterreich|13.4206|48.2670
+Taiskirchen im Innkreis|Oberösterreich|13.5789|48.2681
+Tumeltsham|Oberösterreich|13.4983|48.2278
+Utzenaich|Oberösterreich|13.4616|48.2752
+Waldzell|Oberösterreich|13.4216|48.1288
+Weilbach|Oberösterreich|13.3724|48.2775
+Wippenham|Oberösterreich|13.3790|48.2249
+Altenfelden|Oberösterreich|13.9688|48.4845
+Arnreit|Oberösterreich|13.9941|48.5237
+Atzesberg|Oberösterreich|13.8697|48.5446
+Auberg|Oberösterreich|14.0524|48.5264
+Haslach an der Mühl|Oberösterreich|14.0427|48.5757
+Hörbich|Oberösterreich|13.9168|48.5178
+Hofkirchen im Mühlkreis|Oberösterreich|13.8090|48.4828
+Julbach|Oberösterreich|13.8656|48.6600
+Kirchberg ob der Donau|Oberösterreich|13.9411|48.4442
+Klaffer am Hochficht|Oberösterreich|13.8819|48.7063
+Kleinzell im Mühlkreis|Oberösterreich|13.9958|48.4568
+Kollerschlag|Oberösterreich|13.8410|48.6016
+Lembach im Mühlkreis|Oberösterreich|13.8975|48.4940
+Lichtenau im Mühlkreis|Oberösterreich|14.0576|48.5992
+Nebelberg|Oberösterreich|13.8386|48.6313
+Neufelden|Oberösterreich|13.9989|48.4841
+Niederkappel|Oberösterreich|13.8820|48.4658
+Niederwaldkirchen|Oberösterreich|14.0848|48.4503
+Oberkappel|Oberösterreich|13.7776|48.5554
+Oepping|Oberösterreich|13.9489|48.5979
+Peilstein im Mühlviertel|Oberösterreich|13.8942|48.6178
+Pfarrkirchen im Mühlkreis|Oberösterreich|13.8035|48.5110
+Putzleinsdorf|Oberösterreich|13.8699|48.5143
+Neustift im Mühlkreis|Oberösterreich|13.7584|48.5216
+St. Johann am Wimberg|Oberösterreich|14.1310|48.4896
+St. Martin im Mühlkreis|Oberösterreich|14.0389|48.4166
+St. Oswald bei Haslach|Oberösterreich|14.0293|48.6194
+St. Peter am Wimberg|Oberösterreich|14.0836|48.5034
+St. Ulrich im Mühlkreis|Oberösterreich|14.0440|48.4756
+St. Veit im Mühlkreis|Oberösterreich|14.1603|48.4677
+Sarleinsbach|Oberösterreich|13.9033|48.5487
+Schwarzenberg am Böhmerwald|Oberösterreich|13.8352|48.7326
+Ulrichsberg|Oberösterreich|13.9122|48.6766
+Aigen-Schlägl|Oberösterreich|13.9710|48.6435
+Rohrbach-Berg|Oberösterreich|13.9887|48.5741
+Helfenberg|Oberösterreich|14.1446|48.5404
+St. Stefan-Afiesl|Oberösterreich|14.1045|48.5695
+Altschwendt|Oberösterreich|13.6891|48.3227
+Andorf|Oberösterreich|13.5692|48.3704
+Brunnenthal|Oberösterreich|13.4606|48.4718
+Diersbach|Oberösterreich|13.5774|48.4137
+Dorf an der Pram|Oberösterreich|13.6275|48.2721
+Eggerding|Oberösterreich|13.4734|48.3497
+Engelhartszell|Oberösterreich|13.7292|48.5048
+Enzenkirchen|Oberösterreich|13.6456|48.3883
+Esternberg|Oberösterreich|13.5823|48.5426
+Freinberg|Oberösterreich|13.5080|48.5609
+Kopfing im Innkreis|Oberösterreich|13.6590|48.4404
+Mayrhof|Oberösterreich|13.5021|48.3464
+Münzkirchen|Oberösterreich|13.5674|48.4844
+Raab|Oberösterreich|13.6462|48.3521
+Rainbach im Innkreis|Oberösterreich|13.5350|48.4550
+Riedau|Oberösterreich|13.6325|48.3011
+St. Aegidi|Oberösterreich|13.7351|48.4692
+St. Florian am Inn|Oberösterreich|13.4596|48.4342
+St. Marienkirchen bei Schärding|Oberösterreich|13.4526|48.3863
+St. Roman|Oberösterreich|13.6182|48.4830
+St. Willibald|Oberösterreich|13.6861|48.3613
+Schärding|Oberösterreich|13.4397|48.4561
+Schardenberg|Oberösterreich|13.4965|48.5257
+Sigharting|Oberösterreich|13.5990|48.3942
+Suben|Oberösterreich|13.4352|48.4108
+Taufkirchen an der Pram|Oberösterreich|13.5299|48.4115
+Vichtenstein|Oberösterreich|13.6523|48.5279
+Waldkirchen am Wesen|Oberösterreich|13.8086|48.4429
+Wernstein am Inn|Oberösterreich|13.4634|48.5057
+Zell an der Pram|Oberösterreich|13.6255|48.3158
+Adlwang|Oberösterreich|14.2255|48.0049
+Aschach an der Steyr|Oberösterreich|14.3319|48.0169
+Bad Hall|Oberösterreich|14.2120|48.0373
+Dietach|Oberösterreich|14.4246|48.0921
+Gaflenz|Oberösterreich|14.7186|47.8933
+Garsten|Oberösterreich|14.3996|48.0236
+Großraming|Oberösterreich|14.5482|47.8848
+Laussa|Oberösterreich|14.4591|47.9509
+Losenstein|Oberösterreich|14.4328|47.9256
+Maria Neustift|Oberösterreich|14.6020|47.9345
+Pfarrkirchen bei Bad Hall|Oberösterreich|14.1976|48.0291
+Reichraming|Oberösterreich|14.4595|47.8915
+Rohr im Kremstal|Oberösterreich|14.1913|48.0678
+St. Ulrich bei Steyr|Oberösterreich|14.4396|48.0206
+Schiedlberg|Oberösterreich|14.2729|48.0904
+Sierning|Oberösterreich|14.3249|48.0456
+Ternberg|Oberösterreich|14.3556|47.9465
+Waldneukirchen|Oberösterreich|14.2611|47.9987
+Wolfern|Oberösterreich|14.3754|48.0825
+Weyer|Oberösterreich|14.6621|47.8536
+Alberndorf in der Riedmark|Oberösterreich|14.4178|48.4000
+Altenberg bei Linz|Oberösterreich|14.3415|48.3708
+Bad Leonfelden|Oberösterreich|14.2946|48.5215
+Eidenberg|Oberösterreich|14.2379|48.4002
+Engerwitzdorf|Oberösterreich|14.4122|48.3380
+Feldkirchen an der Donau|Oberösterreich|14.0690|48.3570
+Gallneukirchen|Oberösterreich|14.4171|48.3546
+Goldwörth|Oberösterreich|14.0998|48.3284
+Gramastetten|Oberösterreich|14.1957|48.3747
+Haibach im Mühlkreis|Oberösterreich|14.3584|48.4384
+Hellmonsödt|Oberösterreich|14.3028|48.4318
+Herzogsdorf|Oberösterreich|14.1267|48.4284
+Kirchschlag bei Linz|Oberösterreich|14.2788|48.4127
+Lichtenberg|Oberösterreich|14.2577|48.3608
+Oberneukirchen|Oberösterreich|14.2150|48.4697
+Ottenschlag im Mühlkreis|Oberösterreich|14.3920|48.4627
+Ottensheim|Oberösterreich|14.1759|48.3356
+Puchenau|Oberösterreich|14.2354|48.3135
+Reichenau im Mühlkreis|Oberösterreich|14.3451|48.4573
+Reichenthal|Oberösterreich|14.3829|48.5431
+St. Gotthard im Mühlkreis|Oberösterreich|14.1318|48.3745
+Schenkenfelden|Oberösterreich|14.3650|48.5036
+Sonnberg im Mühlkreis|Oberösterreich|14.2950|48.4560
+Steyregg|Oberösterreich|14.3642|48.2891
+Walding|Oberösterreich|14.1500|48.3528
+Zwettl an der Rodl|Oberösterreich|14.2658|48.4642
+Vorderweißenbach|Oberösterreich|14.2152|48.5521
+Ampflwang im Hausruckwald|Oberösterreich|13.5622|48.0891
+Attersee am Attersee|Oberösterreich|13.5244|47.9137
+Attnang-Puchheim|Oberösterreich|13.7202|48.0130
+Atzbach|Oberösterreich|13.7020|48.0823
+Aurach am Hongar|Oberösterreich|13.6694|47.9516
+Berg im Attergau|Oberösterreich|13.4840|47.9497
+Desselbrunn|Oberösterreich|13.7808|48.0161
+Fornach|Oberösterreich|13.4247|48.0239
+Frankenburg am Hausruck|Oberösterreich|13.4887|48.0688
+Frankenmarkt|Oberösterreich|13.4191|47.9860
+Gampern|Oberösterreich|13.5535|47.9945
+Innerschwand am Mondsee|Oberösterreich|13.4036|47.8333
+Lenzing an der Ager|Oberösterreich|13.6115|47.9691
+Manning|Oberösterreich|13.6714|48.0632
+Mondsee|Oberösterreich|13.3452|47.8573
+Neukirchen an der Vöckla|Oberösterreich|13.5365|48.0400
+Niederthalheim|Oberösterreich|13.7670|48.1009
+Nußdorf am Attersee|Oberösterreich|13.5216|47.8668
+Oberhofen am Irrsee|Oberösterreich|13.3039|47.9457
+Oberndorf bei Schwanenstadt|Oberösterreich|13.7548|48.0553
+Oberwang|Oberösterreich|13.4343|47.8681
+Ottnang am Hausruck|Oberösterreich|13.6252|48.0992
+Pfaffing|Oberösterreich|13.4813|48.0146
+Pilsbach|Oberösterreich|13.6678|48.0300
+Pitzenberg|Oberösterreich|13.7355|48.0605
+Pöndorf|Oberösterreich|13.3547|47.9985
+Puchkirchen am Trattberg|Oberösterreich|13.5736|48.0450
+Pühret|Oberösterreich|13.7061|48.0382
+Redleiten|Oberösterreich|13.4635|48.0836
+Redlham|Oberösterreich|13.7467|48.0339
+Regau|Oberösterreich|13.6992|47.9897
+Rüstorf|Oberösterreich|13.7963|48.0466
+Rutzenham|Oberösterreich|13.7071|48.0544
+St. Georgen im Attergau|Oberösterreich|13.4860|47.9333
+St. Lorenz|Oberösterreich|13.3436|47.8350
+Schlatt|Oberösterreich|13.7914|48.0733
+Schörfling am Attersee|Oberösterreich|13.6059|47.9423
+Schwanenstadt|Oberösterreich|13.7761|48.0531
+Seewalchen am Attersee|Oberösterreich|13.5801|47.9561
+Steinbach am Attersee|Oberösterreich|13.5493|47.8305
+Straß im Attergau|Oberösterreich|13.4686|47.9096
+Tiefgraben|Oberösterreich|13.3327|47.8678
+Timelkam|Oberösterreich|13.6083|48.0013
+Ungenach|Oberösterreich|13.6225|48.0475
+Unterach am Attersee|Oberösterreich|13.4858|47.8065
+Vöcklabruck|Oberösterreich|13.6549|48.0059
+Vöcklamarkt|Oberösterreich|13.4878|48.0012
+Weißenkirchen im Attergau|Oberösterreich|13.4103|47.9576
+Weyregg am Attersee|Oberösterreich|13.5742|47.9013
+Wolfsegg am Hausruck|Oberösterreich|13.6764|48.1084
+Zell am Moos|Oberösterreich|13.3261|47.9050
+Zell am Pettenfirst|Oberösterreich|13.6000|48.0739
+Aichkirchen|Oberösterreich|13.7888|48.1112
+Bachmanning|Oberösterreich|13.7959|48.1312
+Bad Wimsbach-Neydharting|Oberösterreich|13.9024|48.0588
+Buchkirchen|Oberösterreich|14.0334|48.2278
+Eberstalzell|Oberösterreich|13.9838|48.0429
+Edt bei Lambach|Oberösterreich|13.9039|48.0941
+Fischlham|Oberösterreich|13.9405|48.0878
+Gunskirchen|Oberösterreich|13.9439|48.1313
+Holzhausen|Oberösterreich|14.0959|48.2216
+Krenglbach|Oberösterreich|13.9613|48.1970
+Lambach|Oberösterreich|13.8670|48.0924
+Marchtrenk|Oberösterreich|14.1134|48.1954
+Neukirchen bei Lambach|Oberösterreich|13.8180|48.0989
+Offenhausen|Oberösterreich|13.8349|48.1551
+Pennewang|Oberösterreich|13.8511|48.1287
+Pichl bei Wels|Oberösterreich|13.8976|48.1876
+Sattledt|Oberösterreich|14.0561|48.0729
+Schleißheim|Oberösterreich|14.0789|48.1596
+Sipbachzell|Oberösterreich|14.1095|48.1040
+Stadl-Paura|Oberösterreich|13.8618|48.0812
+Steinerkirchen an der Traun|Oberösterreich|13.9597|48.0756
+Steinhaus|Oberösterreich|14.0176|48.1202
+Thalheim bei Wels|Oberösterreich|14.0351|48.1485
+Weißkirchen an der Traun|Oberösterreich|14.1185|48.1639
+Salzburg|Salzburg|13.0411|47.8020
+Abtenau|Salzburg|13.3479|47.5687
+Adnet|Salzburg|13.1375|47.6994
+Annaberg-Lungötz|Salzburg|13.4277|47.5150
+Golling an der Salzach|Salzburg|13.1672|47.5942
+Hallein|Salzburg|13.0902|47.6897
+Krispl|Salzburg|13.1969|47.7128
+Kuchl|Salzburg|13.1479|47.6277
+Oberalm|Salzburg|13.0980|47.7005
+Puch bei Hallein|Salzburg|13.0913|47.7187
+Rußbach am Paß Gschütt|Salzburg|13.4652|47.5917
+St. Koloman|Salzburg|13.2028|47.6441
+Scheffau am Tennengebirge|Salzburg|13.2241|47.5899
+Bad Vigaun|Salzburg|13.1365|47.6667
+Anif|Salzburg|13.0628|47.7432
+Anthering|Salzburg|13.0163|47.8803
+Bergheim|Salzburg|13.0305|47.8460
+Berndorf bei Salzburg|Salzburg|13.0606|47.9958
+Bürmoos|Salzburg|12.9197|47.9859
+Dorfbeuern|Salzburg|13.0214|48.0199
+Ebenau|Salzburg|13.1786|47.7924
+Elixhausen|Salzburg|13.0634|47.8650
+Elsbethen|Salzburg|13.0857|47.7653
+Eugendorf|Salzburg|13.1328|47.8614
+Faistenau|Salzburg|13.2425|47.7730
+Fuschl am See|Salzburg|13.3001|47.7955
+Göming|Salzburg|12.9548|47.9477
+Grödig|Salzburg|13.0361|47.7419
+Großgmain|Salzburg|12.9172|47.7252
+Hallwang|Salzburg|13.0895|47.8472
+Henndorf am Wallersee|Salzburg|13.1894|47.8989
+Hintersee|Salzburg|13.2855|47.7149
+Hof bei Salzburg|Salzburg|13.2137|47.8172
+Köstendorf|Salzburg|13.1977|47.9557
+Koppl|Salzburg|13.1499|47.8187
+Lamprechtshausen|Salzburg|12.9578|47.9913
+Mattsee|Salzburg|13.1041|47.9691
+Neumarkt am Wallersee|Salzburg|13.2250|47.9419
+Nußdorf am Haunsberg|Salzburg|13.0062|47.9581
+Oberndorf bei Salzburg|Salzburg|12.9413|47.9443
+Obertrum am See|Salzburg|13.0708|47.9346
+Plainfeld|Salzburg|13.1736|47.8348
+St. Georgen bei Salzburg|Salzburg|12.8907|47.9759
+St. Gilgen|Salzburg|13.3724|47.7668
+Schleedorf|Salzburg|13.1515|47.9535
+Seeham|Salzburg|13.0736|47.9667
+Straßwalchen|Salzburg|13.2606|47.9764
+Strobl|Salzburg|13.4873|47.7161
+Thalgau|Salzburg|13.2513|47.8413
+Wals-Siezenheim|Salzburg|12.9798|47.7883
+Seekirchen am Wallersee|Salzburg|13.1237|47.8973
+Altenmarkt im Pongau|Salzburg|13.4220|47.3788
+Bad Hofgastein|Salzburg|13.1064|47.1698
+Bad Gastein|Salzburg|13.1342|47.1146
+Bischofshofen|Salzburg|13.2174|47.4168
+Dorfgastein|Salzburg|13.1046|47.2438
+Eben im Pongau|Salzburg|13.3952|47.4153
+Filzmoos|Salzburg|13.5184|47.4356
+Flachau|Salzburg|13.3907|47.3548
+Forstau|Salzburg|13.5532|47.3774
+Goldegg|Salzburg|13.0855|47.3185
+Großarl|Salzburg|13.2001|47.2390
+Hüttau|Salzburg|13.3200|47.4190
+Hüttschlag|Salzburg|13.2471|47.1703
+Kleinarl|Salzburg|13.3204|47.2762
+Mühlbach am Hochkönig|Salzburg|13.1253|47.3788
+Pfarrwerfen|Salzburg|13.2163|47.4577
+Radstadt|Salzburg|13.4673|47.3846
+St. Johann im Pongau|Salzburg|13.2028|47.3476
+St. Martin am Tennengebirge|Salzburg|13.3803|47.4634
+St. Veit im Pongau|Salzburg|13.1526|47.3291
+Schwarzach im Pongau|Salzburg|13.1459|47.3197
+Untertauern|Salzburg|13.5273|47.2553
+Wagrain|Salzburg|13.3044|47.3357
+Werfen|Salzburg|13.1854|47.4782
+Werfenweng|Salzburg|13.2579|47.4624
+Göriach|Salzburg|13.7646|47.1761
+Lessach|Salzburg|13.8075|47.1873
+Mariapfarr|Salzburg|13.7380|47.1503
+Mauterndorf|Salzburg|13.6838|47.1340
+Muhr|Salzburg|13.4987|47.0987
+Ramingstein|Salzburg|13.8362|47.0735
+St. Andrä im Lungau|Salzburg|13.7964|47.1473
+St. Margarethen im Lungau|Salzburg|13.6969|47.0819
+St. Michael im Lungau|Salzburg|13.6335|47.0984
+Tamsweg|Salzburg|13.8104|47.1314
+Thomatal|Salzburg|13.7445|47.0723
+Tweng|Salzburg|13.5713|47.2425
+Unternberg|Salzburg|13.7403|47.1113
+Weißpriach|Salzburg|13.6998|47.1757
+Zederhaus|Salzburg|13.5024|47.1573
+Bramberg am Wildkogel|Salzburg|12.3543|47.2746
+Bruck an der Großglocknerstraße|Salzburg|12.8311|47.2849
+Dienten am Hochkönig|Salzburg|13.0063|47.3812
+Fusch an der Großglocknerstraße|Salzburg|12.8264|47.2254
+Hollersbach im Pinzgau|Salzburg|12.4190|47.2742
+Kaprun|Salzburg|12.7547|47.2695
+Krimml|Salzburg|12.1668|47.2291
+Lend|Salzburg|13.0132|47.2938
+Leogang|Salzburg|12.7560|47.4404
+Lofer|Salzburg|12.6948|47.5862
+Maishofen|Salzburg|12.8063|47.3612
+Maria Alm am Steinernen Meer|Salzburg|12.9193|47.4066
+Mittersill|Salzburg|12.4822|47.2828
+Neukirchen am Großvenediger|Salzburg|12.2726|47.2518
+Niedernsill|Salzburg|12.6457|47.2833
+Piesendorf|Salzburg|12.7161|47.2915
+Rauris|Salzburg|12.9854|47.2145
+Saalbach-Hinterglemm|Salzburg|12.6150|47.3809
+Saalfelden am Steinernen Meer|Salzburg|12.8408|47.4258
+St. Martin bei Lofer|Salzburg|12.7037|47.5692
+Stuhlfelden|Salzburg|12.5294|47.2885
+Taxenbach|Salzburg|12.9546|47.2928
+Unken|Salzburg|12.7264|47.6502
+Uttendorf|Salzburg|12.5721|47.2855
+Viehhofen|Salzburg|12.7299|47.3669
+Wald im Pinzgau|Salzburg|12.1957|47.2477
+Weißbach bei Lofer|Salzburg|12.7579|47.5214
+Zell am See|Salzburg|12.7960|47.3166
+Graz|Steiermark|15.4364|47.0665
+Frauental an der Laßnitz|Steiermark|15.2590|46.8251
+Lannach|Steiermark|15.3261|46.9424
+Pölfing-Brunn|Steiermark|15.2986|46.7296
+Preding|Steiermark|15.4029|46.8612
+Sankt Josef (Weststeiermark)|Steiermark|15.3479|46.9104
+Sankt Peter im Sulmtal|Steiermark|15.2542|46.7599
+Wettmannstätten|Steiermark|15.3841|46.8308
+Deutschlandsberg|Steiermark|15.2167|46.8248
+Eibiswald|Steiermark|15.2441|46.6870
+Groß Sankt Florian|Steiermark|15.3160|46.8239
+Sankt Martin im Sulmtal|Steiermark|15.3055|46.7500
+Sankt Stefan ob Stainz|Steiermark|15.2442|46.9356
+Bad Schwanberg|Steiermark|15.2053|46.7697
+Stainz|Steiermark|15.2698|46.8927
+Wies|Steiermark|15.2387|46.7214
+Feldkirchen bei Graz|Steiermark|15.4524|46.9954
+Gössendorf|Steiermark|15.4868|46.9990
+Gratkorn|Steiermark|15.3494|47.1350
+Hart bei Graz|Steiermark|15.5181|47.0552
+Haselsdorf-Tobelbad|Steiermark|15.3517|46.9905
+Hausmannstätten|Steiermark|15.5101|46.9913
+Kainbach bei Graz|Steiermark|15.5371|47.0909
+Kalsdorf bei Graz|Steiermark|15.4774|46.9593
+Kumberg|Steiermark|15.5385|47.1599
+Laßnitzhöhe|Steiermark|15.5784|47.0716
+Lieboch|Steiermark|15.3380|46.9749
+Peggau|Steiermark|15.3470|47.1993
+Sankt Bartholomä|Steiermark|15.2634|47.0720
+Sankt Oswald bei Plankenwarth|Steiermark|15.2895|47.0871
+Sankt Radegund bei Graz|Steiermark|15.4897|47.1772
+Semriach|Steiermark|15.4030|47.2197
+Stattegg|Steiermark|15.4197|47.1384
+Stiwoll|Steiermark|15.2197|47.1067
+Thal|Steiermark|15.3537|47.0793
+Übelbach|Steiermark|15.2400|47.2238
+Vasoldsberg|Steiermark|15.5533|47.0155
+Weinitzen|Steiermark|15.4965|47.1404
+Werndorf|Steiermark|15.4801|46.9248
+Wundschuh|Steiermark|15.4484|46.9282
+Deutschfeistritz|Steiermark|15.3257|47.1959
+Dobl-Zwaring|Steiermark|15.3793|46.9307
+Eggersdorf bei Graz|Steiermark|15.5998|47.1228
+Fernitz-Mellach|Steiermark|15.5070|46.9704
+Frohnleiten|Steiermark|15.3213|47.2736
+Gratwein-Straßengel|Steiermark|15.3201|47.1206
+Hitzendorf|Steiermark|15.3087|47.0314
+Nestelbach bei Graz|Steiermark|15.6154|47.0563
+Raaba-Grambach|Steiermark|15.5007|47.0256
+Sankt Marein bei Graz|Steiermark|15.6709|47.0171
+Seiersberg-Pirka|Steiermark|15.3979|47.0105
+Premstätten|Steiermark|15.4031|46.9701
+Allerheiligen bei Wildon|Steiermark|15.5545|46.9127
+Arnfels|Steiermark|15.4009|46.6749
+Empersdorf|Steiermark|15.5851|46.9888
+Gabersdorf|Steiermark|15.5881|46.7819
+Gralla|Steiermark|15.5521|46.8138
+Großklein|Steiermark|15.4397|46.7402
+Heimschuh|Steiermark|15.4893|46.7592
+Hengsberg|Steiermark|15.4514|46.8682
+Kitzeck im Sausal|Steiermark|15.4492|46.7763
+Lang|Steiermark|15.5034|46.8433
+Lebring-Sankt Margarethen|Steiermark|15.5319|46.8531
+Oberhaag|Steiermark|15.3485|46.6839
+Ragnitz|Steiermark|15.5910|46.8485
+Sankt Andrä-Höch|Steiermark|15.4036|46.7920
+Sankt Johann im Saggautal|Steiermark|15.3951|46.7118
+Sankt Nikolai im Sausal|Steiermark|15.4362|46.8252
+Tillmitsch|Steiermark|15.5210|46.8108
+Wagna|Steiermark|15.5580|46.7760
+Ehrenhausen an der Weinstraße|Steiermark|15.5839|46.7179
+Gamlitz|Steiermark|15.5443|46.7189
+Gleinstätten|Steiermark|15.3722|46.7607
+Heiligenkreuz am Waasen|Steiermark|15.5738|46.9543
+Leibnitz|Steiermark|15.5417|46.7868
+Leutschach an der Weinstraße|Steiermark|15.4720|46.6663
+Sankt Georgen an der Stiefing|Steiermark|15.5784|46.8785
+Schwarzautal|Steiermark|15.6545|46.8515
+Wildon|Steiermark|15.5061|46.8900
+Sankt Veit in der Südsteiermark|Steiermark|15.6611|46.7583
+Straß in Steiermark|Steiermark|15.6265|46.7240
+Eisenerz|Steiermark|14.8876|47.5432
+Kalwang|Steiermark|14.7552|47.4267
+Kammern im Liesingtal|Steiermark|14.9242|47.3941
+Kraubath an der Mur|Steiermark|14.9357|47.3061
+Leoben|Steiermark|15.0955|47.3770
+Mautern in Steiermark|Steiermark|14.8269|47.4005
+Niklasdorf|Steiermark|15.1590|47.3934
+Proleb|Steiermark|15.1399|47.3997
+Radmer|Steiermark|14.7570|47.5392
+Sankt Michael in Obersteiermark|Steiermark|15.0186|47.3398
+Sankt Peter-Freienstein|Steiermark|15.0245|47.3961
+Sankt Stefan ob Leoben|Steiermark|14.9796|47.3182
+Traboch|Steiermark|14.9820|47.3767
+Vordernberg|Steiermark|14.9891|47.4910
+Wald am Schoberpaß|Steiermark|14.6742|47.4506
+Trofaiach|Steiermark|15.0028|47.4249
+Aigen im Ennstal|Steiermark|14.1404|47.5163
+Altaussee|Steiermark|13.7616|47.6351
+Altenmarkt bei Sankt Gallen|Steiermark|14.6487|47.7203
+Ardning|Steiermark|14.3650|47.5905
+Bad Aussee|Steiermark|13.7828|47.6092
+Gröbming|Steiermark|13.9001|47.4472
+Grundlsee|Steiermark|13.8371|47.6266
+Haus|Steiermark|13.7721|47.4102
+Lassing|Steiermark|14.2509|47.5354
+Ramsau am Dachstein|Steiermark|13.6688|47.4180
+Selzthal|Steiermark|14.3140|47.5510
+Trieben|Steiermark|14.4824|47.4912
+Wildalpen|Steiermark|14.9869|47.6669
+Wörschach|Steiermark|14.1482|47.5510
+Admont|Steiermark|14.4608|47.5837
+Aich|Steiermark|13.8234|47.4198
+Bad Mitterndorf|Steiermark|13.9330|47.5590
+Gaishorn am See|Steiermark|14.5478|47.4902
+Irdning-Donnersbachtal|Steiermark|14.1053|47.4933
+Landl|Steiermark|14.7598|47.6548
+Liezen|Steiermark|14.2387|47.5696
+Michaelerberg-Pruggern|Steiermark|13.8754|47.4232
+Mitterberg-Sankt Martin|Steiermark|13.9496|47.4714
+Öblarn|Steiermark|13.9971|47.4624
+Rottenmann|Steiermark|14.3624|47.5245
+Sankt Gallen|Steiermark|14.6191|47.6913
+Schladming|Steiermark|13.6817|47.3913
+Sölk|Steiermark|13.9436|47.3807
+Stainach-Pürgg|Steiermark|14.1026|47.5337
+Mühlen|Steiermark|14.5064|47.0310
+Niederwölz|Steiermark|14.3747|47.1523
+St. Peter am Kammersberg|Steiermark|14.1901|47.1879
+Schöder|Steiermark|14.1141|47.1854
+Krakau|Steiermark|14.0018|47.1829
+Murau|Steiermark|14.1733|47.1114
+Neumarkt in der Steiermark|Steiermark|14.4263|47.0746
+Oberwölz|Steiermark|14.2855|47.2063
+Ranten|Steiermark|14.0857|47.1593
+Sankt Georgen am Kreischberg|Steiermark|14.0872|47.1031
+Sankt Lambrecht|Steiermark|14.3019|47.0738
+Scheifling|Steiermark|14.4103|47.1499
+Stadl-Predlitz|Steiermark|13.9162|47.0702
+Teufenbach-Katsch|Steiermark|14.3269|47.1331
+Krottendorf-Gaisfeld|Steiermark|15.2111|47.0149
+Ligist|Steiermark|15.2081|46.9902
+Mooskirchen|Steiermark|15.2795|46.9817
+Rosental an der Kainach|Steiermark|15.1120|47.0512
+Sankt Martin am Wöllmißberg|Steiermark|15.1129|47.0111
+Stallhofen|Steiermark|15.2278|47.0493
+Voitsberg|Steiermark|15.1562|47.0445
+Bärnbach|Steiermark|15.1260|47.0764
+Edelschrott|Steiermark|15.0551|47.0157
+Geistthal-Södingberg|Steiermark|15.1699|47.1110
+Hirschegg-Pack|Steiermark|14.9641|47.0135
+Kainach bei Voitsberg|Steiermark|15.0963|47.1397
+Köflach|Steiermark|15.0797|47.0597
+Maria Lankowitz|Steiermark|15.0445|47.0628
+Söding-Sankt Johann|Steiermark|15.2631|47.0043
+Albersdorf-Prebuch|Steiermark|15.7046|47.1304
+Fischbach|Steiermark|15.6513|47.4430
+Floing|Steiermark|15.7348|47.2489
+Gasen|Steiermark|15.5724|47.3839
+Markt Hartmannsdorf|Steiermark|15.8381|47.0547
+Hofstätten an der Raab|Steiermark|15.7429|47.0907
+Ludersdorf-Wilfersdorf|Steiermark|15.6726|47.1020
+Miesenbach bei Birkfeld|Steiermark|15.7598|47.3718
+Mitterdorf an der Raab|Steiermark|15.6206|47.1796
+Mortantsch|Steiermark|15.6016|47.2116
+Naas|Steiermark|15.6064|47.2373
+Puch bei Weiz|Steiermark|15.7241|47.2245
+Ratten|Steiermark|15.7225|47.4875
+Rettenegg|Steiermark|15.7819|47.5263
+St. Kathrein am Hauenstein|Steiermark|15.6929|47.4924
+Sankt Kathrein am Offenegg|Steiermark|15.5766|47.3057
+St. Margarethen an der Raab|Steiermark|15.7410|47.0473
+Sinabelkirchen|Steiermark|15.8212|47.1041
+Strallegg|Steiermark|15.7252|47.4124
+Thannhausen|Steiermark|15.6436|47.2302
+Anger|Steiermark|15.6993|47.2744
+Birkfeld|Steiermark|15.6902|47.3537
+Fladnitz an der Teichalm|Steiermark|15.4706|47.2874
+Gersdorf an der Feistritz|Steiermark|15.8505|47.1530
+Gleisdorf|Steiermark|15.7110|47.1029
+Gutenberg|Steiermark|15.5624|47.2039
+Ilztal|Steiermark|15.7600|47.1453
+Passail|Steiermark|15.5137|47.2774
+Pischelsdorf am Kulm|Steiermark|15.7954|47.1799
+Sankt Ruprecht an der Raab|Steiermark|15.6713|47.1568
+Weiz|Steiermark|15.6331|47.2144
+Fohnsdorf|Steiermark|14.6774|47.2064
+Gaal|Steiermark|14.7035|47.2715
+Hohentauern|Steiermark|14.4786|47.4333
+Kobenz|Steiermark|14.8340|47.2385
+Pusterwald|Steiermark|14.3741|47.3079
+Sankt Georgen ob Judenburg|Steiermark|14.4987|47.2085
+Sankt Peter ob Judenburg|Steiermark|14.5990|47.1784
+Seckau|Steiermark|14.7874|47.2733
+Unzmarkt-Frauenburg|Steiermark|14.4435|47.1997
+Zeltweg|Steiermark|14.7493|47.1904
+Lobmingtal|Steiermark|14.8107|47.1821
+Judenburg|Steiermark|14.6605|47.1705
+Knittelfeld|Steiermark|14.8257|47.2129
+Obdach|Steiermark|14.6920|47.0680
+Pöls-Oberkurzheim|Steiermark|14.5796|47.2214
+Pölstal|Steiermark|14.4805|47.2842
+Sankt Marein-Feistritz|Steiermark|14.8934|47.2659
+Sankt Margarethen bei Knittelfeld|Steiermark|14.8564|47.2241
+Spielberg|Steiermark|14.7957|47.2089
+Weißkirchen in Steiermark|Steiermark|14.7431|47.1536
+Breitenau am Hochlantsch|Steiermark|15.4356|47.3900
+Krieglach|Steiermark|15.5580|47.5443
+Langenwang|Steiermark|15.6227|47.5662
+Pernegg an der Mur|Steiermark|15.3413|47.3594
+Sankt Lorenzen im Mürztal|Steiermark|15.3617|47.4793
+Spital am Semmering|Steiermark|15.7838|47.6190
+Stanz im Mürztal|Steiermark|15.5052|47.4672
+Turnau|Steiermark|15.3343|47.5613
+Aflenz|Steiermark|15.2520|47.5457
+Bruck an der Mur|Steiermark|15.2596|47.4097
+Kapfenberg|Steiermark|15.3043|47.4537
+Kindberg|Steiermark|15.4311|47.4961
+Mariazell|Steiermark|15.3120|47.7684
+Mürzzuschlag|Steiermark|15.6739|47.6035
+Neuberg an der Mürz|Steiermark|15.5775|47.6674
+Sankt Barbara im Mürztal|Steiermark|15.4994|47.5388
+Sankt Marein im Mürztal|Steiermark|15.3700|47.4720
+Thörl|Steiermark|15.2239|47.5273
+Tragöß-Sankt Katharein|Steiermark|15.1058|47.4843
+Bad Blumau|Steiermark|16.0513|47.1151
+Buch-St. Magdalena|Steiermark|16.0158|47.2272
+Burgau|Steiermark|16.0961|47.1444
+Ebersdorf|Steiermark|15.9615|47.2002
+Friedberg|Steiermark|16.0545|47.4353
+Greinbach|Steiermark|15.9707|47.3079
+Großsteinbach|Steiermark|15.8958|47.1497
+Hartberg|Steiermark|15.9746|47.2821
+Hartberg Umgebung|Steiermark|15.9347|47.2753
+Lafnitz|Steiermark|16.0135|47.3651
+Ottendorf an der Rittschein|Steiermark|15.9000|47.0536
+Pinggau|Steiermark|16.0680|47.4434
+Pöllauberg|Steiermark|15.8561|47.3112
+Sankt Jakob im Walde|Steiermark|15.7832|47.4708
+Sankt Johann in der Haide|Steiermark|16.0238|47.2777
+Sankt Lorenzen am Wechsel|Steiermark|15.9534|47.4432
+Schäffern|Steiermark|16.1087|47.4785
+Stubenberg|Steiermark|15.8027|47.2437
+Wenigzell|Steiermark|15.7911|47.4253
+Bad Waltersdorf|Steiermark|16.0118|47.1728
+Dechantskirchen|Steiermark|16.0168|47.4172
+Feistritztal|Steiermark|15.8282|47.1983
+Grafendorf bei Hartberg|Steiermark|15.9884|47.3383
+Großwilfersdorf|Steiermark|15.9808|47.0796
+Hartl|Steiermark|15.8995|47.2007
+Ilz|Steiermark|15.9200|47.0883
+Kaindorf|Steiermark|15.9091|47.2296
+Bad Loipersdorf|Steiermark|16.1003|47.0090
+Neudau|Steiermark|16.0947|47.1757
+Pöllau|Steiermark|15.8309|47.3019
+Rohr bei Hartberg|Steiermark|16.0557|47.2449
+Rohrbach an der Lafnitz|Steiermark|15.9887|47.3905
+Vorau|Steiermark|15.8850|47.4055
+Waldbach-Mönichwald|Steiermark|15.8649|47.4556
+Fürstenfeld|Steiermark|16.0713|47.0436
+Edelsbach bei Feldbach|Steiermark|15.8325|46.9904
+Eichkögl|Steiermark|15.7929|47.0233
+Halbenrain|Steiermark|15.9415|46.7282
+Jagerberg|Steiermark|15.7380|46.8536
+Kapfenstein|Steiermark|15.9739|46.8864
+Klöch|Steiermark|15.9684|46.7642
+Mettersdorf am Saßbach|Steiermark|15.7080|46.8061
+Tieschen|Steiermark|15.9437|46.7860
+Unterlamm|Steiermark|16.0621|46.9791
+Bad Gleichenberg|Steiermark|15.9049|46.8728
+Bad Radkersburg|Steiermark|15.9910|46.6915
+Deutsch Goritz|Steiermark|15.8286|46.7498
+Fehring|Steiermark|16.0078|46.9427
+Feldbach|Steiermark|15.8914|46.9491
+Gnas|Steiermark|15.8217|46.8756
+Kirchbach-Zerlach|Steiermark|15.6641|46.9348
+Kirchberg an der Raab|Steiermark|15.7627|46.9862
+Mureck|Steiermark|15.7746|46.7163
+Paldau|Steiermark|15.7947|46.9416
+Pirching am Traubenberg|Steiermark|15.6140|46.9606
+Riegersburg|Steiermark|15.9341|47.0026
+Sankt Anna am Aigen|Steiermark|15.9662|46.8324
+Sankt Peter am Ottersbach|Steiermark|15.7722|46.8031
+Sankt Stefan im Rosental|Steiermark|15.7115|46.9068
+Straden|Steiermark|15.8752|46.8077
+Innsbruck|Tirol|11.3978|47.2665
+Arzl im Pitztal|Tirol|10.7616|47.2061
+Haiming|Tirol|10.8781|47.2492
+Imst|Tirol|10.7393|47.2360
+Imsterberg|Tirol|10.7024|47.2074
+Jerzens|Tirol|10.7480|47.1497
+Karres|Tirol|10.7784|47.2193
+Karrösten|Tirol|10.7660|47.2259
+Längenfeld|Tirol|10.9668|47.0747
+Mieming|Tirol|10.9736|47.3055
+Mils bei Imst|Tirol|10.6771|47.2054
+Mötz|Tirol|10.9557|47.2815
+Nassereith|Tirol|10.8394|47.3128
+Obsteig|Tirol|10.9195|47.3008
+Oetz|Tirol|10.8961|47.2044
+Rietz|Tirol|11.0314|47.2866
+Roppen|Tirol|10.8227|47.2184
+St. Leonhard im Pitztal|Tirol|10.8440|47.0680
+Sautens|Tirol|10.8592|47.2101
+Silz|Tirol|10.9306|47.2670
+Sölden|Tirol|11.0107|46.9595
+Stams|Tirol|10.9845|47.2803
+Tarrenz|Tirol|10.7648|47.2647
+Umhausen|Tirol|10.9231|47.1399
+Wenns|Tirol|10.7299|47.1683
+Absam|Tirol|11.5133|47.2964
+Aldrans|Tirol|11.4450|47.2486
+Ampass|Tirol|11.4671|47.2640
+Axams|Tirol|11.2813|47.2313
+Baumkirchen|Tirol|11.5614|47.2991
+Birgitz|Tirol|11.2983|47.2359
+Ellbögen|Tirol|11.4389|47.1819
+Flaurling|Tirol|11.1264|47.2903
+Fritzens|Tirol|11.5903|47.3061
+Fulpmes|Tirol|11.3472|47.1507
+Gnadenwald|Tirol|11.5861|47.3226
+Götzens|Tirol|11.3155|47.2357
+Gries am Brenner|Tirol|11.4788|47.0371
+Gries im Sellrain|Tirol|11.1547|47.1953
+Grinzens|Tirol|11.2515|47.2278
+Gschnitz|Tirol|11.3547|47.0457
+Hatting|Tirol|11.1687|47.2783
+Inzing|Tirol|11.1977|47.2723
+Kematen in Tirol|Tirol|11.2720|47.2553
+Kolsass|Tirol|11.6359|47.3009
+Kolsassberg|Tirol|11.6460|47.2865
+Lans|Tirol|11.4303|47.2381
+Leutasch|Tirol|11.1619|47.3698
+Mieders|Tirol|11.3805|47.1681
+Mils|Tirol|11.5276|47.2920
+Mutters|Tirol|11.3764|47.2260
+Natters|Tirol|11.3775|47.2355
+Navis|Tirol|11.5018|47.1253
+Neustift im Stubaital|Tirol|11.3065|47.1112
+Oberhofen im Inntal|Tirol|11.0945|47.3016
+Obernberg am Brenner|Tirol|11.4198|47.0157
+Oberperfuss|Tirol|11.2424|47.2434
+Patsch|Tirol|11.4151|47.2047
+Pettnau|Tirol|11.1576|47.2917
+Pfaffenhofen|Tirol|11.0809|47.2983
+Polling in Tirol|Tirol|11.1485|47.2806
+Ranggen|Tirol|11.2111|47.2563
+Reith bei Seefeld|Tirol|11.2006|47.3072
+Rinn|Tirol|11.5032|47.2515
+Rum|Tirol|11.4533|47.2853
+St. Sigmund im Sellrain|Tirol|11.1014|47.2017
+Scharnitz|Tirol|11.2644|47.3865
+Schmirn|Tirol|11.5500|47.0737
+Schönberg im Stubaital|Tirol|11.4047|47.1855
+Seefeld in Tirol|Tirol|11.1895|47.3311
+Sellrain|Tirol|11.2176|47.2148
+Sistrans|Tirol|11.4503|47.2373
+Hall in Tirol|Tirol|11.5062|47.2819
+Steinach am Brenner|Tirol|11.4685|47.0907
+Telfes im Stubai|Tirol|11.3585|47.1655
+Telfs|Tirol|11.0737|47.3139
+Thaur|Tirol|11.4727|47.2948
+Trins|Tirol|11.4105|47.0805
+Tulfes|Tirol|11.5346|47.2603
+Unterperfuss|Tirol|11.2590|47.2596
+Vals|Tirol|11.5188|47.0484
+Völs|Tirol|11.3230|47.2531
+Volders|Tirol|11.5684|47.2857
+Wattenberg|Tirol|11.6087|47.2740
+Wattens|Tirol|11.5896|47.2918
+Wildermieming|Tirol|11.0022|47.3155
+Zirl|Tirol|11.2440|47.2720
+Matrei am Brenner|Tirol|11.4534|47.1351
+Aurach bei Kitzbühel|Tirol|12.4309|47.4103
+Brixen im Thale|Tirol|12.2547|47.4501
+Fieberbrunn|Tirol|12.5378|47.4780
+Going am Wilden Kaiser|Tirol|12.3354|47.5178
+Hochfilzen|Tirol|12.6196|47.4698
+Hopfgarten im Brixental|Tirol|12.1440|47.4398
+Itter|Tirol|12.1484|47.4767
+Jochberg|Tirol|12.4192|47.3796
+Kirchberg in Tirol|Tirol|12.3146|47.4458
+Kirchdorf in Tirol|Tirol|12.4502|47.5585
+Kitzbühel|Tirol|12.3927|47.4464
+Kössen|Tirol|12.4034|47.6636
+Oberndorf in Tirol|Tirol|12.3834|47.4967
+Reith bei Kitzbühel|Tirol|12.3458|47.4767
+St. Jakob in Haus|Tirol|12.5521|47.4986
+St. Johann in Tirol|Tirol|12.4249|47.5231
+St. Ulrich am Pillersee|Tirol|12.5789|47.5210
+Schwendt|Tirol|12.3914|47.6324
+Waidring|Tirol|12.5660|47.5856
+Westendorf|Tirol|12.2133|47.4302
+Alpbach|Tirol|11.9478|47.3960
+Angath|Tirol|12.0647|47.5094
+Bad Häring|Tirol|12.1204|47.5099
+Brandenberg|Tirol|11.8987|47.4972
+Breitenbach am Inn|Tirol|11.9744|47.4843
+Brixlegg|Tirol|11.8814|47.4273
+Ebbs|Tirol|12.2151|47.6277
+Ellmau|Tirol|12.2960|47.5174
+Erl|Tirol|12.1843|47.6780
+Kirchbichl|Tirol|12.0925|47.5068
+Kramsach|Tirol|11.8784|47.4460
+Kufstein|Tirol|12.1698|47.5834
+Kundl|Tirol|11.9877|47.4716
+Langkampfen|Tirol|12.0956|47.5413
+Mariastein|Tirol|12.0569|47.5277
+Münster|Tirol|11.8323|47.4227
+Niederndorf|Tirol|12.2152|47.6502
+Niederndorferberg|Tirol|12.2400|47.6629
+Radfeld|Tirol|11.9088|47.4467
+Rattenberg|Tirol|11.8935|47.4395
+Reith im Alpbachtal|Tirol|11.8776|47.4138
+Rettenschöss|Tirol|12.2678|47.6565
+Scheffau am Wilden Kaiser|Tirol|12.2470|47.5297
+Schwoich|Tirol|12.1432|47.5426
+Söll|Tirol|12.1965|47.5049
+Thiersee|Tirol|12.0908|47.5896
+Angerberg|Tirol|12.0419|47.5084
+Walchsee|Tirol|12.3121|47.6511
+Wildschönau|Tirol|12.0459|47.4372
+Wörgl|Tirol|12.0672|47.4862
+Faggen|Tirol|10.6730|47.0798
+Fendels|Tirol|10.6770|47.0541
+Fiss|Tirol|10.6201|47.0555
+Fließ|Tirol|10.6254|47.1210
+Flirsch|Tirol|10.4120|47.1463
+Galtür|Tirol|10.1877|46.9678
+Grins|Tirol|10.5181|47.1423
+Ischgl|Tirol|10.2909|47.0100
+Kappl|Tirol|10.3880|47.0688
+Kaunerberg|Tirol|10.7013|47.0838
+Kaunertal|Tirol|10.7489|47.0332
+Kauns|Tirol|10.6913|47.0784
+Ladis|Tirol|10.6488|47.0737
+Landeck|Tirol|10.5673|47.1419
+Nauders|Tirol|10.5025|46.8922
+Pettneu am Arlberg|Tirol|10.3419|47.1488
+Pfunds|Tirol|10.5417|46.9677
+Pians|Tirol|10.5111|47.1341
+Prutz|Tirol|10.6641|47.0775
+Ried im Oberinntal|Tirol|10.6521|47.0535
+St. Anton am Arlberg|Tirol|10.2697|47.1316
+Schönwies|Tirol|10.6536|47.1949
+See|Tirol|10.4602|47.0791
+Serfaus|Tirol|10.6073|47.0385
+Spiss|Tirol|10.4310|46.9596
+Stanz bei Landeck|Tirol|10.5520|47.1479
+Strengen|Tirol|10.4627|47.1276
+Tobadill|Tirol|10.5126|47.1237
+Tösens|Tirol|10.6082|47.0172
+Zams|Tirol|10.5887|47.1592
+Abfaltersbach|Tirol|12.5247|46.7570
+Ainet|Tirol|12.6886|46.8686
+Amlach|Tirol|12.7617|46.8137
+Anras|Tirol|12.5581|46.7708
+Assling|Tirol|12.6410|46.7868
+Außervillgraten|Tirol|12.4288|46.7881
+Dölsach|Tirol|12.8375|46.8248
+Gaimberg|Tirol|12.7793|46.8432
+Hopfgarten in Defereggen|Tirol|12.5134|46.9227
+Innervillgraten|Tirol|12.3681|46.8083
+Iselsberg-Stronach|Tirol|12.8476|46.8370
+Kals am Großglockner|Tirol|12.6382|47.0012
+Kartitsch|Tirol|12.4953|46.7271
+Lavant|Tirol|12.8430|46.7974
+Leisach|Tirol|12.7492|46.8079
+Lienz|Tirol|12.7676|46.8292
+Matrei in Osttirol|Tirol|12.5390|46.9991
+Nikolsdorf|Tirol|12.9084|46.7857
+Nußdorf-Debant|Tirol|12.8099|46.8326
+Oberlienz|Tirol|12.7300|46.8458
+Obertilliach|Tirol|12.6153|46.7096
+Prägraten am Großvenediger|Tirol|12.3767|47.0172
+St. Jakob in Defereggen|Tirol|12.3288|46.9156
+St. Johann im Walde|Tirol|12.6311|46.9048
+St. Veit in Defereggen|Tirol|12.4101|46.9205
+Schlaiten|Tirol|12.6551|46.8774
+Sillian|Tirol|12.4181|46.7476
+Strassen|Tirol|12.4909|46.7522
+Thurn|Tirol|12.7595|46.8490
+Tristach|Tirol|12.7871|46.8200
+Untertilliach|Tirol|12.6783|46.7039
+Virgen|Tirol|12.4578|47.0027
+Heinfels|Tirol|12.4423|46.7493
+Bach|Tirol|10.3934|47.2642
+Berwang|Tirol|10.7466|47.4076
+Biberwier|Tirol|10.8909|47.3800
+Bichlbach|Tirol|10.7925|47.4192
+Breitenwang|Tirol|10.7339|47.4879
+Ehenbichl|Tirol|10.7003|47.4719
+Ehrwald|Tirol|10.9195|47.4012
+Elbigenalp|Tirol|10.4317|47.2884
+Elmen|Tirol|10.5426|47.3404
+Forchach|Tirol|10.5858|47.4192
+Grän|Tirol|10.5559|47.5018
+Gramais|Tirol|10.5357|47.2689
+Häselgehr|Tirol|10.4882|47.3074
+Heiterwang|Tirol|10.7448|47.4469
+Hinterhornbach|Tirol|10.4512|47.3589
+Höfen|Tirol|10.6864|47.4731
+Holzgau|Tirol|10.3443|47.2607
+Jungholz|Tirol|10.4465|47.5737
+Kaisers|Tirol|10.3000|47.2159
+Lechaschau|Tirol|10.7047|47.4897
+Lermoos|Tirol|10.8827|47.4025
+Musau|Tirol|10.6761|47.5294
+Namlos|Tirol|10.6565|47.3565
+Nesselwängle|Tirol|10.6116|47.4845
+Pfafflar|Tirol|10.5893|47.3086
+Pflach|Tirol|10.7148|47.5162
+Pinswang|Tirol|10.6776|47.5428
+Reutte|Tirol|10.7197|47.4871
+Schattwald|Tirol|10.4610|47.5162
+Stanzach|Tirol|10.5629|47.3834
+Steeg|Tirol|10.2937|47.2460
+Tannheim|Tirol|10.5165|47.4997
+Vils|Tirol|10.6317|47.5488
+Vorderhornbach|Tirol|10.5398|47.3702
+Wängle|Tirol|10.6880|47.4865
+Weißenbach am Lech|Tirol|10.6376|47.4413
+Zöblen|Tirol|10.4775|47.5082
+Achenkirch|Tirol|11.7044|47.5236
+Aschau im Zillertal|Tirol|11.8940|47.2631
+Brandberg|Tirol|11.9010|47.1667
+Bruck am Ziller|Tirol|11.8543|47.3872
+Buch in Tirol|Tirol|11.7774|47.3813
+Eben am Achensee|Tirol|11.7428|47.4277
+Finkenberg|Tirol|11.8179|47.1516
+Fügen|Tirol|11.8496|47.3420
+Fügenberg|Tirol|11.8363|47.3351
+Gallzein|Tirol|11.7575|47.3657
+Gerlos|Tirol|12.0372|47.2258
+Gerlosberg|Tirol|11.9212|47.2259
+Hainzenberg|Tirol|11.8906|47.2182
+Hart im Zillertal|Tirol|11.8716|47.3478
+Hippach|Tirol|11.8605|47.2092
+Jenbach|Tirol|11.7728|47.3924
+Kaltenbach|Tirol|11.8715|47.2901
+Mayrhofen|Tirol|11.8631|47.1637
+Pill|Tirol|11.7008|47.3192
+Ramsau im Zillertal|Tirol|11.8739|47.2024
+Ried im Zillertal|Tirol|11.8683|47.3010
+Rohrberg|Tirol|11.9105|47.2430
+Schlitters|Tirol|11.8397|47.3770
+Schwaz|Tirol|11.7116|47.3471
+Schwendau|Tirol|11.8603|47.1915
+Stans|Tirol|11.7173|47.3680
+Steinberg am Rofan|Tirol|11.7968|47.5145
+Strass im Zillertal|Tirol|11.8213|47.3957
+Stumm|Tirol|11.8862|47.2920
+Stummerberg|Tirol|11.9002|47.2948
+Terfens|Tirol|11.6431|47.3238
+Tux|Tirol|11.7269|47.1578
+Uderns|Tirol|11.8608|47.3246
+Vomp|Tirol|11.6886|47.3455
+Weer|Tirol|11.6453|47.3048
+Weerberg|Tirol|11.6783|47.2947
+Wiesing|Tirol|11.7990|47.4062
+Zell am Ziller|Tirol|11.8861|47.2327
+Zellberg|Tirol|11.8712|47.2350
+Bartholomäberg|Vorarlberg|9.9061|47.0942
+Blons|Vorarlberg|9.8447|47.2264
+Bludenz|Vorarlberg|9.8257|47.1540
+Bludesch|Vorarlberg|9.7448|47.1986
+Brand|Vorarlberg|9.7419|47.1073
+Bürs|Vorarlberg|9.8047|47.1516
+Bürserberg|Vorarlberg|9.7736|47.1477
+Dalaas|Vorarlberg|10.0064|47.1271
+Fontanella|Vorarlberg|9.9077|47.2493
+Gaschurn|Vorarlberg|10.0279|46.9853
+Innerbraz|Vorarlberg|9.9182|47.1446
+Klösterle|Vorarlberg|10.0942|47.1315
+Lech|Vorarlberg|10.1423|47.2113
+Lorüns|Vorarlberg|9.8506|47.1305
+Ludesch|Vorarlberg|9.7793|47.1917
+Nenzing|Vorarlberg|9.6997|47.1889
+Nüziders|Vorarlberg|9.8011|47.1705
+Raggal|Vorarlberg|9.8432|47.2100
+St. Anton im Montafon|Vorarlberg|9.8678|47.1124
+St. Gallenkirch|Vorarlberg|9.9765|47.0171
+St. Gerold|Vorarlberg|9.8175|47.2220
+Schruns|Vorarlberg|9.9192|47.0778
+Silbertal|Vorarlberg|9.9790|47.0956
+Sonntag|Vorarlberg|9.9092|47.2399
+Stallehr|Vorarlberg|9.8554|47.1400
+Thüringen|Vorarlberg|9.7659|47.1996
+Thüringerberg|Vorarlberg|9.7851|47.2151
+Tschagguns|Vorarlberg|9.9011|47.0710
+Vandans|Vorarlberg|9.8600|47.0981
+Alberschwende|Vorarlberg|9.8338|47.4529
+Andelsbuch|Vorarlberg|9.8954|47.4112
+Au|Vorarlberg|9.9880|47.3214
+Bezau|Vorarlberg|9.9020|47.3850
+Bildstein|Vorarlberg|9.7807|47.4581
+Bizau|Vorarlberg|9.9341|47.3691
+Bregenz|Vorarlberg|9.7332|47.4969
+Buch|Vorarlberg|9.8187|47.4835
+Damüls|Vorarlberg|9.8856|47.2841
+Doren|Vorarlberg|9.8835|47.4948
+Egg|Vorarlberg|9.9117|47.4301
+Eichenberg|Vorarlberg|9.7828|47.5375
+Fußach|Vorarlberg|9.6593|47.4733
+Gaißau|Vorarlberg|9.5965|47.4686
+Hard|Vorarlberg|9.6928|47.4867
+Hittisau|Vorarlberg|9.9668|47.4594
+Höchst|Vorarlberg|9.6332|47.4634
+Hörbranz|Vorarlberg|9.7523|47.5496
+Hohenweiler|Vorarlberg|9.7791|47.5827
+Kennelbach|Vorarlberg|9.7601|47.4821
+Krumbach|Vorarlberg|9.9270|47.4837
+Langen bei Bregenz|Vorarlberg|9.8323|47.5104
+Langenegg|Vorarlberg|9.8966|47.4678
+Lauterach|Vorarlberg|9.7262|47.4769
+Lingenau|Vorarlberg|9.9203|47.4514
+Lochau|Vorarlberg|9.7525|47.5299
+Mellau|Vorarlberg|9.8820|47.3492
+Mittelberg|Vorarlberg|10.1697|47.3484
+Möggers|Vorarlberg|9.8151|47.5714
+Reuthe|Vorarlberg|9.8837|47.3787
+Riefensberg|Vorarlberg|9.9584|47.5019
+Schnepfau|Vorarlberg|9.9424|47.3513
+Schoppernau|Vorarlberg|10.0162|47.3117
+Schröcken|Vorarlberg|10.0909|47.2616
+Schwarzach|Vorarlberg|9.7616|47.4485
+Schwarzenberg|Vorarlberg|9.8485|47.4161
+Sibratsgfäll|Vorarlberg|10.0360|47.4284
+Sulzberg|Vorarlberg|9.9090|47.5233
+Warth|Vorarlberg|10.1820|47.2591
+Wolfurt|Vorarlberg|9.7490|47.4713
+Dornbirn|Vorarlberg|9.7411|47.4132
+Hohenems|Vorarlberg|9.6827|47.3643
+Lustenau|Vorarlberg|9.6616|47.4300
+Altach|Vorarlberg|9.6512|47.3547
+Düns|Vorarlberg|9.7165|47.2222
+Dünserberg|Vorarlberg|9.7333|47.2279
+Feldkirch|Vorarlberg|9.5902|47.2533
+Frastanz|Vorarlberg|9.6279|47.2192
+Fraxern|Vorarlberg|9.6750|47.3157
+Göfis|Vorarlberg|9.6329|47.2407
+Götzis|Vorarlberg|9.6419|47.3363
+Klaus|Vorarlberg|9.6435|47.3097
+Koblach|Vorarlberg|9.6052|47.3266
+Laterns|Vorarlberg|9.7265|47.2636
+Mäder|Vorarlberg|9.6195|47.3508
+Meiningen|Vorarlberg|9.5800|47.2976
+Rankweil|Vorarlberg|9.6363|47.2756
+Röns|Vorarlberg|9.6995|47.2154
+Röthis|Vorarlberg|9.6555|47.2931
+Satteins|Vorarlberg|9.6709|47.2259
+Schlins|Vorarlberg|9.6979|47.2044
+Schnifis|Vorarlberg|9.7264|47.2145
+Sulz|Vorarlberg|9.6510|47.2872
+Übersaxen|Vorarlberg|9.6728|47.2532
+Viktorsberg|Vorarlberg|9.6750|47.3015
+Weiler|Vorarlberg|9.6507|47.3025
+Zwischenwasser|Vorarlberg|9.6663|47.2812
+Wien|Wien|16.3543|48.2097

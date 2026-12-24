@@ -12,6 +12,9 @@ taksi ist eine Bestellseite für Taxiunternehmen. Plan, Entscheidungen und Phase
 - **Gelb ist Licht und nie Dekoration:** „jemand ist frei“, „dein Auto ist da“, beim Fahrer „neue Fahrt“. Knöpfe sind nie gelb.
 - **Die weiße Karte (`Zusage`) gibt es erst, wenn ein Mensch zugesagt hat.** Vorher steht dort ein leerer, gestrichelter Rahmen.
 - **Fahrgäste sehen zuerst Zustand und Uhrzeit.** Die Karte öffnet sich nur auf Wunsch und wird erst dann geladen.
+- **Standort und Adresssuche bleiben am Gerät** (`src/shared/adressen.ts`, Daten in `src/adressen/`). Keinen fremden Adressdienst einbauen.
+- **Ohne echte Strecke (`route(…).genau`) kein Fixpreis und keine Bestellung.** Geschätzte Strecken sind nur für Zeitangaben.
+- Kollegen sehen von frei gewählten Orten nur die Straße (`grob`), nie die Hausnummer.
 - **Antippen einer Zeile bestellt nie.** Verbindlich ist nur „Zahlungspflichtig bestellen für …“.
 - „Wieder frei“ (`wiederFreiUm`) hängt nicht vom Abholort ab, sonst ließe sich der Fahrer damit einkreisen.
 - Bezeichner und Texte auf Deutsch, keine Semikolons, einfache Anführungszeichen.

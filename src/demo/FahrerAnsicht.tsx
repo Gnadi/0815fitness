@@ -11,6 +11,7 @@ import { istNacht } from './FahrgastAnsicht'
 import { KartenFenster } from './KartenFenster'
 import { ort, route } from './karte-daten'
 import { tue } from './speicher'
+import { holeStrecken } from './strecken'
 import { gong, sage, still } from './ton'
 import {
   aktiveFahrt, anfragenFuer, dauerBis, fahrerVon, handle, istFrei, lage, naechsteVorbestellung, restweg, rollt, setzeDienst, telefonfahrt, vorschlagIn,
@@ -66,12 +67,13 @@ export function FahrerAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
             : telefon ? (
               <OrtWahl
                 titel={telefon.startId ? `Von ${ort(telefon.startId).name} nach …` : 'Anruf: Abholung wo?'} ohne={telefon.startId} zurueck={() => setTelefon(undefined)}
-                key={telefon.startId ?? 'start'}
-                wahl={(id) => {
+                key={telefon.startId ?? 'start'} art={telefon.startId ? 'ziel' : 'start'} mitte={telefon.startId}
+                wahl={async (id) => {
                   if (!telefon.startId) return setTelefon({ startId: id })
                   const { startId } = telefon
-                  if (!tue((x) => telefonfahrt(x, startId, id))) melde('Du bist gerade nicht frei.')
                   setTelefon(undefined)
+                  if (!await holeStrecken([startId, id, ich.ortId])) melde('Die Strecke lässt sich gerade nicht berechnen. Bitte noch einmal eintragen.')
+                  else if (!tue((x) => telefonfahrt(x, startId, id))) melde('Du bist gerade nicht frei.')
                 }}
               />
             ) : (
@@ -175,11 +177,14 @@ function Team({ w, ich, aktiv }: { w: Welt; ich: Fahrer; aktiv?: Fahrt }) {
   )
 }
 
+/** Wo ein Fahrgast genau wohnt, geht nur den Fahrer etwas an, der ihn fährt. */
+const grob = (id: string) => ort(id).grob ?? ort(id).name
+
 function lagebericht(w: Welt, f: Fahrer): string {
   if (f.dienst === 'feierabend') return 'Feierabend'
   const a = aktiveFahrt(w, f.id)
-  if (a) return a.status === 'fahrt' ? `fährt nach ${ort(a.zielId).name}` : `holt jemanden ab: ${ort(a.startId).name}`
-  return f.dienst === 'pause' ? 'Pause' : f.dienst === 'besetzt' ? 'besetzt' : `frei, steht: ${ort(f.ortId).name}`
+  if (a) return a.status === 'fahrt' ? `fährt nach ${grob(a.zielId)}` : `holt jemanden ab: ${grob(a.startId)}`
+  return f.dienst === 'pause' ? 'Pause' : f.dienst === 'besetzt' ? 'besetzt' : `frei, steht: ${grob(f.ortId)}`
 }
 
 type Mache = (f: Fahrt, a: Aktion) => void

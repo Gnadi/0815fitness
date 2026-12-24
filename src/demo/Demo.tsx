@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { FahrerAnsicht } from './FahrerAnsicht'
 import { FahrgastAnsicht } from './FahrgastAnsicht'
 import { tue, useWelt, vonVorn } from './speicher'
+import { useLinien } from './strecken'
 import { anfragenFuer, fahrtVon } from './welt'
 
 const BREIT = '(min-width: 900px)'
@@ -19,6 +20,7 @@ function useBreit() {
 
 export default function Demo() {
   const w = useWelt()
+  useLinien(w)
   const breit = useBreit()
   const [ansicht, setAnsicht] = useState<'gast' | 'fahrer'>('gast')
   const [hinweis, setHinweis] = useState('')

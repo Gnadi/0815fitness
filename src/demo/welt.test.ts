@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ANTWORTFRIST } from '../shared/fahrt'
-import { aktiveFahrt, anfragenFuer, bestelle, fahrerVon, fahrtVon, handle, lage, neueWelt, rollt, schritt, setzeDienst, telefonfahrt, wartezeit, wiederFreiUm, type Bestellung, type Welt } from './welt'
-import { ORTE, route } from './karte-daten'
+import { aktiveFahrt, anfragenFuer, bestelle, fahrerVon, fahrtVon, handle, lage, neueWelt, preisFuer, rollt, schritt, setzeDienst, telefonfahrt, wartezeit, wiederFreiUm, type Bestellung, type Welt } from './welt'
+import { BEKANNTE, merkeOrt, merkeStrecke, ORTE, ort, route } from './karte-daten'
 
 const START = Date.parse('2026-11-24T09:00:00Z')
 const auftrag: Bestellung = { startId: 'hauptplatz', zielId: 'klinikum', personen: 1, gast: { name: 'Maria', telefon: '1', notiz: '' } }
@@ -94,5 +94,41 @@ describe('Fahrersuche', () => {
     expect(wartezeit(zu, 'hauptplatz')).toBeNull()
     expect(bestelle(zu, auftrag)).toBeNull()
     expect(fahrtVon(bestelle(zu, { ...auftrag, abholung: START + 3_600_000 })!, 'F1')).toMatchObject({ art: 'vorbestellung', status: 'angefragt' })
+  })
+})
+
+describe('Frei gewählte Orte', () => {
+  const hier = merkeOrt({ name: 'Bei Landstraße 12', zusatz: '4020 Linz', lng: 14.2887, lat: 48.3033, inLinz: true })
+  const dort = merkeOrt({ name: 'Ruflinger Straße 10', zusatz: '4060 Leonding', lng: 14.24, lat: 48.28, inLinz: false })
+
+  it('schätzt Zeiten sofort, nimmt aber ohne echte Strecke keine Bestellung an', () => {
+    const r = route(hier, dort)
+    expect(r.genau).toBe(false)
+    expect(r.dauer).toBeGreaterThan(0)
+    expect(bestelle(neueWelt(START), { ...auftrag, startId: hier, zielId: dort })).toBeNull()
+    expect(telefonfahrt(neueWelt(START), hier, dort)).toBeNull()
+  })
+
+  it('fährt mit echter Strecke bis ans Ziel, auch von und zu frei gewählten Punkten', () => {
+    merkeStrecke(hier, dort, 5400, 600)
+    let w = bestelle(neueWelt(START), { ...auftrag, startId: hier, zielId: dort })!
+    expect(fahrtVon(w, 'F1')!.preis).toMatchObject({ grundlage: 'staffel' })
+    w = handle(w, 'F1', { typ: 'ablehnen', fahrerId: 'ayla', grund: 'Zu weit weg' })!
+    w = lauf(w, 400, (x) => status(x) === 'fertig')
+    expect(status(w)).toBe('fertig')
+    const f = fahrerVon(w, fahrtVon(w, 'F1')!.fahrerId)!
+    expect(lage(f)).toMatchObject({ lng: ort(dort).lng, lat: ort(dort).lat })
+  })
+
+  it('rechnet neben dem Bahnhof dieselbe Pauschale wie am Bahnhof', () => {
+    const { lng, lat } = ort('bahnhof')
+    const daneben = merkeOrt({ name: 'Bei Bahnhofplatz 3', zusatz: '4020 Linz', lng: lng + 0.001, lat, inLinz: true })
+    expect(preisFuer({ startId: daneben, zielId: 'flughafen', personen: 1 }, START)).toMatchObject({ grundlage: 'pauschale', betrag: 3400 })
+    expect(preisFuer({ startId: hier, zielId: 'flughafen', personen: 1 }, START).grundlage).toBe('staffel')
+  })
+
+  it('legt bekannte Ziele ins Einsatzgebiet und vergibt keine Kennung doppelt', () => {
+    expect(new Set(BEKANNTE.map((o) => o.id)).size).toBe(BEKANNTE.length)
+    for (const o of BEKANNTE) expect(Math.hypot(o.lng - 14.29, o.lat - 48.3), o.name).toBeLessThan(0.25)
   })
 })

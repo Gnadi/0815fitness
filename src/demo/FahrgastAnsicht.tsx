@@ -12,8 +12,9 @@ import { alsEingabe, ausEingabe, MINUTE, uhrzeit, wandzeit, wann } from '../shar
 import { BETRIEB } from './betrieb'
 import { useOben, useWach } from './blatt'
 import { KartenFenster } from './KartenFenster'
-import { ORTE, ort, route } from './karte-daten'
+import { BEKANNTE, ort, route } from './karte-daten'
 import { tue } from './speicher'
+import { useStrecken } from './strecken'
 import { bestelle, fahrerVon, fahrtVon, handle, istFrei, lage, preisFuer, restweg, rollt, wartezeit, wiederFreiUm, type Welt } from './welt'
 
 type Melde = (text: string) => void
@@ -23,7 +24,7 @@ type Wann = 'jetzt' | 'dort' | 'ab'
 export const istNacht = (uhr: number) => { const { stunde } = wandzeit(uhr); return stunde >= 22 || stunde < 5 }
 
 /** Ein QR-Code am Standplatz oder im Lokal kennt den Abholort schon: /demo?ab=hauptplatz */
-const vomCode = () => { const ab = new URLSearchParams(window.location.search).get('ab'); return ORTE.some((o) => o.id === ab) ? ab! : undefined }
+const vomCode = () => { const ab = new URLSearchParams(window.location.search).get('ab'); return BEKANNTE.some((o) => o.id === ab) ? ab! : undefined }
 
 export function FahrgastAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
   const auftritt = useAuftritt()
@@ -38,6 +39,7 @@ export function FahrgastAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
   const fahrer = fahrt && zeigtStandort(fahrt) ? fahrerVon(w, fahrt.fahrerId) : undefined
   const freie = w.fahrer.filter((f) => istFrei(w, f) && f.plaetze >= personen).length
   const wieder = wiederFreiUm(w, personen)
+  const strecken = useStrecken(w, startId && !fahrt ? [startId, ...(zielId ? [zielId] : haeufigeZiele(w, startId))] : [])
   const schrittName = fahrt ? `${fahrt.id}/${fahrt.status}` : `${feld ?? ''}/${startId ?? ''}/${zielId ?? ''}`
   const ref = useOben(schrittName)
   useWach(fahrer !== undefined && fahrt?.status !== 'fahrt')
@@ -65,18 +67,18 @@ export function FahrgastAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
   let inhalt: ReactNode
   if (fahrt) inhalt = <Verfolgen w={w} f={fahrt} melde={melde} neu={neu} />
   else if (feld) {
-    inhalt = <OrtWahl titel={feld === 'start' ? 'Wo holen wir dich ab?' : 'Wohin?'} ohne={feld === 'ziel' ? startId : zielId} zurueck={() => setFeld(undefined)}
+    inhalt = <OrtWahl key={feld} art={feld} titel={feld === 'start' ? 'Wo holen wir dich ab?' : 'Wohin?'} ohne={feld === 'ziel' ? startId : zielId} mitte={startId} standort={feld === 'start'} zurueck={() => setFeld(undefined)}
       wahl={(id) => { if (feld === 'start') setStartId(id); else setZielId(id); setFeld(undefined) }} />
   } else if (startId && zielId) {
     inhalt = <Zettel w={w} startId={startId} zielId={zielId} abholung={abholungNach(zielId)} dortUm={modus === 'dort' ? zeit : undefined}
-      personen={personen} setPersonen={setPersonen} aendere={setFeld} zurueck={() => setZielId(undefined)} melde={melde} />
+      personen={personen} setPersonen={setPersonen} strecken={strecken} aendere={setFeld} zurueck={() => setZielId(undefined)} melde={melde} />
   } else {
     inhalt = (
       <>
         <Zustand freie={freie} wieder={wieder} uhr={w.uhr} />
-        {!startId ? <OrtWahl titel="Wo holen wir dich ab?" wahl={setStartId} /> : (
+        {!startId ? <OrtWahl key="ab" art="start" titel="Wo holen wir dich ab?" standort sofort wahl={setStartId} /> : (
           <>
-            <p className="ab"><span>Abholung: <b>{ort(startId).name}</b></span><button type="button" className="knopf klein" onClick={() => setFeld('start')}>Ändern</button></p>
+            <p className="ab"><span>Abholung<b>{ort(startId).name}</b><small>{ort(startId).zusatz}</small></span><button type="button" className="knopf klein" onClick={() => setFeld('start')}>Ändern</button></p>
             <fieldset className="wann">
               <legend className="nur-vorlesen">Wann?</legend>
               {([['jetzt', 'Jetzt'], ['dort', 'Dort sein um'], ['ab', 'Abholen um']] as const).map(([m, text]) => (
@@ -89,8 +91,9 @@ export function FahrgastAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
                   onChange={(e) => { const t = ausEingabe(e.target.value); if (t !== null) setZeit(t) }} />
               </label>
             )}
-            <h2>Wohin? Tippe auf dein Ziel.</h2>
-            <Tafel zeilen={zeilen(w, startId, personen, freie > 0, abholungNach, modus)} wahl={(id) => (id === 'anderes' ? setFeld('ziel') : setZielId(id))} />
+            <OrtWahl key="hin" art="ziel" titel="Wohin?" ohne={startId} mitte={startId} wahl={setZielId}>
+              <Tafel zeilen={zeilen(w, startId, personen, freie > 0, abholungNach, modus)} wahl={setZielId} />
+            </OrtWahl>
           </>
         )}
         <Geplante w={w} />
@@ -117,23 +120,23 @@ function Zustand({ freie, wieder, uhr }: { freie: number; wieder: number | null;
   return <div className="zustand"><Gross als="h1" text="Licht aus" /><p><b>Gerade ist niemand frei.</b> Ruf an oder bestelle für später.</p></div>
 }
 
+/** Eigene Fahrten zuerst: Die meisten Stammgäste fahren immer dasselbe. */
+const eigeneZiele = (w: Welt) => w.fahrten.filter((f) => f.art !== 'telefon' && f.status === 'fertig').map((f) => f.zielId).reverse()
+const haeufigeZiele = (w: Welt, startId: string) => [...new Set([...eigeneZiele(w), ...BETRIEB.ziele])].filter((id) => id !== startId).slice(0, 3)
+
 function zeilen(w: Welt, startId: string, personen: number, frei: boolean, abholungNach: (ziel: string) => number | undefined, modus: Wann): Zeile[] {
-  // Eigene Fahrten zuerst: Die meisten Stammgäste fahren immer dasselbe.
-  const eigene = w.fahrten.filter((f) => f.art !== 'telefon' && f.status === 'fertig').map((f) => f.zielId).reverse()
-  const ziele = [...new Set([...eigene, ...BETRIEB.ziele])].filter((id) => id !== startId).slice(0, 3)
-  return [
-    ...ziele.map((id): Zeile => {
-      const abholung = abholungNach(id)
-      const zuKnapp = abholung !== undefined && abholung <= w.uhr
-      const niemand = abholung === undefined && !frei
-      const zeit = abholung === undefined ? undefined : `Abholung ${wann(abholung, w.uhr)}`
-      return {
-        id, ziel: ort(id).name, gesperrt: zuKnapp || niemand, preis: euro(preisFuer({ startId, zielId: id, personen }, abholung ?? w.uhr).betrag),
-        hinweis: niemand ? 'Nur für später, wähle oben eine Zeit' : zuKnapp ? (modus === 'dort' ? 'Geht sich nicht mehr aus' : 'Diese Zeit ist vorbei') : zeit ?? (eigene.includes(id) ? 'Wie letztes Mal' : `${Math.ceil(route(startId, id).dauer / MINUTE)} min Fahrt`),
-      }
-    }),
-    { id: 'anderes', ziel: 'Anderes Ziel' },
-  ]
+  const eigene = eigeneZiele(w)
+  return haeufigeZiele(w, startId).map((id): Zeile => {
+    const strecke = route(startId, id)
+    const abholung = abholungNach(id)
+    const zuKnapp = abholung !== undefined && abholung <= w.uhr
+    const niemand = abholung === undefined && !frei
+    const zeit = abholung === undefined ? undefined : `Abholung ${wann(abholung, w.uhr)}`
+    return {
+      id, ziel: ort(id).name, gesperrt: zuKnapp || niemand, preis: !strecke.genau ? undefined : euro(preisFuer({ startId, zielId: id, personen }, abholung ?? w.uhr).betrag),
+      hinweis: niemand ? 'Nur für später, wähle oben eine Zeit' : zuKnapp ? (modus === 'dort' ? 'Geht sich nicht mehr aus' : 'Diese Zeit ist vorbei') : zeit ?? (eigene.includes(id) ? 'Wie letztes Mal' : `${Math.ceil(strecke.dauer / MINUTE)} min Fahrt`),
+    }
+  })
 }
 
 function Geplante({ w }: { w: Welt }) {
@@ -151,10 +154,10 @@ function Geplante({ w }: { w: Welt }) {
 
 interface ZettelProps {
   w: Welt; startId: string; zielId: string; abholung?: number; dortUm?: number; personen: number
-  setPersonen: (n: number) => void; aendere: (f: 'start' | 'ziel') => void; zurueck: () => void; melde: Melde
+  setPersonen: (n: number) => void; strecken: ReturnType<typeof useStrecken>; aendere: (f: 'start' | 'ziel') => void; zurueck: () => void; melde: Melde
 }
 
-function Zettel({ w, startId, zielId, abholung, dortUm, personen, setPersonen, aendere, zurueck, melde }: ZettelProps) {
+function Zettel({ w, startId, zielId, abholung, dortUm, personen, setPersonen, strecken, aendere, zurueck, melde }: ZettelProps) {
   const [name, setName] = useState('Maria')
   const [telefon, setTelefon] = useState('0660 000 00 00')
   const [notiz, setNotiz] = useState('')
@@ -162,10 +165,11 @@ function Zettel({ w, startId, zielId, abholung, dortUm, personen, setPersonen, a
   const preis = preisFuer({ startId, zielId, personen }, abholung ?? w.uhr)
   const zuSpaet = abholung !== undefined && abholung <= w.uhr
   const geht = abholung === undefined ? warten !== null : !zuSpaet
+  const { genau } = route(startId, zielId)
   const an = abholung === undefined ? undefined : abholung + route(startId, zielId).dauer
 
   const abschicken = () => {
-    if (!geht) return
+    if (!geht || !genau) return
     const ok = tue((x) => bestelle(x, { startId, zielId, personen, abholung, gast: { name: name.trim(), telefon: telefon.trim(), notiz: notiz.trim() } }))
     if (!ok) melde('Gerade ist niemand frei. Wähle eine spätere Zeit oder ruf an.')
   }
@@ -176,6 +180,7 @@ function Zettel({ w, startId, zielId, abholung, dortUm, personen, setPersonen, a
         <Gross als="h1" text={abholung === undefined ? 'Jetzt' : uhrzeit(abholung)} vorlesen={abholung === undefined ? 'Abholung jetzt' : `Abholung ${wann(abholung, w.uhr)}`} />
         <p>
           {!geht ? (abholung === undefined ? <b>Gerade ist niemand mit genug Plätzen frei. Geh zurück und wähle eine Zeit.</b> : <b>Das geht sich nicht mehr aus. Geh zurück und wähle eine spätere Zeit.</b>)
+            : !genau ? (strecken.fehler ? <b>Die Strecke lässt sich gerade nicht berechnen, und ohne sie gibt es keinen Fixpreis. Versuch es noch einmal oder ruf an.</b> : 'Strecke und Preis werden berechnet.')
             : abholung === undefined ? <><b>In {wartezeitText(grobeWartezeit(warten!))}</b> bei dir, sobald jemand zusagt.</>
               : <><b>Abholung {wann(abholung, w.uhr)}.</b> Bei normalem Verkehr bist du gegen {uhrzeit(aufFuenf(an!))} dort{dortUm !== undefined && ', mit Reserve'}.</>}
         </p>
@@ -190,8 +195,9 @@ function Zettel({ w, startId, zielId, abholung, dortUm, personen, setPersonen, a
         <label className="feld"><span>Personen</span><select value={personen} onChange={(e) => setPersonen(Number(e.target.value))}>{[1, 2, 3, 4, 5, 6].map((n) => <option key={n}>{n}</option>)}</select></label>
         <label className="feld"><span>Notiz (freiwillig)</span><input value={notiz} onChange={(e) => setNotiz(e.target.value)} placeholder="z. B. Rollator" autoComplete="off" /></label>
       </div>
-      <p className="fixpreis"><b>{euro(preis.betrag)}</b><span>Fixpreis{preis.nachttarif && preis.grundlage === 'staffel' ? ', Nachttarif' : ''}. Bleibt gleich, auch im Stau. Du zahlst im Auto, bar oder mit Karte.</span></p>
-      <button className="knopf haupt" disabled={!geht}>Zahlungspflichtig bestellen für {euro(preis.betrag)}</button>
+      {genau && <p className="fixpreis"><b>{euro(preis.betrag)}</b><span>Fixpreis{preis.nachttarif && preis.grundlage === 'staffel' ? ', Nachttarif' : ''}. Bleibt gleich, auch im Stau. Du zahlst im Auto, bar oder mit Karte.</span></p>}
+      {!genau && strecken.fehler ? <button key="nochmal" type="button" className="knopf haupt" onClick={strecken.nochmal}>Nochmal versuchen</button>
+        : <button key="bestellen" className="knopf haupt" disabled={!geht || !genau}>{genau ? `Zahlungspflichtig bestellen für ${euro(preis.betrag)}` : 'Preis wird berechnet …'}</button>}
       <button type="button" className="knopf still breit" onClick={zurueck}>Zurück</button>
     </form>
   )

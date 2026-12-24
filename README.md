@@ -33,7 +33,8 @@ Am Computer stehen Fahrgast und Fahrer nebeneinander, am Handy schaltet man oben
 - Knöpfe sind gesperrt, solange das Auto rollt; neue Anfragen melden sich mit Gong und Ansage
 - Der Fahrgast sieht das Auto erst ab der Anfahrt, vorher nur grobe Wartezeiten
 
-Zehn Orte in und um Linz sind wählbar. Preise sind Beispiele; das Linzer Mindestentgelt stammt aus der Fassung von 2022 und ist überholt.
+Abholung und Ziel sind frei wählbar: eigener Standort, jede Adresse in Linz, Linz-Land und Urfahr-Umgebung, bekannte Ziele oder ein
+Punkt auf der Karte. Ziele weiter weg wählt man über den Ort und dann auf der Karte. Preise sind Beispiele; das Linzer Mindestentgelt stammt aus der Fassung von 2022 und ist überholt.
 
 ## Aufbau
 
@@ -42,10 +43,14 @@ Zehn Orte in und um Linz sind wählbar. Preise sind Beispiele; das Linzer Mindes
 | `src/shared/` | Fahrtablauf, Tarif, Zeit, Fahrersuche. Reines TypeScript, später auch für die Cloud Functions |
 | `src/demo/` | Demo-Welt mit Fahrern und Uhr, beide Ansichten, Orte und Routen |
 | `src/bausteine/` | Großschrift, Zieltafel, Zusagekarte, Ortswahl, Karte, Name und Farbe des Unternehmens |
+| `src/adressen/` | Rund 100.000 Adressen und alle Gemeinden, lädt erst beim Suchen |
+| `scripts/adressen.mjs` | Erzeugt `src/adressen/` aus einem neuen Stand des Adressregisters |
 | `scripts/demo-daten.mjs` | Lädt die Routen einmalig neu (`npm run demo:daten`) |
 
 Karte: [MapLibre](https://maplibre.org) mit [OpenFreeMap](https://openfreemap.org), Daten © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende.
-Die Routen in `src/demo/routen.json` sind mit [OSRM](https://project-osrm.org) aus OpenStreetMap berechnet (ODbL). Schriften: Archivo und Atkinson Hyperlegible Next (beide OFL).
+Die Routen in `src/demo/routen.json` sind mit [OSRM](https://project-osrm.org) aus OpenStreetMap berechnet (ODbL).
+Alle anderen Strecken fragt die Demo beim öffentlichen OSRM-Server ab. Der ist nicht für den Betrieb gedacht.
+Adressen: © Österreichisches Adressregister, Stichtagsdaten vom 01.10.2026 ([BEV](https://data.bev.gv.at), CC BY 4.0). Lage der bekannten Ziele: OpenStreetMap. Schriften: Archivo und Atkinson Hyperlegible Next (beide OFL).
 
 ## Lizenz
 

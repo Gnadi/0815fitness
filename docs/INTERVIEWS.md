@@ -20,7 +20,7 @@ Für den Pilot suchen wir ein Unternehmen mit **einer gemeinsamen Konzession**. 
 
 ## Demo zeigen (3 Minuten)
 
-1. Am Handy die Startseite öffnen und Namen und Autofarbe des Taxlers eintragen. Dann „In der Demo öffnen“, den Flughafen antippen und bestellen.
+1. Am Handy die Startseite öffnen und Namen und Autofarbe des Taxlers eintragen. Dann „In der Demo öffnen“, den Flughafen antippen und bestellen. Danach einmal mit „Mein Standort“ und einer Adresse, die der Taxler gerade nennt.
 2. Bei „Gesendet“ kurz stoppen (Frage unten). Auf „Fahrer“ wechseln, annehmen, losfahren. Auf „Fahrgast“ wechseln und zusehen, wie das Licht steigt.
 3. „Von vorn“. Diesmal annehmen und an Kollegen weitergeben.
 4. „Von vorn“. Das Licht auf Pause stellen und bestellen: Ein Kollege übernimmt von selbst.

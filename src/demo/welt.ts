@@ -5,6 +5,7 @@ import { fixpreis, type Preis } from '../shared/tarif'
 import { MINUTE } from '../shared/zeit'
 import { aufViertel, type Dienst } from '../shared/verteilung'
 import { gebietsregel, KOLLEGEN, TARIF } from './betrieb'
+import { luftlinie } from '../shared/adressen'
 import { lageAuf, ort, route, type Lage } from './karte-daten'
 
 export interface Weg { von: string; nach: string; dauer: number; vergangen: number }
@@ -93,9 +94,13 @@ export function wiederFreiUm(w: Welt, personen = 1): number | null {
   return enden.length ? aufViertel(w.uhr + Math.min(...enden)) : null
 }
 
+/** Pauschalen gelten auch, wenn jemand direkt daneben steht: Am Bahnhof soll der Standort nicht mehr kosten als „Hauptbahnhof“. */
+const preisort = (id: string): string =>
+  TARIF.pauschalen.flatMap((p) => p.orte).find((p) => p === id || luftlinie(ort(p), ort(id)) < 200) ?? id
+
 export function preisFuer(b: Pick<Bestellung, 'startId' | 'zielId' | 'personen'>, abholung: number): Preis {
   const regel = gebietsregel(ort(b.startId).inLinz && ort(b.zielId).inLinz)
-  return fixpreis(TARIF, regel, { startId: b.startId, zielId: b.zielId, meter: route(b.startId, b.zielId).meter }, abholung, b.personen > 4)
+  return fixpreis(TARIF, regel, { startId: preisort(b.startId), zielId: preisort(b.zielId), meter: route(b.startId, b.zielId).meter }, abholung, b.personen > 4)
 }
 
 /** Die nächste angenommene Vorbestellung eines Fahrers. */
@@ -125,7 +130,8 @@ const fahreLos = (von: string, nach: string): Weg | undefined => {
 
 /** Aufgabe einer Bestellung durch den Fahrgast. Null, wenn gerade niemand sie annehmen könnte. */
 export function bestelle(w: Welt, b: Bestellung): Welt | null {
-  if (b.startId === b.zielId) return null
+  // Ohne echte Strecke gäbe es nur einen geschätzten Preis, und der ist kein Fixpreis.
+  if (b.startId === b.zielId || !route(b.startId, b.zielId).genau) return null
   const vorbestellt = b.abholung !== undefined
   const imDienst = w.fahrer.filter((f) => f.dienst !== 'feierabend')
   const kandidaten = (vorbestellt ? (imDienst.length ? imDienst : w.fahrer) : w.fahrer.filter((f) => istFrei(w, f)))
@@ -147,7 +153,7 @@ export function bestelle(w: Welt, b: Bestellung): Welt | null {
 /** Jemand hat angerufen: Der Fahrer trägt die Fahrt selbst ein und hat sie damit schon. */
 export function telefonfahrt(w: Welt, startId: string, zielId: string): Welt | null {
   const ich = fahrerVon(w, w.ich)
-  if (!ich || rollt(ich) || !istFrei(w, ich) || startId === zielId) return null
+  if (!ich || rollt(ich) || !istFrei(w, ich) || startId === zielId || !route(startId, zielId).genau) return null
   const id = `F${w.naechsteNr}`
   const fahrt: Fahrt = {
     id, art: 'telefon', status: 'angenommen', startId, zielId, preis: preisFuer({ startId, zielId, personen: 1 }, w.uhr), personen: 1,

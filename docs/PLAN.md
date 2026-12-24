@@ -126,7 +126,8 @@ angenommen / geplant / unterwegs → weitergegeben → angenommen bzw. geplant b
 | Live | Realtime Database (europe-west1) nur für Position, Status und ETA laufender Fahrten |
 | Logik | Cloud Functions (europe-west3); der Browser schreibt nie Preis, Status oder Position direkt. Cloud Tasks für Fristen |
 | Karte | MapLibre + OpenFreeMap; eigener Österreich-Auszug als Reserve |
-| Suche, Route | Geoapify Gratistarif (kommerziell erlaubt, reicht für ca. 187 Bestellungen/Tag über alle Betriebe zusammen) hinter einer Function; später eigener Server (OSRM + Photon) |
+| Adresssuche | Eigenes Verzeichnis aus dem Österreichischen Adressregister (CC BY 4.0), läuft am Gerät. Kostet nichts, hat kein Kontingent, und niemand erfährt den Standort. Neue Stände (Stichtag 1.4. und 1.10.) mit `scripts/adressen.mjs` einspielen |
+| Route | Geoapify Gratistarif (kommerziell erlaubt, reicht für ca. 187 Bestellungen/Tag über alle Betriebe zusammen) hinter einer Function; später eigener OSRM-Server. Die Demo nutzt den öffentlichen OSRM-Server |
 | Navigation | Knopf öffnet Google Maps oder Waze |
 | Alarm | Native Push-Nachricht mit eigenem Ton in der Fahrer-App, nach 20 s Wiederholung. Web Push nur als Zusatz, auf iPhones ist es zu unzuverlässig |
 | Zahlung | Im Taxi, bar oder Karte. Geld läuft nie über den Betreiber |

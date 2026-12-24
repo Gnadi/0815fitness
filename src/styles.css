@@ -104,7 +104,7 @@ small { font-size: .9rem; font-weight: 400; }
 .zettel .haupt:disabled { opacity: 1; background: var(--flaeche); color: var(--auf); border-style: dashed; }
 .strecke { border-top: 3px solid var(--linie); }
 .strecke > div { display: grid; grid-template-columns: 5.2rem 1fr auto; align-items: center; gap: .6rem; padding-block: .6rem; border-bottom: 3px solid var(--linie); }
-@container (max-width: 17rem) { .strecke > div { grid-template-columns: 1fr auto; } .strecke dt { grid-column: 1 / -1; } }
+@container (max-width: 24rem) { .strecke > div { grid-template-columns: 1fr auto; } .strecke dt { grid-column: 1 / -1; } }
 .strecke dd { font: 750 1.2rem/1.2 var(--gross); }
 .strecke small { display: block; font-family: var(--text); }
 .fixpreis { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; font-size: .98rem; }
@@ -117,6 +117,19 @@ small { font-size: .9rem; font-weight: 400; }
 
 .ortwahl { display: flex; flex-direction: column; gap: .8rem; }
 .zeile { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.ab > span { flex: 1 1 10rem; }
+.ab b { display: block; font: 750 1.2rem/1.2 var(--gross); }
+.ab small { display: block; font-size: .95rem; }
+.ortwahl { scroll-margin-top: 1rem; }
+@media (max-width: 899px) { .ortwahl:has(.punktwahl), .ortwahl.hoch { min-height: calc(100svh - 5rem); } }
+.satz { font-weight: 700; }
+.satz:empty { display: none; }
+.quelle { font-size: .85rem; }
+.fenster.punktwahl { height: min(26rem, 48svh); border: 2px solid var(--linie); }
+.spitze { position: absolute; left: 50%; top: 50%; width: 40px; height: 52px; transform: translate(-50%, -51px); pointer-events: none; fill: var(--tinte); stroke: #fff; stroke-width: 2; }
+.spitze circle { fill: #fff; stroke: none; }
+.punkt-name { min-height: 3.2rem; }
+.punkt-name b { display: block; font: 750 1.2rem/1.2 var(--gross); }
 .ortwahl li { border-bottom: 2px solid var(--linie); }
 .ortwahl li button { display: grid; width: 100%; padding: .7rem 0; border: 0; background: none; text-align: left; }
 .ortwahl li b { font: 750 1.2rem/1.2 var(--gross); }

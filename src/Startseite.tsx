@@ -58,10 +58,10 @@ export function Startseite() {
           <div><dt>Wer bekommt die Fahrt?</dt><dd>Alle freien Kollegen im Unternehmen sehen sie gleichzeitig. Wer zuerst zusagt, fährt. Weitergeben geht auch danach noch.</dd></div>
           <div><dt>Und die Leute, die anrufen?</dt><dd>Rufen weiter an. Du trägst Abholung und Ziel ein, und das Team weiß, dass du besetzt bist.</dd></div>
           <div><dt>Sehen Fahrgäste, wo ich stehe?</dt><dd>Erst, wenn du zu ihnen losfährst. Vorher gibt es nur grobe Wartezeiten.</dd></div>
-          <div><dt>Kann ich morgen anfangen?</dt><dd>Noch nicht. Das hier ist ein Prototyp mit erfundenem Betrieb. Wir suchen ein Taxiunternehmen in Linz, das mitbaut. <a href={`${QUELLTEXT}/issues`}>Schreib uns auf GitHub</a>.</dd></div>
+          <div><dt>Kann ich morgen anfangen?</dt><dd>Noch nicht. Das hier ist ein Prototyp mit erfundenem Betrieb. Wir suchen ein Taxiunternehmen in Linz mit ein paar Fahrern und einer gemeinsamen Konzession, das mitbaut. <a href={`${QUELLTEXT}/issues`}>Schreib uns auf GitHub</a>.</dd></div>
         </dl>
       </section>
-      <footer><b className="marke">taksi</b><p>Quelloffen und im Aufbau. Alle Namen, Zeiten und Preise auf dieser Seite sind Beispiele.</p><a href="/demo?ab=hauptplatz">Zur Klick-Demo</a></footer>
+      <footer><b className="marke">taksi</b><p>Freie Software unter der <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL</a>, im Aufbau. Alle Namen, Zeiten und Preise auf dieser Seite sind Beispiele.</p><a href="/demo?ab=hauptplatz">Zur Klick-Demo</a></footer>
     </main>
   )
 }

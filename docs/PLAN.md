@@ -1,6 +1,6 @@
 # taksi: Plan
 
-Stand 23.12.2026. Phase 1 (Klick-Demo) ist gebaut, siehe Abschnitt 4.
+Stand 24.12.2026. Phase 1 (Klick-Demo) ist gebaut, siehe Abschnitt 4.
 Rechtliches ist Vorbereitung für Behörde und Anwalt, kein Rechtsrat. Zahlen sind Schätzungen aus der Recherche vom Dezember 2026.
 
 ## Entscheidungen
@@ -8,13 +8,14 @@ Rechtliches ist Vorbereitung für Behörde und Anwalt, kein Rechtsrat. Zahlen si
 | Thema | Entschieden |
 |---|---|
 | Mandant | Ein **Taxiunternehmen** mit mehreren Fahrern, die zusammenarbeiten. Eine Seite je Unternehmen |
+| Konzession | Zum Start **ein Unternehmen mit einer gemeinsamen Konzession**, weil das der einfachere Fall ist. Getrennte Konzessionen später |
 | Fahrersuche und Weitergabe | Ja, **innerhalb des Unternehmens**. Keine Suche über mehrere Unternehmen |
 | Zahlung | Im Auto. Online-Zahlung später |
 | Gebiet | Linz |
 | Fahrer-App | Android zuerst |
 | Preis | Dauerhaft gratis, Kosten über Spenden |
 | Betreiber | Privatperson |
-| Lizenz | MIT |
+| Lizenz | AGPL-3.0-or-later: Wer eine geänderte Version anbietet, muss deren Quelltext offenlegen |
 | Name | taksi. Domain offen |
 
 ## 1. Ergebnis der Evaluierung
@@ -85,7 +86,8 @@ blieben), Zeitband (daraus wurde „Dort sein um“), Türklingel (daraus wurde 
 
 **Wichtig vor dem Pilot:** Das alles gilt für *ein* Unternehmen mit *einer* Konzession. Arbeiten mehrere selbstständige
 Taxler mit *eigenen* Konzessionen zusammen, wechselt bei einer Weitergabe womöglich der Vertragspartner des Fahrgasts, und die
-Plattform rückt näher an die Vermittlung. Das gehört in die Anfrage an die Behörde. Bis dahin: ein Unternehmen, eine Konzession.
+Plattform rückt näher an die Vermittlung. Entschieden: Wir beginnen mit dem einfachen Fall, ein Unternehmen mit einer Konzession.
+Zusammenschlüsse mit eigenen Konzessionen nehmen wir erst auf, wenn die Behörde geantwortet hat (Phase 6).
 
 ### Ablauf einer Fahrt
 
@@ -177,15 +179,15 @@ Realtime Database
 | **2 · Handytest** | Kleine Android-Test-App: Ortung und Alarm, während Google Maps im Vordergrund läuft | Auf Samsung, Xiaomi und Pixel: ≥ 95 % der Fahrminuten mit Punkt ≤ 15 s alt, ≥ 98 % der Alarme binnen 10 s hörbar |
 | **3 · Echter Durchstich** | Firebase, ein fixer Testbetrieb, Sofortfahrt, Gegenvorschlag, Vorbestellung, Telefonfahrt, Live-Karte, Teilen | Komplette Testfahrt zwischen zwei echten Handys |
 | **4 · Mandanten** | Registrierung, Subdomain, Tarif, Arbeitszeiten, Freischaltung, Rechtstexte, Löschung, App Check, CSV, QR-Karte | Zweiter Betrieb läuft, Trennungstests grün |
-| **5 · Pilot** | Android-App verteilen, ein bis drei Unternehmen in Linz | Eine ganze Schicht ohne Aussetzer. Vorher muss Abschnitt 5 erledigt sein |
-| **6 · Danach** | iPhone-App, Online-Zahlung, SMS | nach Pilotdaten |
+| **5 · Pilot** | Android-App verteilen, ein bis drei Unternehmen in Linz, jedes mit einer gemeinsamen Konzession | Eine ganze Schicht ohne Aussetzer. Vorher muss Abschnitt 5 erledigt sein |
+| **6 · Danach** | iPhone-App, Online-Zahlung, SMS, Zusammenschlüsse mit eigenen Konzessionen | nach Pilotdaten |
 
 Fahrer mit iPhone können bis Phase 6 ersatzweise die Gratis-App Traccar Client zur Ortung nutzen.
 Die Anfrage an die Behörde (Abschnitt 5, Punkt 1) geht am besten **sofort** hinaus: Schon das öffentliche Anbieten kann als Gewerbeausübung gelten.
 
 ## 5. Vor dem ersten echten Fahrgast
 
-1. Schriftliche Auskunft der Gewerbebehörde/WKO: Ist das „Vermittlung“? Reicht das freie Gewerbe? Was gilt, wenn mehrere Taxler mit eigener Konzession Fahrten weitergeben?
+1. Schriftliche Auskunft der Gewerbebehörde/WKO: Ist das „Vermittlung“? Reicht das freie Gewerbe? Für später gleich mitfragen: Was gilt, wenn mehrere Taxler mit eigener Konzession Fahrten weitergeben?
 2. Nutzungsvertrag, Auftragsverarbeitung, Datenschutzerklärung, Impressum anwaltlich geprüft
 3. Steuerberater: Meldepflicht als digitale Plattform (DAC7/DPMG)?
 4. Amtlicher Tarif des Pilotgebiets hinterlegt und mit dem Taxler nachgerechnet (für Linz fehlen die aktuellen Mindestentgelte; die Demo rechnet mit den Werten von 2022)
@@ -201,5 +203,6 @@ Die Anfrage an die Behörde (Abschnitt 5, Punkt 1) geht am besten **sofort** hin
 - Daraus folgt: **SMS bleiben aus**, Kontingente je Unternehmen, Budgetalarm, und ein Aufnahmestopp, bevor es teuer wird.
 - Vom Steuerberater klären lassen, wie Spenden an eine Privatperson behandelt werden.
 - **netidee-Förderung** (bis 60.000 €, auch Privatpersonen in Österreich) passt gut, gilt aber nicht rückwirkend. Der Call 2026 lief von März bis Juli, der Termin 2027 ist offen.
-- **MIT** erlaubt jedem fast alles, auch geschlossene kommerzielle Kopien. Soll das ausgeschlossen sein, wäre AGPL-3.0 die passende Lizenz.
-  Der Wechsel ist einfach, solange es keine fremden Beiträge gibt.
+- **AGPL:** Kopieren und damit Geld verdienen bleibt erlaubt, geschlossene Weiterentwicklungen nicht. Jede Seite für Fahrgäste und Fahrer verlinkt den Quelltext.
+  Bis einschließlich Commit `4ae7af2` stand der Code unter MIT; für diese Stände gilt MIT weiter.
+  Ein weiterer Wechsel braucht ab dem ersten fremden Beitrag die Zustimmung aller, die mitgeschrieben haben.

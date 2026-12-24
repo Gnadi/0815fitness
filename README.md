@@ -47,4 +47,10 @@ Zehn Orte in und um Linz sind wählbar. Preise sind Beispiele; das Linzer Mindes
 Karte: [MapLibre](https://maplibre.org) mit [OpenFreeMap](https://openfreemap.org), Daten © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende.
 Die Routen in `src/demo/routen.json` sind mit [OSRM](https://project-osrm.org) aus OpenStreetMap berechnet (ODbL). Schriften: Archivo und Atkinson Hyperlegible Next (beide OFL).
 
-Lizenz: [MIT](LICENSE)
+## Lizenz
+
+Copyright (C) 2026 Johannes Gnadlinger
+
+Freie Software unter der [GNU Affero General Public License](LICENSE), Version 3 oder nach Wahl jeder späteren (`AGPL-3.0-or-later`).
+Jeder darf taksi nutzen, ändern und weitergeben, auch geschäftlich. Wer eine geänderte Version weitergibt oder andere sie übers
+Netz nutzen lässt, muss ihnen deren Quelltext unter derselben Lizenz anbieten. Der Link dafür steht in `src/Startseite.tsx` (`QUELLTEXT`).

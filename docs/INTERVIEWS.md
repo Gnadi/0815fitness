@@ -16,6 +16,7 @@
 10. Welchen zehn Kunden würdest du morgen eine QR-Karte geben?
 
 **Zur Zusammenarbeit:** Habt ihr eine gemeinsame Konzession oder jeder eine eigene? Wer stellt die Rechnung, wenn ein Kollege die Fahrt übernimmt?
+Für den Pilot suchen wir ein Unternehmen mit **einer gemeinsamen Konzession**. Hat jeder eine eigene, trotzdem reden, aber erst später aufnehmen.
 
 ## Demo zeigen (3 Minuten)
 

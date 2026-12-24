@@ -16,9 +16,8 @@ npm run preview   # Build mit denselben Sicherheits-Headern wie auf Vercel
 
 ## Der Ansatz: das Licht
 
-Keine Karte mit Autos, sondern das Dachschild: **Der ganze Bildschirm leuchtet, wenn jemand frei ist.** Nach der Bestellung
-geht das Licht aus, ein Mensch sagt zu, und je näher das Auto kommt, desto höher steigt es wieder. Statt „Wo ist mein Auto?“
-beantwortet taksi „Kommt sicher jemand, und wann?“. Begründung und verworfene Ideen: [docs/PLAN.md](docs/PLAN.md), Abschnitt 2.
+Die Bestellseite funktioniert wie das Schild am Taxidach: **Der Bildschirm ist gelb, wenn jemand frei ist.** Nach der Bestellung
+wird er dunkel. Hat ein Fahrer zugesagt und ist unterwegs, füllt er sich wieder mit Gelb, bis das Auto da ist. Begründung und verworfene Ideen: [docs/PLAN.md](docs/PLAN.md), Abschnitt 2.
 
 ## Was die Demo zeigt
 

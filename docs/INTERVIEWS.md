@@ -25,7 +25,7 @@ Für den Pilot suchen wir ein Unternehmen mit **einer gemeinsamen Konzession**. 
 3. „Von vorn“. Diesmal annehmen und an Kollegen weitergeben.
 4. „Von vorn“. Das Licht auf Pause stellen und bestellen: Ein Kollege übernimmt von selbst.
 
-Dann das Handy übergeben und zuschauen. Wo zögert die Person? Das ist mehr wert als jede Meinung.
+Dann das Handy übergeben und zuschauen. Notieren, wo die Person zögert.
 
 ## Mit Fahrgästen, am besten fünf über 65
 

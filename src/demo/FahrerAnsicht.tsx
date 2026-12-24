@@ -24,7 +24,7 @@ import {
 
 type Melde = (text: string) => void
 const minuten = (ms: number) => Math.max(1, Math.ceil(ms / MINUTE))
-const DIENSTE: [Dienst, string, string][] = [['frei', 'Frei', 'Licht an, Bestellungen kommen'], ['pause', 'Pause', 'Nur Vorbestellungen'], ['feierabend', 'Feierabend', 'Nichts, auch fürs Team unsichtbar']]
+const DIENSTE: [Dienst, string, string][] = [['frei', 'Frei', 'Licht an, Bestellungen kommen'], ['pause', 'Pause', 'Nur Vorbestellungen'], ['feierabend', 'Feierabend', 'Keine Bestellungen, das Team sieht dich nicht']]
 
 export function FahrerAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
   const [ton, setTon] = useState(true)
@@ -94,7 +94,7 @@ export function FahrerAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
                     <div className="lichtschalter" role="group" aria-label="Dein Licht">
                       {DIENSTE.map(([d, text, satz]) => <button key={d} type="button" aria-pressed={ich.dienst === d} onClick={() => dienst(d)}><b>{text}</b><span>{satz}</span></button>)}
                     </div>
-                    <p className="leise">Schaltet nur taksi, nicht dein Dachschild.</p>
+                    <p className="leise">Dein echtes Dachschild schaltest du weiterhin selbst.</p>
                     {ich.dienst === 'frei' && (
                       <div className="zwei">
                         <button type="button" className="knopf hoch" onClick={() => dienst('besetzt')}>Einsteiger<small>Jemand steigt so ein</small></button>
@@ -112,7 +112,7 @@ export function FahrerAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
   )
 }
 
-/** Alles, was man beim Fahren wissen muss, und nichts, was man antippen könnte. */
+/** Ansicht während der Fahrt: Ziel und Minuten ohne Knöpfe. */
 function AmSteuer({ w, ich, aktiv, wartend }: { w: Welt; ich: Fahrer; aktiv?: Fahrt; wartend: number }) {
   const hin = ich.weg ? ort(ich.weg.nach) : undefined
   return (

@@ -28,12 +28,12 @@ export function Startseite() {
         <div className="wort">
           <Gross text="taksi" />
           <AutoBild wagen={wagen} an={an} />
-          <p aria-live="polite">{an ? <><b>Licht an:</b> Jemand ist frei.</> : <><b>Licht aus:</b> Alle unterwegs, wieder frei gegen {wieder}.</>} <span>Ein Beispiel, hier kommt kein echtes Taxi.</span></p>
+          <p aria-live="polite">{an ? <><b>Licht an:</b> Jemand ist frei.</> : <><b>Licht aus:</b> Alle unterwegs, wieder frei gegen {wieder}.</>} <span>Das ist ein Beispiel, echte Taxis kannst du hier noch nicht bestellen.</span></p>
         </div>
         <div className="unten">
           <div>
-            <h1><span>Kein Auto suchen.</span> <span>Eine Zusage bekommen.</span></h1>
-            <p>taksi ist die Bestellseite für Taxiunternehmen, bei der das Dachschild den ganzen Bildschirm füllt.</p>
+            <h1>Die Bestellseite für dein Taxiunternehmen</h1>
+            <p>Deine Fahrgäste sehen, ob gerade jemand frei ist, und bestellen zum Fixpreis. Für dich ist taksi gratis.</p>
           </div>
           <div className="tun">
             <button type="button" className="kippe" role="switch" aria-checked={an} onClick={() => setAn(!an)}><i aria-hidden="true" /><span><b>Du bist der Fahrer.</b>{an ? 'Schalte das Licht aus.' : 'Schalte das Licht wieder ein.'}</span></button>
@@ -43,12 +43,12 @@ export function Startseite() {
       </section>
 
       <section className="ablauf" aria-labelledby="ablauf">
-        <h2 id="ablauf">Vier Momente, und bei jedem ist klar, ob jemand kommt.</h2>
+        <h2 id="ablauf">Was dein Fahrgast nach dem Bestellen sieht</h2>
         <ol>
-          <Moment licht={0} titel="Gesendet" satz="Noch hat niemand zugesagt. Der Rahmen bleibt leer."><Zusage fix={false}><p>Hier steht gleich ein Name.</p></Zusage></Moment>
-          <Moment licht={0} titel="Fix" satz="Ein Mensch sagt zu. Erst jetzt siehst du, wer kommt und mit welchem Auto."><Zusage fix><h3>Ayla hat zugesagt.</h3><AutoBild wagen={wagen} /></Zusage></Moment>
-          <Moment licht={0.55} titel="Unterwegs" satz="Das Licht steigt, je näher das Auto kommt."><Zusage fix><h3>Ayla kommt.</h3><p className="minuten"><b>4</b> min</p><AutoBild wagen={wagen} /></Zusage></Moment>
-          <Moment licht={1} titel="Da" satz="Alles leuchtet, auch das Schild am Dach. Das Kennzeichen steht groß da."><Zusage fix><h3>Ayla ist da.</h3><AutoBild wagen={wagen} an /><Kennzeichen text="L DEMO 1" /></Zusage></Moment>
+          <Moment licht={0} titel="Gesendet" satz="Deine freien Fahrer haben die Bestellung am Handy und können zusagen."><Zusage fix={false}><p>Sobald jemand zusagt, steht hier der Name.</p></Zusage></Moment>
+          <Moment licht={0} titel="Fix" satz="Ayla hat angenommen. Der Fahrgast sieht ihren Namen und ihr Auto."><Zusage fix><h3>Ayla hat zugesagt.</h3><AutoBild wagen={wagen} /></Zusage></Moment>
+          <Moment licht={0.55} titel="Unterwegs" satz="Während das Auto näher kommt, füllt sich der Bildschirm mit Gelb."><Zusage fix><h3>Ayla kommt.</h3><p className="minuten"><b>4</b> min</p><AutoBild wagen={wagen} /></Zusage></Moment>
+          <Moment licht={1} titel="Da" satz="Der Bildschirm ist ganz gelb und zeigt groß das Kennzeichen."><Zusage fix><h3>Ayla ist da.</h3><AutoBild wagen={wagen} an /><Kennzeichen text="L DEMO 1" /></Zusage></Moment>
         </ol>
       </section>
 
@@ -56,14 +56,14 @@ export function Startseite() {
       <Muster auftritt={auftritt} />
 
       <section className="fragen" aria-labelledby="fragen">
-        <h2 id="fragen">Was Taxler zuerst fragen</h2>
+        <h2 id="fragen">Fragen und Antworten</h2>
         <dl>
-          <div><dt>Was kostet es?</dt><dd>Nichts. Keine Provision, keine Gebühr je Fahrt. Bezahlt wird bei dir im Auto. Laufende Kosten sollen Spenden decken.</dd></div>
-          <div><dt>Wie höre ich eine Bestellung?</dt><dd>Mit Gong und Ansage: woher, wohin. Solange das Auto rollt, gibt es am Bildschirm nichts zu drücken.</dd></div>
-          <div><dt>Wer bekommt die Fahrt?</dt><dd>Alle freien Kollegen im Unternehmen sehen sie gleichzeitig. Wer zuerst zusagt, fährt. Weitergeben geht auch danach noch.</dd></div>
-          <div><dt>Und die Leute, die anrufen?</dt><dd>Rufen weiter an. Du trägst Abholung und Ziel ein, und das Team weiß, dass du besetzt bist.</dd></div>
-          <div><dt>Sehen Fahrgäste, wo ich stehe?</dt><dd>Erst, wenn du zu ihnen losfährst. Vorher gibt es nur grobe Wartezeiten.</dd></div>
-          <div><dt>Kann ich morgen anfangen?</dt><dd>Noch nicht. Das hier ist ein Prototyp mit erfundenem Betrieb. Wir suchen ein Taxiunternehmen in Linz mit ein paar Fahrern und einer gemeinsamen Konzession, das mitbaut. <a href={`${QUELLTEXT}/issues`}>Schreib uns auf GitHub</a>.</dd></div>
+          <div><dt>Was kostet es?</dt><dd>taksi ist gratis, auch Provision verlangen wir keine. Der Fahrgast zahlt bei dir im Auto. Unsere laufenden Kosten sollen Spenden decken.</dd></div>
+          <div><dt>Wie höre ich eine Bestellung?</dt><dd>Dein Handy läutet und sagt Abholung und Ziel an. Annehmen kannst du, sobald das Auto steht.</dd></div>
+          <div><dt>Wer bekommt die Fahrt?</dt><dd>Alle freien Kollegen im Unternehmen sehen sie gleichzeitig, und wer zuerst zusagt, fährt. Danach kannst du die Fahrt noch an Kollegen weitergeben.</dd></div>
+          <div><dt>Was ist mit Leuten, die anrufen?</dt><dd>Die können weiter anrufen. Du trägst Abholung und Ziel ein, dann sehen deine Kollegen, dass du besetzt bist.</dd></div>
+          <div><dt>Sehen Fahrgäste, wo ich stehe?</dt><dd>Ja, ab dem Zeitpunkt, zu dem du zu ihnen losfährst. Davor bekommen sie eine ungefähre Wartezeit angezeigt.</dd></div>
+          <div><dt>Kann ich morgen anfangen?</dt><dd>Leider nein, taksi ist noch ein Prototyp mit einem erfundenen Betrieb. Zum Mitbauen suchen wir ein Taxiunternehmen in Linz mit ein paar Fahrern und einer gemeinsamen Konzession. <a href={`${QUELLTEXT}/issues`}>Schreib uns auf GitHub</a>.</dd></div>
         </dl>
       </section>
       <footer><Marke /><p>Freie Software unter der <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL</a>, im Aufbau. Alle Namen, Zeiten und Preise auf dieser Seite sind Beispiele.</p><a href="/demo?ab=hauptplatz">Zur Klick-Demo</a></footer>
@@ -88,8 +88,8 @@ function Rechner() {
   return (
     <section className="rechner" aria-labelledby="rechner">
       <div>
-        <h2 id="rechner">Sag, wann du dort sein musst.</h2>
-        <p>Taxi-Apps zeigen zuerst Autos auf einer Karte. Hier nennst du einfach den Termin. taksi rechnet Fahrzeit und zehn Minuten Reserve ab, und schon steht da, wann du abgeholt wirst.</p>
+        <h2 id="rechner">Wann muss das Taxi da sein?</h2>
+        <p>Fahrgäste können angeben, wann sie am Ziel sein müssen. taksi rechnet Fahrzeit und zehn Minuten Reserve zurück und schlägt eine Abholzeit vor.</p>
         <label className="feld"><span>Ich muss dort sein um</span>
           <input type="time" required value={alsEingabe(termin).slice(11)} onChange={(e) => { const t = ausEingabe(`${alsEingabe(termin).slice(0, 10)}T${e.target.value}`); if (t !== null) setTermin(t) }} />
         </label>
@@ -108,8 +108,8 @@ function Muster({ auftritt }: { auftritt: Auftritt }) {
   return (
     <section className="muster" aria-labelledby="muster">
       <div>
-        <h2 id="muster">Das Licht ist für alle gleich. Der Lack gehört dir.</h2>
-        <p>Gib deinem Betrieb Namen, Farbe und Auto. Die ganze Seite und die Demo übernehmen alles sofort, dort fährt Ayla deinen Wagen. Es bleibt nur in deinem Browser.</p>
+        <h2 id="muster">Probier es mit deinem Namen und deinem Auto</h2>
+        <p>Die Startseite und die Demo übernehmen deine Angaben sofort, und in der Demo fährt Ayla deinen Wagen. Gespeichert wird alles in deinem Browser.</p>
         <label className="feld"><span>Name deines Unternehmens</span>
           <input maxLength={32} value={name} placeholder={VORGABE.name} autoComplete="off" onChange={(e) => { setName(e.target.value); setzeAuftritt({ ...auftritt, name: e.target.value }) }} />
         </label>

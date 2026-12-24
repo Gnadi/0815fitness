@@ -35,20 +35,20 @@ Browser den Standort nur melden, solange die Seite sichtbar ist.
 
 ## 2. Produkt
 
-**Leitsatz: „Unser Taxiunternehmen als App“, kein Marktplatz.** Jedes Unternehmen hat `name.<domain>` mit QR-Karte für seine Kunden.
+**Leitsatz: „Unser Taxiunternehmen als App“.** Jedes Unternehmen hat `name.<domain>` mit QR-Karte für seine Kunden.
 
 ### Der Ansatz: das Licht
 
-**Kein Auto suchen. Eine Zusage bekommen.** Der Bildschirm ist das Dachschild: Er leuchtet, wenn jemand frei ist, geht mit der
+Der Bildschirm funktioniert wie das Dachschild: Er leuchtet, wenn jemand frei ist, geht mit der
 Bestellung aus und füllt sich wieder, während das Auto näher kommt.
 
 - **Warum das passt:** So arbeitet das echte Schild. Nach § 15 Abs. 4 der Oö. Taxi-Betriebsordnung heißt beleuchtet „frei“ und dunkel „bestellt oder besetzt“;
   kurz vor der Ankunft darf es wieder an sein (gelesen in der Fassung vom 24.1.2023, vor öffentlicher Verwendung die aktuelle im RIS prüfen).
 - **Warum keine Karte im Mittelpunkt:** Wir fanden keinen Beleg, dass das fahrende Auto auf der Karte die gefühlte Wartezeit senkt. Eingehaltene, enge
   Zeitangaben helfen. Von zehn geprüften Taxi-Seiten zeigte keine, ob gerade jemand frei ist.
-- **Der Gegner heißt „Ich ruf halt an“, nicht Uber.** Deshalb: zuerst der Abholort, eigene letzte Fahrten oben, Telefonnummer immer sichtbar.
+- **Die meisten Stammkunden rufen heute einfach an** (Annahme, in den Gesprächen prüfen). Bestellen muss mindestens so schnell gehen. Deshalb: zuerst der Abholort, eigene letzte Fahrten oben, Telefonnummer immer sichtbar.
 - **Die weiße Karte ist die Zusage.** Sie erscheint erst, wenn ein Mensch angenommen hat.
-- **Die Seitenfarbe gehört dem Unternehmen, das Licht ist für alle gleich.**
+- **Die Seitenfarbe wählt das Unternehmen.** Das Gelb ist bei allen gleich.
 - **Das Auto ist zu sehen, sobald jemand zugesagt hat.** Ein Modell in Form und Farbe des echten Wagens, damit man es auf der Straße erkennt. Sein Dachschild
   leuchtet, wenn es dasteht. Vier Formen in acht Farben statt einzelner Automarken: genügt zum Erkennen, und es braucht keine Rechte der Hersteller.
 - **Das Logo ist das Dachschild mit „taksi“.** Es steht auf jeder Seite neben dem Namen des Unternehmens und auf jedem Automodell.
@@ -68,7 +68,7 @@ blieben), Zeitband (daraus wurde „Dort sein um“), Türklingel (daraus wurde 
 
 ### Was sonst anders ist
 
-1. **Ehrlicher Status:** frei / besetzt, wieder frei ca. 14:50 / Pause / Feierabend. Nie eine Sackgasse: immer Anrufen oder Vorbestellen.
+1. **Ehrlicher Status:** frei / besetzt, wieder frei ca. 14:50 / Pause / Feierabend. Anrufen oder Vorbestellen geht immer.
 2. **Fixpreis vor der Bestellung**, geprüft gegen die Preisregel des Gebiets.
 3. **Vorbestellung gleichwertig zur Sofortfahrt** (Flughafen, Arzt, Bahnhof).
 

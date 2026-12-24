@@ -198,7 +198,7 @@ function Zettel({ w, startId, zielId, abholung, dortUm, personen, setPersonen, s
         <label className="feld"><span>Personen</span><select value={personen} onChange={(e) => setPersonen(Number(e.target.value))}>{[1, 2, 3, 4, 5, 6].map((n) => <option key={n}>{n}</option>)}</select></label>
         <label className="feld"><span>Notiz (freiwillig)</span><input value={notiz} onChange={(e) => setNotiz(e.target.value)} placeholder="z. B. Rollator" autoComplete="off" /></label>
       </div>
-      {genau && <p className="fixpreis"><b>{euro(preis.betrag)}</b><span>Fixpreis{preis.nachttarif && preis.grundlage === 'staffel' ? ', Nachttarif' : ''}. Bleibt gleich, auch im Stau. Du zahlst im Auto, bar oder mit Karte.</span></p>}
+      {genau && <p className="fixpreis"><b>{euro(preis.betrag)}</b><span>Fixpreis{preis.nachttarif && preis.grundlage === 'staffel' ? ', Nachttarif' : ''}. Er gilt auch im Stau. Du zahlst im Auto, bar oder mit Karte.</span></p>}
       {!genau && strecken.fehler ? <button key="nochmal" type="button" className="knopf haupt" onClick={strecken.nochmal}>Nochmal versuchen</button>
         : <button key="bestellen" className="knopf haupt" disabled={!geht || !genau}>{genau ? `Zahlungspflichtig bestellen für ${euro(preis.betrag)}` : 'Preis wird berechnet …'}</button>}
       <button type="button" className="knopf still breit" onClick={zurueck}>Zurück</button>
@@ -237,10 +237,10 @@ function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu:
       const frist = w.fristen[f.id]
       return (
         <>
-          <Kopf titel="Gesendet" satz="Noch nicht fix." />
+          <Kopf titel="Gesendet" satz="Bitte warte noch, bis jemand zusagt." />
           <Zusage fix={false}>
             <p>{alleFahren ? 'Alle sitzen gerade am Steuer und antworten beim nächsten Halt.' : `${f.wartetAuf.length === 1 ? 'Ein Fahrer sieht' : `${f.wartetAuf.length} Fahrer sehen`} deine Bestellung.`}</p>
-            <h2>Hier steht gleich ein Name.</h2>
+            <h2>Sobald jemand zusagt, steht hier der Name.</h2>
             {frist !== undefined && !alleFahren && <p className="frist">Antwort in spätestens {Math.ceil(frist / 1000)} Sekunden</p>}
           </Zusage>
           {strecke}
@@ -264,11 +264,11 @@ function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu:
     case 'geplant':
       return (
         <>
-          <Kopf titel="Fix" satz={f.status === 'geplant' ? `${wann(f.abholung, w.uhr)} am Abholort. Du musst bis dahin nichts tun.` : 'Du kannst das Handy kurz weglegen.'} />
+          <Kopf titel="Fix" satz={f.status === 'geplant' ? `${wann(f.abholung, w.uhr)} am Abholort. Deine Vorbestellung ist bestätigt.` : 'Dein Taxi ist bestellt.'} />
           <Zusage fix>
             <h2>{f.status === 'geplant' ? `${wer} holt dich um ${uhrzeit(f.abholung)} ab.` : `${wer} hat zugesagt und fährt gleich los.`}</h2>
             {wechsel && <p><b>{wechsel}</b></p>}
-            {f.weitergabe && <p>{wer} fragt gerade im Team, ob jemand schneller bei dir ist. Deine Fahrt ist sicher.</p>}
+            {f.weitergabe && <p>{wer} fragt gerade im Team, ob jemand schneller bei dir ist. Findet sich niemand, bleibt es bei {wer}.</p>}
             {wagen}
             {strecke}
           </Zusage>
@@ -330,8 +330,8 @@ function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu:
       )
     default: {
       const text: Partial<Record<Fahrt['status'], [string, string]>> = {
-        abgelehnt: ['Niemand', 'Es kommt kein Taxi. Gerade kann niemand fahren. Ruf an oder bestelle für später.'],
-        abgelaufen: ['Niemand', 'Es kommt kein Taxi. Niemand hat rechtzeitig geantwortet. Bitte ruf an, das geht am schnellsten.'],
+        abgelehnt: ['Niemand', 'Es kommt kein Taxi, weil gerade niemand fahren kann. Ruf an oder bestelle für später.'],
+        abgelaufen: ['Niemand', 'Es kommt kein Taxi, weil niemand rechtzeitig geantwortet hat. Bitte ruf an.'],
         zurueckgezogen: ['Zurück', 'Deine Bestellung ist zurückgezogen. Es kostet dich nichts.'],
         storniert: ['Storniert', `Es kommt kein Taxi. ${wer} weiß Bescheid.`],
         nicht_erschienen: ['Beendet', `${wer} hat gewartet und dich nicht gefunden.`],

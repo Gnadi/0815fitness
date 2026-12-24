@@ -138,7 +138,7 @@ export function OrtWahl({ titel, art, ohne, mitte, standort, sofort, wahl, zurue
       {standort && !strasse && (
         <button type="button" className="knopf haupt hoch" disabled={ortet} onClick={orte}>{ortet ? 'Standort wird gesucht …' : 'Mein Standort'}<small>Abholung dort, wo du gerade bist</small></button>
       )}
-      {standort && !strasse && <p className="quelle">Die Adresse dazu sucht dein Gerät selbst. Nur für Strecke und Preis gehen Abholung und Ziel an den Routendienst OSRM.</p>}
+      {standort && !strasse && <p className="quelle">Die Adresse dazu sucht dein Gerät selbst. Um Strecke und Preis zu berechnen, schicken wir Abholung und Ziel an den Routendienst OSRM.</p>}
       <p className="satz" role="status">{satz}</p>
       <label className="feld"><span>{standort && !strasse ? 'Oder Adresse eingeben' : frage}</span>
         <input ref={feld} type="search" value={suche} autoComplete="off" enterKeyHint="search" placeholder={strasse ? 'z. B. 12' : 'z. B. Landstraße 12'}

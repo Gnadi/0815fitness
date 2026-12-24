@@ -248,7 +248,6 @@ small { font-size: .9rem; font-weight: 400; }
 .wort .autobild { width: min(100%, 62svh, 46rem); margin: -13cqi -2cqi 0 auto; }
 .unten { display: grid; grid-template-columns: 1fr; gap: 1.4rem; align-items: end; }
 .unten h1 { font: 800 clamp(1.8rem, 3.7vw, 3.2rem)/1.03 var(--gross); letter-spacing: -.025em; text-wrap: balance; }
-.unten h1 span { display: block; }
 .unten h1 + p { margin-top: .7rem; font-size: 1.1rem; max-width: 34rem; }
 .tun { display: grid; gap: .7rem; }
 .kippe { display: flex; align-items: center; gap: 1rem; min-height: 76px; padding: .6rem 1rem .6rem .6rem; border: 2px solid var(--linie); background: none; text-align: left; line-height: 1.25; }

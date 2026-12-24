@@ -13,6 +13,8 @@ taksi ist eine Bestellseite für Taxiunternehmen. Plan, Entscheidungen und Phase
 - **Die weiße Karte (`Zusage`) gibt es erst, wenn ein Mensch zugesagt hat.** Vorher steht dort ein leerer, gestrichelter Rahmen.
 - **Das Logo (`Marke`) nimmt die Schriftfarbe an und ist nie gelb.** Gelb ist nur das Dachschild am Automodell, und das leuchtet nur, wenn es das echte auch täte (frei oder da).
 - Automodelle zeigen Form und Farbe, keine Herstellerlogos. Neue Formen oder Farben: `src/shared/auto.ts` und `scripts/autos/` gemeinsam ändern, dann `scripts/autos/alle.sh`.
+- Kennzeichen immer mit `Kennzeichen` (`src/bausteine/Kennzeichen.tsx`) zeigen. Es zeichnet die österreichische Tafel, bisher nur mit dem Wappen von Oberösterreich.
+- Nach jeder Änderung an der Startseite bei 320, 360 und 430 px Breite nachsehen, ob Text abgeschnitten ist.
 - **Fahrgäste sehen zuerst Zustand und Uhrzeit.** Die Karte öffnet sich nur auf Wunsch und wird erst dann geladen.
 - **Standort und Adresssuche bleiben am Gerät** (`src/shared/adressen.ts`, Daten in `src/adressen/`). Keinen fremden Adressdienst einbauen.
 - **Ohne echte Strecke (`route(…).genau`) kein Fixpreis und keine Bestellung.** Geschätzte Strecken sind nur für Zeitangaben.

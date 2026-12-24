@@ -51,6 +51,8 @@ Bestellung aus und füllt sich wieder, während das Auto näher kommt.
 - **Die Seitenfarbe wählt das Unternehmen.** Das Gelb ist bei allen gleich.
 - **Das Auto ist zu sehen, sobald jemand zugesagt hat.** Ein Modell in Form und Farbe des echten Wagens, damit man es auf der Straße erkennt. Sein Dachschild
   leuchtet, wenn es dasteht. Vier Formen in acht Farben statt einzelner Automarken: genügt zum Erkennen, und es braucht keine Rechte der Hersteller.
+- **Das Kennzeichen sieht aus wie die echte Tafel.** Offen: Ob das Landeswappen darauf in der App erlaubt ist, regelt Landesrecht, vor dem Pilot beim Land
+  Oberösterreich nachfragen. Taxis haben je nach Bundesland eine eigene Endung wie „TX“, in der Demo steht absichtlich ein erfundenes „L DEMO 1“.
 - **Das Logo ist das Dachschild mit „taksi“.** Es steht auf jeder Seite neben dem Namen des Unternehmens und auf jedem Automodell.
 
 Geprüft und verworfen: Bestellen per Sprache (am iPhone unzuverlässig, am Android nicht lokal), Abfahrtstafel (die Zeilen mit Ziel und Preis

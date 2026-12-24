@@ -2,8 +2,9 @@ import { useState, type CSSProperties } from 'react'
 import { AutoBild } from './bausteine/AutoBild'
 import { lackStil, musterWagen, setzeAuftritt, useAuftritt, VORGABE, type Auftritt } from './bausteine/auftritt'
 import { Gross } from './bausteine/Gross'
+import { Kennzeichen } from './bausteine/Kennzeichen'
 import { Marke } from './bausteine/Marke'
-import { Kennzeichen, Zusage } from './bausteine/Zusage'
+import { Zusage } from './bausteine/Zusage'
 import { ort, route } from './demo/karte-daten'
 import { AUTOFARBEN, FORMEN, type Autofarbe, type Form, type Wagen } from './shared/auto'
 import { abholungFuer, aufViertel } from './shared/verteilung'
@@ -11,6 +12,8 @@ import { alsEingabe, ausEingabe, MINUTE, uhrzeit, wandzeit } from './shared/zeit
 
 const QUELLTEXT = 'https://github.com/Gnadi/0815fitness'
 const LACKE: [string, string][] = [['#1f3b57', 'Nachtblau'], ['#17493a', 'Tannengrün'], ['#6b1f2a', 'Weinrot'], ['#4a2a55', 'Aubergine'], ['#33383d', 'Graphit']]
+/** 05:00 bis 23:45 in Viertelstunden. */
+const UHRZEITEN = Array.from({ length: 76 }, (_, i) => `${String(5 + Math.floor(i / 4)).padStart(2, '0')}:${String((i % 4) * 15).padStart(2, '0')}`)
 const TERMINE = [['klinikum', 'Kepler Uniklinikum'], ['pluscity', 'PlusCity'], ['flughafen', 'Flughafen Linz']] as const
 
 /** Die Startseite ist selbst ein Dachschild: Wer den Schalter umlegt, sieht, was seine Fahrgäste sehen. */
@@ -48,7 +51,7 @@ export function Startseite() {
           <Moment licht={0} titel="Gesendet" satz="Deine freien Fahrer haben die Bestellung am Handy und können zusagen."><Zusage fix={false}><p>Sobald jemand zusagt, steht hier der Name.</p></Zusage></Moment>
           <Moment licht={0} titel="Fix" satz="Ayla hat angenommen. Der Fahrgast sieht ihren Namen und ihr Auto."><Zusage fix><h3>Ayla hat zugesagt.</h3><AutoBild wagen={wagen} /></Zusage></Moment>
           <Moment licht={0.55} titel="Unterwegs" satz="Während das Auto näher kommt, füllt sich der Bildschirm mit Gelb."><Zusage fix><h3>Ayla kommt.</h3><p className="minuten"><b>4</b> min</p><AutoBild wagen={wagen} /></Zusage></Moment>
-          <Moment licht={1} titel="Da" satz="Der Bildschirm ist ganz gelb und zeigt groß das Kennzeichen."><Zusage fix><h3>Ayla ist da.</h3><AutoBild wagen={wagen} an /><Kennzeichen text="L DEMO 1" /></Zusage></Moment>
+          <Moment licht={1} titel="Da" satz="Der Bildschirm ist ganz gelb und zeigt groß das Kennzeichen."><Zusage fix><h3>Ayla ist da.</h3><AutoBild wagen={wagen} an /><Kennzeichen text="L DEMO 1" riesig /></Zusage></Moment>
         </ol>
       </section>
 
@@ -91,7 +94,10 @@ function Rechner() {
         <h2 id="rechner">Wann muss das Taxi da sein?</h2>
         <p>Fahrgäste können angeben, wann sie am Ziel sein müssen. taksi rechnet Fahrzeit und zehn Minuten Reserve zurück und schlägt eine Abholzeit vor.</p>
         <label className="feld"><span>Ich muss dort sein um</span>
-          <input type="time" required value={alsEingabe(termin).slice(11)} onChange={(e) => { const t = ausEingabe(`${alsEingabe(termin).slice(0, 10)}T${e.target.value}`); if (t !== null) setTermin(t) }} />
+          {/* Das Zeitfeld des Browsers zeigt je nach Gerät „09:00 AM“. Hier steht die Uhrzeit überall gleich. */}
+          <select value={alsEingabe(termin).slice(11)} onChange={(e) => { const t = ausEingabe(`${alsEingabe(termin).slice(0, 10)}T${e.target.value}`); if (t !== null) setTermin(t) }}>
+            {UHRZEITEN.map((t) => <option key={t}>{t}</option>)}
+          </select>
         </label>
       </div>
       <ul aria-live="polite">

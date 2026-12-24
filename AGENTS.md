@@ -1,0 +1,24 @@
+# Hinweise für Coding-Agents
+
+taksi ist eine Bestellseite für Taxiunternehmen. Plan, Entscheidungen und Phasen: `docs/PLAN.md`. Vor jedem Commit: `npm test` und `npm run build`.
+
+- **Fahrten ändern nur über `wende` (`src/shared/fahrt.ts`).** Neue Übergänge brauchen einen Test.
+- **`src/shared/` importiert weder React noch den Browser noch Demo-Daten.** Der Code läuft später auch in Cloud Functions.
+- **Preise in ganzen Cent**, immer über `fixpreis` und damit gegen die Gebietsregel geprüft. Tarife und Anzeige rechnen in `Europe/Vienna`.
+- **Der Fahrgast sieht das Auto erst, wenn `zeigtStandort` es erlaubt.** Vorher nur `grobeWartezeit`, sonst ließe sich der Fahrer orten.
+- **Rollt das Auto, nimmt die App vom Fahrer nichts an** (`handle` in `src/demo/welt.ts`).
+- **Knöpfe, die ihren Platz mit einem Absende-Knopf teilen, brauchen einen eigenen `key`.** Sonst schickt der Browser das Formular beim Umschalten ab.
+- Neue fremde Adressen (Karten, APIs) gehören in die CSP in `vercel.json`; `npm run preview` prüft mit denselben Headern.
+- **Gelb ist Licht und nie Dekoration:** „jemand ist frei“, „dein Auto ist da“, beim Fahrer „neue Fahrt“. Knöpfe sind nie gelb.
+- **Die weiße Karte (`Zusage`) gibt es erst, wenn ein Mensch zugesagt hat.** Vorher steht dort ein leerer, gestrichelter Rahmen.
+- **Das Logo (`Marke`) nimmt die Schriftfarbe an und ist nie gelb.** Gelb ist nur das Dachschild am Automodell, und das leuchtet nur, wenn es das echte auch täte (frei oder da).
+- Automodelle zeigen Form und Farbe, keine Herstellerlogos. Neue Formen oder Farben: `src/shared/auto.ts` und `scripts/autos/` gemeinsam ändern, dann `scripts/autos/alle.sh`.
+- **Fahrgäste sehen zuerst Zustand und Uhrzeit.** Die Karte öffnet sich nur auf Wunsch und wird erst dann geladen.
+- **Standort und Adresssuche bleiben am Gerät** (`src/shared/adressen.ts`, Daten in `src/adressen/`). Keinen fremden Adressdienst einbauen.
+- **Ohne echte Strecke (`route(…).genau`) kein Fixpreis und keine Bestellung.** Geschätzte Strecken sind nur für Zeitangaben.
+- Kollegen sehen von frei gewählten Orten nur die Straße (`grob`), nie die Hausnummer.
+- **Antippen einer Zeile bestellt nie.** Verbindlich ist nur „Zahlungspflichtig bestellen für …“.
+- „Wieder frei“ (`wiederFreiUm`) hängt nicht vom Abholort ab, sonst ließe sich der Fahrer damit einkreisen.
+- **Texte sagen direkt, was Sache ist.** Keine Gegensatz-Slogans („Kein X. Ein Y.“, „nicht X, sondern Y“, „X ist für alle. Y gehört dir.“), keine Merksätze, keine
+  gestückelten Kurzsätze für den Effekt. Eine Überschrift nennt, was darunter kommt. Gilt auch für README und `docs/`.
+- Bezeichner und Texte auf Deutsch, keine Semikolons, einfache Anführungszeichen.

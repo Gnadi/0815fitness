@@ -1,0 +1,12 @@
+[
+  { "id": "bahnhof", "name": "Hauptbahnhof", "zusatz": "Bahnhofplatz", "lng": 14.2911612, "lat": 48.2904714, "inLinz": true },
+  { "id": "hauptplatz", "name": "Hauptplatz", "zusatz": "Innere Stadt", "lng": 14.2867963, "lat": 48.305761, "inLinz": true },
+  { "id": "klinikum", "name": "Kepler Uniklinikum", "zusatz": "Med Campus III", "lng": 14.3045284, "lat": 48.3037751, "inLinz": true },
+  { "id": "flughafen", "name": "Flughafen Linz", "zusatz": "Hörsching", "lng": 14.1912, "lat": 48.2405, "inLinz": false },
+  { "id": "poestlingberg", "name": "Pöstlingberg", "zusatz": "Wallfahrtsbasilika", "lng": 14.2583007, "lat": 48.3240202, "inLinz": true },
+  { "id": "designcenter", "name": "Design Center", "zusatz": "Europaplatz 1", "lng": 14.3058182, "lat": 48.2987415, "inLinz": true },
+  { "id": "pluscity", "name": "PlusCity", "zusatz": "Pluskaufstraße 7, Pasching", "lng": 14.2362907, "lat": 48.2432356, "inLinz": false },
+  { "id": "jku", "name": "Kepler Universität", "zusatz": "Altenberger Straße 69", "lng": 14.3208574, "lat": 48.3379809, "inLinz": true },
+  { "id": "stahlwelt", "name": "voestalpine Stahlwelt", "zusatz": "voestalpine-Straße 4", "lng": 14.3199824, "lat": 48.2769131, "inLinz": true },
+  { "id": "solarcity", "name": "solarCity", "zusatz": "Lunaplatz", "lng": 14.3602407, "lat": 48.2578526, "inLinz": true }
+]

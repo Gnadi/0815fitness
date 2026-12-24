@@ -36,7 +36,7 @@ small { font-size: .9rem; font-weight: 400; }
 .marke { display: block; flex: none; width: 5rem; height: auto; fill: currentColor; }
 .autobild { position: relative; display: block; aspect-ratio: 2; }
 .autobild img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .35s; }
-.betrag, .minuten b, time, .kennzeichen, .fixpreis b, .kurz b, .rechner li b, .firma button, input[type='tel'], input[type='time'], input[type='datetime-local'] { font-family: var(--gross); font-variant-numeric: tabular-nums; }
+.betrag, .minuten b, time, .fixpreis b, .kurz b, .rechner li b, .firma button, input[type='tel'], input[type='time'], input[type='datetime-local'] { font-family: var(--gross); font-variant-numeric: tabular-nums; }
 
 /* Das große Wort */
 .gross { font: 850 min(var(--passt, 24cqi), 11rem) / .86 var(--gross); font-stretch: var(--breite); letter-spacing: -.035em; white-space: nowrap; margin-left: var(--rueck, -.04em); }
@@ -55,7 +55,8 @@ small { font-size: .9rem; font-weight: 400; }
 .leise { color: var(--leiser); font-size: .95rem; }
 .firma { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .8rem; }
 .firma > b, .firma > label { flex: 1 1 4.5rem; }
-.firma > b { font: 750 1.05rem/1.15 var(--gross); overflow-wrap: anywhere; }
+.firma > b { min-width: min-content; max-width: 100%; font: 750 1.05rem/1.15 var(--gross); overflow-wrap: break-word; }
+@container (max-width: 21rem) { .firma { column-gap: .6rem; } .firma .marke { width: 4.1rem; } }
 .firma button { flex: none; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
 .firma select { min-height: 44px; padding: 0 1.6rem 0 0; border: 0; background: transparent; font: 750 1.3rem/1 var(--gross); }
 .firma option { color: var(--tinte); font-size: 1rem; }
@@ -147,10 +148,10 @@ small { font-size: .9rem; font-weight: 400; }
 .minuten b { font-size: clamp(4rem, 30cqi, 8rem); font-weight: 850; line-height: .86; letter-spacing: -.04em; }
 .wagen .autobild, .zusage > .autobild { margin-inline: -.6rem; }
 .wagen .autobild { flex: 1 0 100%; }
-.wagen > span:not(.autobild, .kennzeichen) { flex: 1 1 8rem; }
+.wagen > span:not(.autobild) { flex: 1 1 7rem; }
 .wagen { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; }
-.kennzeichen { display: inline-block; padding: .3rem .7rem; border: 2px solid var(--tinte); border-block: 4px solid var(--rot); background: #fff; color: var(--tinte); font-size: 1.15rem; font-weight: 750; white-space: nowrap; justify-self: start; }
-.kennzeichen.riesig { justify-self: stretch; text-align: center; padding: .12em 0; font-size: clamp(2.4rem, 19cqi, 5.4rem); font-stretch: 80%; line-height: 1.1; border-width: 4px; border-block-width: 8px; }
+.kennzeichen { display: block; flex: none; width: 9.4rem; height: auto; }
+.kennzeichen.riesig { width: 100%; }
 
 .kartenfenster { display: grid; gap: .5rem; }
 .fenster { position: relative; height: 18rem; background: #e9ecea; color: var(--tinte); }
@@ -261,9 +262,11 @@ small { font-size: .9rem; font-weight: 400; }
 .ablauf { background: #fff; }
 .ablauf h2 { max-width: 20em; }
 .ablauf ol { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(1.6rem, 4vw, 3rem); }
+/* Bild, Titel und Satz stehen in allen Spalten auf gleicher Höhe, auch wenn eine Karte höher ist. */
+.ablauf li { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
 .ablauf li > h3 { margin-top: 1rem; font: 800 1.4rem/1.1 var(--gross); }
 .ablauf li > p { margin-top: .3rem; padding-right: 1.5rem; max-width: 26rem; }
-.feldbild { display: grid; align-content: center; height: clamp(18rem, 30vw, 27rem); padding: clamp(.8rem, 1.6vw, 1.6rem); background: linear-gradient(to top, var(--licht) var(--stand), var(--lack) var(--stand)); color: #fff; }
+.feldbild { display: grid; align-content: center; min-height: clamp(18rem, 30vw, 27rem); padding: clamp(.8rem, 1.6vw, 1.6rem); background: linear-gradient(to top, var(--licht) var(--stand), var(--lack) var(--stand)); color: #fff; }
 .feldbild .zusage { padding: 1.1rem; }
 .feldbild .zusage h3 { font-size: 1.3rem; }
 .feldbild .minuten b { font-size: 4.4rem; }
@@ -275,16 +278,16 @@ small { font-size: .9rem; font-weight: 400; }
 .start[data-licht='aus'] .tuer { background: var(--lack); color: #fff; border: 4px solid #fff; }
 .rechner > div, .muster > div { display: grid; gap: 1.1rem; align-content: start; max-width: 36rem; }
 .rechner p, .muster p { font-size: 1.1rem; }
-.rechner .feld input { width: 14.5rem; max-width: 100%; min-height: 72px; font-size: 2.2rem; font-weight: 800; }
+.rechner .feld select { width: auto; justify-self: start; align-self: start; min-height: 72px; padding-right: 1rem; font: 800 2.2rem/1 var(--gross); font-variant-numeric: tabular-nums; }
 .rechner ul { border-top: 4px solid; align-self: end; }
 .rechner li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .9rem; border-bottom: 4px solid; font: 750 1.35rem/1.15 var(--gross); }
 .rechner li small { display: block; margin-top: .2rem; font-family: var(--text); }
-.rechner li b { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 850; line-height: .9; letter-spacing: -.04em; }
+.rechner li b { flex: none; font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 850; line-height: .9; letter-spacing: -.04em; }
 
 .muster { display: grid; gap: 2rem; background: var(--lack); color: #fff; }
 .muster h3 { margin-bottom: -.5rem; font: 750 1.15rem/1.2 var(--gross); }
 .formen { display: flex; flex-wrap: wrap; border: 2px solid #fff; }
-.formen button { flex: 1; min-height: 52px; padding: 0 .6rem; border: 0; background: none; font-weight: 700; }
+.formen button { flex: 1 0 auto; min-height: 52px; padding: 0 .7rem; border: 0; background: none; font-weight: 700; }
 .formen button[aria-pressed='true'] { background: #fff; color: var(--tinte); }
 .lacke { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
 .lacke button { width: 52px; height: 52px; border: 2px solid #fff; }
@@ -308,13 +311,14 @@ small { font-size: .9rem; font-weight: 400; }
 }
 @media (max-width: 899px) {
   .tempo span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-  .ablauf ol { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
+  .ablauf ol { grid-template-columns: 1fr 1fr; }
+  .ablauf li { padding-bottom: 2rem; }
 }
 @media (max-width: 620px) {
   .ablauf ol { grid-template-columns: 1fr; margin-inline: calc(-1 * var(--rand)); row-gap: 0; }
   .ablauf li { padding-bottom: 1.8rem; }
   .ablauf li > h3, .ablauf li > p { padding-inline: var(--rand); }
-  .feldbild { height: 15rem; padding-inline: var(--rand); }
+  .feldbild { min-height: 15rem; padding: 1.4rem var(--rand); }
 }
 @media (max-width: 420px) { .leiste { flex-wrap: wrap; gap: .35rem; padding-inline: .5rem; } .leiste .knopf { padding-inline: .4rem; } .leiste .schalter button { padding-inline: .5rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

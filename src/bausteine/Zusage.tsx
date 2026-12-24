@@ -7,7 +7,3 @@ import type { ReactNode } from 'react'
 export function Zusage({ fix, children }: { fix: boolean; children: ReactNode }) {
   return <div className={fix ? 'zusage' : 'zusage offen'}>{children}</div>
 }
-
-export const Kennzeichen = ({ text, riesig = false }: { text: string; riesig?: boolean }) => (
-  <span className={`kennzeichen${riesig ? ' riesig' : ''}`}><span className="nur-vorlesen">Kennzeichen </span>{text}</span>
-)

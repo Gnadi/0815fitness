@@ -36,4 +36,5 @@ if __name__=='__main__':  # python misch.py <Renderings> <Ziel> [Modell …]
     def eins(a):
         f,farbe,l=a; bild(t,f,farbe,LICHT[l]).save(f'{ziel}/{f}-{farbe}-{l}.avif',quality=52,speed=3)
     with ProcessPoolExecutor(3) as p: list(p.map(eins,[(f,c,l) for f in sys.argv[3:] or alle for c in (*UNI,*METALL) for l in LICHT]))
-    if len(sys.argv)<4: json.dump({f:json.load(open(f'{t}/{f}.json')) for f in alle},open(f'{ziel}/lage.json','w'),indent=2)
+    # Lage von Kennzeichen und Dachschild: Wer nur einzelne Modelle neu baut, behält die übrigen Werte.
+    p=f'{ziel}/lage.json'; lage=json.load(open(p)) if os.path.exists(p) else {}; lage.update({f:json.load(open(f'{t}/{f}.json')) for f in sys.argv[3:] or alle}); json.dump({f:lage[f] for f in alle if f in lage},open(p,'w'),indent=2)

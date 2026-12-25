@@ -326,7 +326,7 @@ function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu:
     case 'unterwegs':
       return (
         <>
-          <Kopf vorlesen={bald ? `${wer} ist in zwei Minuten da. Komm jetzt zum Abholort: ${ort(f.startId).name}.` : `${wer} ist unterwegs zu dir`} />
+          <Kopf vorlesen={bald ? `${wer} ist gleich da. Komm jetzt zum Abholort: ${ort(f.startId).name}.` : `${wer} ist unterwegs zu dir`} />
           <Zusage fix>
             <h2>{wer} kommt.</h2>
             {fahrer && !rollt(fahrer) ? <p className="minuten"><b>Gleich</b></p> : <p className="minuten"><b>{rest}</b> min</p>}

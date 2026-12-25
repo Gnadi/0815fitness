@@ -53,7 +53,7 @@ Bestellung aus und füllt sich wieder, während das Auto näher kommt.
   wonach man schaut: „Silberner Kombi“, dann die Marke und das Kennzeichen.
 - **Am Licht des Autos sieht man den Stand.** Vorbestellt steht es geparkt. Zur Anfahrt gehen die Scheinwerfer an, und es kommt mit jeder Minute näher. Ist es da,
   geht das Dachschild an, und von dort breitet sich das Gelb über den Bildschirm aus. Zwei Minuten vorher steht da: „Komm jetzt zum Abholort“.
-- **Am Abholort hilft das Handy beim Finden:** „Kennzeichen groß zeigen“ füllt den Bildschirm, damit auch der Fahrer den Fahrgast sieht.
+- **Am Abholort hilft das Handy beim Finden:** „Für Ayla groß zeigen“ füllt den Bildschirm mit dem Kennzeichen, damit auch der Fahrer den Fahrgast sieht. Hochkant liegt es längs.
 - **Fünf Klassen, neun Modelle, acht Farben.** Die Herstellerzeichen sind entfernt. Die 3D-Modelle stehen unter CC BY, die Urheber nennt [QUELLEN.md](QUELLEN.md).
   Offen: Ob erkennbare Fahrzeugformen Designrechte der Hersteller berühren, vor dem Pilot vom Anwalt klären lassen. Bis dahin lässt sich jedes Modell einzeln tauschen.
 - **Das Kennzeichen sieht aus wie die echte Tafel.** Offen: Ob das Landeswappen darauf in der App erlaubt ist, regelt Landesrecht, vor dem Pilot beim Land

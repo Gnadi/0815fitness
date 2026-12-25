@@ -1,5 +1,5 @@
 """Mischt aus den Renderings jede Farbe und jeden Lichtzustand. Licht addiert sich, also genügt je Licht ein Bild."""
-import sys, numpy as np
+import json, sys, numpy as np
 from PIL import Image
 from scipy.ndimage import binary_closing, binary_erosion, gaussian_filter as gf
 METALL={'silber':(.60,.62,.64),'grau':(.115,.122,.130),'blau':(.012,.070,.27),'rot':(.36,.008,.012),'gruen':(.014,.10,.05)}
@@ -21,15 +21,20 @@ def bild(t,f,farbe,art,bel=1.0):
         x=paar(t,f,'abend',farbe)
         if art in('front','an'): x[...,:3]+=paar(t,f,'front',farbe)[...,:3]
         if art=='an': x[...,:3]=x[...,:3]*.82+paar(t,f,'schild',farbe)[...,:3]
+    if art=='gelb':  # Auf Gelb trägt nur Helligkeit: Das Schild bekommt die Farbe der brennenden Lampe und einen hellen Hof
+        sch=paar(t,f,'schild',farbe)[...,:3]; hh,ww=sch.shape[:2]; cx,cy=json.load(open(f'{t}/{f}.json'))['schild']; yy,xx=np.ogrid[:hh,:ww]; nur=(abs(xx/ww-cx)<.056)&(abs(yy/hh-cy)<.036); an=((sch.max(-1)>.9)&nur).astype(np.float32)[...,None]; x[...,:3]=x[...,:3]*(1-an*.75)+sch*an*.9+sch*(1-an)*.35
+        s_=x.shape[1]/1320; hof=sum(gf(an,(r_*s_,r_*s_,0))*g_ for r_,g_ in ((12,.55),(40,.75),(95,.9))).clip(0,1)*.8
+    else: hof=None
     al=x[...,3:4].clip(0,1); rgb=x[...,:3]*bel; w=al.shape[1]
     if art in('front','an'):
         g=schein(rgb,w)*(1-.8*maske(rgb)); rgb=rgb+g; al=np.maximum(al,1-(1-al)*(1-ton(g).max(-1,keepdims=True)))
     s=ton(rgb/np.maximum(al,1e-3)); h=al.shape[0]
-    X,Y=np.meshgrid(np.linspace(0,1,w),np.linspace(0,1,h)); g=lambda q:(q.clip(0,1)**2*(3-2*q.clip(0,1))); r=(g(np.minimum(X,1-X)/.13)*g((1-Y)/.22)*g(Y/.05))[...,None]
+    if hof is not None: a2=1-(1-al)*(1-hof); s=(s*al+np.array((1,.985,.86),np.float32)*hof*(1-al))/np.maximum(a2,1e-3); al=a2
+    X,Y=np.meshgrid(np.linspace(0,1,w),np.linspace(0,1,h)); g=lambda q:(q.clip(0,1)**2*(3-2*q.clip(0,1))); r=np.maximum((g(np.minimum(X,1-X)/.13)*g((1-Y)/.22)*g(Y/.05))[...,None],lade(t,f,'maske','0')[...,3:4].clip(0,1))  # die Straße läuft aus, das Auto bleibt
     return Image.fromarray((np.dstack([s,al*r]).clip(0,1)*255+.5).astype(np.uint8),'RGBA')
 
 if __name__=='__main__':  # python misch.py <Renderings> <Ziel> [Modell …]
-    import json, os
+    import os
     from concurrent.futures import ProcessPoolExecutor
     t,ziel=sys.argv[1:3]; hier=os.path.dirname(os.path.abspath(__file__)); alle=list(json.load(open(f'{hier}/modelle.json')))
     LICHT={'aus':'abend','front':'front','an':'an','tag':'gelb'}

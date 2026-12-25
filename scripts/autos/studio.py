@@ -1,5 +1,6 @@
 """Rendert ein Automodell in der Dämmerung oder im gelben Studio. python studio.py <form> <breite> <proben> <ziel> <bild …>
-bild = <licht>:<lack>, licht = abend | front | schild | gelb, lack = 0 | 1 (Uni schwarz/weiß) | m0 | m1 (Metallic)."""
+bild = <licht>:<lack>, licht = abend | front | schild | gelb, lack = 0 | 1 (Uni schwarz/weiß) | m0 | m1 (Metallic).
+maske:0 ist das Auto ohne Straße. Daran erkennt misch.py, was beim Ausblenden der Straße voll sichtbar bleibt."""
 import bpy, sys, os, json, math, numpy as np, mathutils as mu
 hier=os.path.dirname(os.path.abspath(__file__)); ordner=os.environ.get('MODELLE','.'); form,breite,proben,ziel,bilder=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4],sys.argv[5:]
 A=json.load(open(f'{hier}/modelle.json'))[form]
@@ -45,7 +46,7 @@ def glas(nm,ton,dicht):
 lack,LB=neu('lack',klar=1)
 ST={'lack':lack,'glas':glas('glas',(.86,.95,.93),.30),'dunkelglas':glas('dunkelglas',(.7,.8,.85),.72),'linse':glas('linse',(1,1,1),.04),
     'gummi':neu('gummi',(.013,)*3,.72)[0],'kunst':neu('kunst',(.012,.0125,.013),.5)[0],'schwarz':neu('schwarz',(.006,)*3,.18,0,.6)[0],'chrom':neu('chrom',(.72,.73,.75),.12,1)[0],
-    'felge':neu('felge',(.50,.51,.53),.27,A.get('felge',1),.5)[0],'bremse':neu('bremse',(.30,.30,.31),.35,1)[0],'innen':neu('innen',(.028,.027,.026),.75)[0],'innenhell':neu('innenhell',(.16,.145,.125),.8)[0],
+    'felge':neu('felge',[A.get('felgenton',1)*q for q in (.50,.51,.53)],.27 if A.get('felgenton',1)==1 else .2,A.get('felge',1),.5 if A.get('felgenton',1)==1 else 1)[0],'bremse':neu('bremse',(.30,.30,.31),.35,1)[0],'innen':neu('innen',(.028,.027,.026),.75)[0],'innenhell':neu('innenhell',(.16,.145,.125),.8)[0],
     'rueck':neu('rueck',(.33,.008,.008),.15,0,1)[0],'orange':neu('orange',(.6,.18,.01),.2,0,1)[0],'reflektor':neu('reflektor',(.85,.86,.88),.16,1)[0]}
 ST['schwarzglas']=neu('schwarzglas',(.008,.010,.012),.03,0,1)[0]
 if A.get('textur'):  # Lack und Anbauteile stecken in einer Textur: Was die Lackfarbe hat, wird Lack
@@ -62,9 +63,12 @@ def rolle(o,m,c):  # erste passende Regel gewinnt: [material, rolle, {x,y,z,o,r}
         if 'r' in g and math.hypot(c[0]-g['r'][0],c[2]-g['r'][1])>g['r'][2]: continue  # Kreis um die Radmitte
         if all(g[a][0]<=(abs(c[i]) if a=='y' else c[i])<=g[a][1] for i,a in enumerate('xyz') if a in g): return r[1]
     return 'kunst'
+def nach_farbe(me):  # Modell mit einem einzigen Material: Die Eckenfarbe sagt, was es ist
+    a=me.color_attributes[0]; c=np.empty(len(a.data)*4,np.float32); a.data.foreach_get('color',c); s=np.empty(len(me.polygons),int); me.polygons.foreach_get('loop_start',s); c=c.reshape(-1,4)[s,:3]
+    return np.abs(c[:,None]-np.array([q[1] for q in A['farben']])[None]).sum(-1).argmin(1)
 anzahl={}
 for o in ob:
-    me=o.data; alt=[(m.name if m else '-') for m in me.materials] or ['-']; W=o.matrix_world; idx=np.empty(len(me.polygons),int); me.polygons.foreach_get('material_index',idx); namen=[]; neu_i=np.zeros(len(idx),np.int32)
+    me=o.data; alt=[(m.name if m else '-') for m in me.materials] or ['-']; W=o.matrix_world; idx=np.empty(len(me.polygons),int); me.polygons.foreach_get('material_index',idx); alt,idx=([q[0] for q in A['farben']],nach_farbe(me)) if A.get('farben') else (alt,idx); namen=[]; neu_i=np.zeros(len(idx),np.int32)
     fest={}  # Regeln ohne Ort gelten für alle Flächen auf einmal
     for k,p in enumerate(me.polygons):
         a=alt[min(idx[k],len(alt)-1)]
@@ -90,10 +94,33 @@ if A.get('grill'):
         me=bpy.data.meshes.new(nm); me.from_pydata(v,[],f); me.update(); o=bpy.data.objects.new(nm,me); sc.collection.objects.link(o); me.materials.append(mat); bv=o.modifiers.new('b','BEVEL'); bv.width=.002; bv.segments=2; return o
     band('gitter',za-.06,zb+.01,-.045,.02,ST['kunst']); n=G['stege']; d=(zb-za)/n
     for i in range(n): band('steg',za+(i+.22)*d,za+(i+.70)*d,-.004,.03,ST['steg'])
-# Wo ein Markenzeichen war, bleibt eine Mulde. Darüber kommt eine flache Kappe in Wagenfarbe.
+# Neutrale Blenden an Stellen, an denen die Form selbst ein Markenzeichen wäre: [x, breite, z unten, z oben, rolle]
+for x,b_,zu,zo,ro in A.get('kappe',[]):
+    bpy.ops.mesh.primitive_cube_add(size=1,location=(x-.02,0,(zu+zo)/2)); k_=bpy.context.object; k_.scale=(.04,b_,zo-zu); bpy.ops.object.transform_apply(location=False,rotation=False,scale=True); k_.data.materials.append(ST[ro]); q=k_.modifiers.new('b','BEVEL'); q.width=min(.006,(zo-zu)/3); q.segments=3
+# Wo ein Markenzeichen war, bleibt eine Mulde. Die Haube wird dort nach der Fläche rundherum geglättet.
 if A.get('deckel'):
-    dx,dr=A['deckel']; dg=bpy.context.evaluated_depsgraph_get(); f=[sc.ray_cast(dg,V((dx+u*dr*1.6,v*dr*1.6,H+1)),V((0,0,-1)))[1:3] for u,v in ((1,0),(-1,0),(0,1),(0,-1))]; o_=sum((q[0] for q in f),V())/4; n_=sum((q[1] for q in f),V()).normalized()
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=24,location=o_); k_=bpy.context.object; k_.scale=(dr*1.15,dr*1.6,.004); k_.rotation_euler=n_.to_track_quat('Z','Y').to_euler(); k_.data.materials.append(lack); [setattr(q,'use_smooth',True) for q in k_.data.polygons]
+    dx,dr=A['deckel']; dg=bpy.context.evaluated_depsgraph_get(); Q=[]
+    for r_ in (1.7,2.1,2.5):
+        for k in range(24):
+            t=sc.ray_cast(dg,V((dx+r_*dr*math.cos(k*math.pi/12),r_*dr*math.sin(k*math.pi/12),H+1)),V((0,0,-1)))
+            if t[0]: Q.append(t[1])
+    Q=np.array(Q); F=lambda x,y:np.stack([np.ones_like(x),x,y,x*x,x*y,y*y],-1); q0=Q[:,2]; gut=np.ones(len(Q),bool)
+    for _ in range(4): kf=np.linalg.lstsq(F(Q[gut,0]-dx,Q[gut,1]),q0[gut],rcond=None)[0]; gut=np.abs(F(Q[:,0]-dx,Q[:,1])@kf-q0)<.006
+    for o in ob:
+        me=o.data; W=o.matrix_world; Wi=W.inverted(); nah=set()
+        for v in me.vertices:
+            p=W@v.co; e=math.hypot(p.x-dx,p.y)/dr
+            if e<1.7:
+                z=float(F(np.array(p.x-dx),np.array(p.y))@kf)
+                if abs(p.z-z)<.05: p.z+=(z-p.z)*min(1,max(0,(1.7-e)/.3)); v.co=Wi@p; nah.add(v.index)
+        if nah:
+            n=[V((0,0,0)) if me.loops[k].vertex_index in nah else c.vector.copy() for k,c in enumerate(me.corner_normals)]; me.normals_split_custom_set(n); me.update(); print('GEGLAETTET',o.name,len(nah))
+    # Darunter kann ein Loch sein: eine Scheibe auf derselben Fläche schließt es bündig
+    v=[(dx,0,float(kf[0])+.0004)]; f=[]
+    for i in range(1,9):
+        for k in range(48): x_,y_=1.35*dr*i/8*math.cos(k*math.pi/24),1.35*dr*i/8*math.sin(k*math.pi/24); v.append((dx+x_,y_,float(F(np.array(x_),np.array(y_))@kf)+.0004*(1-i/8)))
+    for k in range(48): f.append((0,1+k,1+(k+1)%48)); f+=[(1+48*i+k,49+48*i+k,49+48*i+(k+1)%48,1+48*i+(k+1)%48) for i in range(7)]
+    me=bpy.data.meshes.new('scheibe'); me.from_pydata(v,[],f); me.materials.append(lack); [setattr(q,'use_smooth',True) for q in me.polygons]; sc.collection.objects.link(bpy.data.objects.new('scheibe',me))
 # Dachschild: durchscheinende Haube, innen eine Lampe. 60 cm breit, damit die Schrift klein noch lesbar ist.
 def dachhoehe(x,y=0):
     dg=bpy.context.evaluated_depsgraph_get(); t=sc.ray_cast(dg,V((x,y,H+1)),V((0,0,-1))); return t[1].z
@@ -139,8 +166,8 @@ n2=N('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=42; n2.inputs['Deta
 mp=N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1/5.2,1/5.2,0); ln=N('ShaderNodeVectorMath'); ln.operation='LENGTH'; Lk(geo.outputs['Position'],mp.inputs[0]); Lk(mp.outputs[0],ln.inputs[0]); aus=N('ShaderNodeMapRange'); aus.interpolation_type='SMOOTHERSTEP'; aus.inputs[1].default_value=.30; aus.inputs[2].default_value=1.0; Lk(ln.outputs['Value'],aus.inputs[0]); tr=N('ShaderNodeBsdfTransparent'); mx=N('ShaderNodeMixShader'); Lk(aus.outputs[0],mx.inputs[0]); Lk(pb.outputs[0],mx.inputs[1]); Lk(tr.outputs[0],mx.inputs[2]); Lk(mx.outputs[0],nt.nodes['Material Output'].inputs[0]); boden.data.materials.append(st)
 # Himmel
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; nt=w.node_tree; N=nt.nodes.new; Lk=nt.links.new; bg=nt.nodes['Background']; tc=N('ShaderNodeTexCoord'); mp=N('ShaderNodeMapping'); mp.inputs['Rotation'].default_value[2]=math.radians(A.get('himmel',0)); env=N('ShaderNodeTexEnvironment'); env.image=bpy.data.images.load(f'{ordner}/himmel.hdr'); Lk(tc.outputs['Generated'],mp.inputs[0]); Lk(mp.outputs[0],env.inputs[0])
-hell=N('ShaderNodeVectorMath'); hell.operation='MINIMUM'; hell.inputs[1].default_value=(5,4.6,4); Lk(env.outputs[0],hell.inputs[0])
-sep=N('ShaderNodeSeparateXYZ'); Lk(tc.outputs['Generated'],sep.inputs[0]); gelb=N('ShaderNodeValToRGB'); Lk(sep.outputs['Z'],gelb.inputs[0]); e=gelb.color_ramp; e.elements[0].position=0; e.elements[0].color=(.62,.34,.005,1); e.elements[1].position=1; e.elements[1].color=(1,.93,.80,1); q=e.elements.new(.12); q.color=(1,.60,.02,1); q=e.elements.new(.40); q.color=(1,.72,.22,1)
+hell=N('ShaderNodeVectorMath'); hell.operation='MINIMUM'; hell.inputs[1].default_value=(5,4.6,4); Lk(env.outputs[0],hell.inputs[0]); blass=N('ShaderNodeHueSaturation'); blass.inputs['Saturation'].default_value=.15; Lk(hell.outputs[0],blass.inputs['Color'])  # Straßenlampen dürfen in der Scheibe nicht gelb leuchten
+sep=N('ShaderNodeSeparateXYZ'); Lk(tc.outputs['Generated'],sep.inputs[0]); gelb=N('ShaderNodeValToRGB'); Lk(sep.outputs['Z'],gelb.inputs[0]); e=gelb.color_ramp; e.elements[0].position=0; e.elements[0].color=(.60,.44,.20,1); e.elements[1].position=1; e.elements[1].color=(1,.97,.92,1); q=e.elements.new(.10); q.color=(1,.70,.22,1); q=e.elements.new(.34); q.color=(1,.88,.68,1)
 def flaeche(nm,ort,gr,ziel_,farbe=(1,1,1)):
     l=bpy.data.lights.new(nm,'AREA'); l.shape='RECTANGLE'; l.size,l.size_y=gr; l.color=farbe; o=bpy.data.objects.new(nm,l); sc.collection.objects.link(o); o.location=ort; o.rotation_euler=(V(ziel_)-V(ort)).to_track_quat('-Z','Y').to_euler(); return l
 L={'oben':flaeche('oben',(.2,-.5,4.6),(6.4,1.3),(.2,0,0),(.78,.87,1)),'seite':flaeche('seite',(.4,-6.5,2.3),(8,.35),(.2,0,.75),(.80,.88,1)),'heck':flaeche('heck',(-6.5,2.6,2.2),(1.2,2.4),(-.5,0,.9),(1,.70,.42)),'bug':flaeche('bug',(7.5,-1.0,2.0),(2.6,.5),(1.5,0,.7),(.82,.9,1))}
@@ -158,16 +185,16 @@ for o in sc.objects:
     if o.name.startswith('warm'): o.visible_camera=False; o.visible_glossy=False
 def licht(art):
     for l,en in warm: l.energy=en if art=='schild' else 0
-    n=art=='abend'; g=art=='gelb'
+    n=art=='abend'; g=art in('gelb','maske')
     for l in list(nt.links):
         if l.to_node==bg and l.to_socket.name=='Color': nt.links.remove(l)
-    Lk((gelb.outputs[0] if g else hell.outputs[0]),bg.inputs[0]); bg.inputs[1].default_value=.42 if g else (.30 if n else 0)
+    Lk((gelb.outputs[0] if g else blass.outputs[0]),bg.inputs[0]); bg.inputs[1].default_value=.42 if g else (.30 if n else 0)
     for k,v in {'oben':70,'seite':85,'heck':70,'bug':26}.items(): L[k].energy=v*(1 if n else 4.2 if g else 0); 
     L['heck'].color=(1,.70,.42) if n else (1,.85,.5)
     for l in kegel: l.energy=520 if art=='front' else 0
     LEDB.inputs['Emission Strength'].default_value=55 if art=='front' else 0
     HB.inputs['Emission Strength'].default_value=3.4 if art=='schild' else (1.25 if g else 0)
-    boden.is_shadow_catcher=g
+    boden.is_shadow_catcher=g; boden.hide_render=art=='maske'
     boden.scale=(1,1,1)
 sc.render.engine='CYCLES'; C=sc.cycles; C.samples=proben; C.use_denoising=True; C.max_bounces=10; C.transparent_max_bounces=24; C.sample_clamp_indirect=6; C.caustics_reflective=False; C.caustics_refractive=False
 R.film_transparent=True; R.image_settings.file_format='OPEN_EXR'; R.image_settings.color_depth='16'; R.image_settings.color_mode='RGBA'; R.threads_mode='FIXED'; R.threads=int(os.environ.get('KERNE','4')); sc.view_settings.view_transform='Standard'
@@ -176,7 +203,7 @@ from bpy_extras.object_utils import world_to_camera_view as wk
 kn=kz.matrix_world; ecken=[wk(sc,co,kn@V((.5,y,z))) for y,z in ((.5,.5),(-.5,.5),(-.5,-.5),(.5,-.5))]; mi=wk(sc,co,V((sx,0,z0+bh/2)))
 json.dump({'tafel':[[round(p.x,5),round(1-p.y,5)] for p in ecken],'schild':[round(mi.x,5),round(1-mi.y,5)]},open(f'{ziel}/{form}.json','w'))
 for b in bilder:
-    art,la=b.split(':'); licht(art); me=la[0]=='m'; h=la[-1]=='1'; v=(.80 if h else .006) if not me else (.62 if h else .02)
+    art,la=b.split(':'); licht(art); C.samples=8 if art=='maske' else proben; me=la[0]=='m'; h=la[-1]=='1'; v=(.80 if h else .006) if not me else (.62 if h else .02)
     for I in [LB.inputs]+([LB2.inputs] if A.get('textur') else []): I['Base Color'].default_value=(v,v,v,1); I['Metallic'].default_value=.88 if me else 0; I['Roughness'].default_value=.33 if me else .5; I['Specular IOR Level'].default_value=.5 if me else .12
     R.filepath=f'{ziel}/{form}_{art}_{la}.exr'; import time; t=time.time(); bpy.ops.render.render(write_still=True); print('FERTIG',b,round(time.time()-t,1),flush=True)
     im=bpy.data.images.load(R.filepath); px=np.empty(im.size[0]*im.size[1]*4,np.float32); im.pixels.foreach_get(px); np.save(R.filepath[:-4]+'.npy',px.reshape(im.size[1],im.size[0],4)[::-1].astype(np.float16)); bpy.data.images.remove(im)

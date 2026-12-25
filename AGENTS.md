@@ -25,6 +25,7 @@ taksi ist eine Bestellseite für Taxiunternehmen. Plan, Entscheidungen und Phase
 - Kollegen sehen von frei gewählten Orten nur die Straße (`grob`), nie die Hausnummer.
 - **Antippen einer Zeile bestellt nie.** Verbindlich ist nur „Zahlungspflichtig bestellen für …“.
 - „Wieder frei“ (`wiederFreiUm`) hängt nicht vom Abholort ab, sonst ließe sich der Fahrer damit einkreisen.
+- Tag und Uhrzeit wählt man in eigenen Listen (`Zeitwahl`). Das Zeitfeld des Browsers zeigt je nach Gerät „09:00 AM“.
 - **Texte sagen direkt, was Sache ist.** Keine Gegensatz-Slogans („Kein X. Ein Y.“, „nicht X, sondern Y“, „X ist für alle. Y gehört dir.“), keine Merksätze, keine
   gestückelten Kurzsätze für den Effekt. Eine Überschrift nennt, was darunter kommt. Gilt auch für README und `docs/`.
 - Bezeichner und Texte auf Deutsch, keine Semikolons, einfache Anführungszeichen.

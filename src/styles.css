@@ -30,7 +30,8 @@ button:disabled { cursor: not-allowed; }
 button, select, a { touch-action: manipulation; }
 a { color: inherit; text-underline-offset: .2em; }
 small { font-size: .9rem; font-weight: 400; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+/* Innen dunkel, außen weiß: Der Rahmen ist auf Gelb, Weiß, Nachtblau und jeder Unternehmensfarbe zu sehen. */
+:focus-visible { outline: 3px solid var(--tinte); outline-offset: 0; box-shadow: 0 0 0 6px #fff; }
 .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .laedt { padding: 2rem; color: #fff; }
 .marke { display: block; flex: none; width: 5rem; height: auto; fill: currentColor; }
@@ -46,7 +47,7 @@ small { font-size: .9rem; font-weight: 400; }
 .spur { transform: scale(var(--nah)); transform-origin: 42% 50%; transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
 .rollt .autobild { animation: rollt .5s .12s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes rollt { from { opacity: 0; transform: translate(-24px, -8px); } }
-.betrag, .minuten b, time, .fixpreis b, .kurz b, .rechner li b, .firma button, input[type='tel'], input[type='time'], input[type='datetime-local'] { font-family: var(--gross); font-variant-numeric: tabular-nums; }
+.betrag, .minuten b, time, .fixpreis b, .kurz b, .rechner li b, .firma button, input[type='tel'], input[type='time'], .zeitwahl select { font-family: var(--gross); font-variant-numeric: tabular-nums; }
 
 /* Das große Wort */
 .gross { font: 850 min(var(--passt, 24cqi), 11rem) / .86 var(--gross); font-stretch: var(--breite); letter-spacing: -.035em; white-space: nowrap; margin-left: var(--rueck, -.04em); }
@@ -101,6 +102,8 @@ small { font-size: .9rem; font-weight: 400; }
 .feld span { font-weight: 600; }
 .feld input, .feld select, .ortwahl input { width: 100%; min-height: 52px; padding: .3rem .8rem; border: 2px solid var(--tinte); background: #fff; color: var(--tinte); font-size: 1.05rem; }
 .feld input::placeholder, .ortwahl input::placeholder { color: #5c666d; opacity: 1; }
+.zeitwahl { display: grid; grid-template-columns: 1.3fr 1fr; gap: .4rem .8rem; }
+.zeitwahl legend { padding: 0; margin-bottom: .4rem; font-weight: 700; }
 .felder { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 @container (max-width: 17rem) { .felder { grid-template-columns: 1fr; } }
 
@@ -164,11 +167,16 @@ small { font-size: .9rem; font-weight: 400; }
 .zusage.offen > .strasse { margin: 0 calc(3px - 1.25rem) calc(3px - 1.25rem); }
 .gemeint b { display: block; font: 750 1.2rem/1.2 var(--gross); }
 .wagen > .gemeint { flex: 1 1 7rem; }
-.waechst { animation: waechst .52s .7s cubic-bezier(.2, .8, .2, 1) both; transform-origin: 80% -30%; }
+.waechst { animation: waechst .5s .15s cubic-bezier(.2, .8, .2, 1) both; transform-origin: 80% -30%; }
 @keyframes waechst { from { opacity: 0; transform: scale(.3); } }
 .winken { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 1.2rem; border: 0; background: var(--licht); color: var(--tinte); --linie: var(--tinte); }
 .winken[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; }
-.winken .kennzeichen { max-width: calc((100dvh - 11rem) * 4.33); }
+.quer { --lang: min(100vw - 2.4rem, (100dvh - 11rem) * 4.33); position: relative; width: var(--lang); height: calc(var(--lang) / 4.33); }
+/* Hochkant liegt die Tafel längs, so wird sie auf dem Handy am größten. */
+@media (orientation: portrait) {
+  .quer { --lang: min(100dvh - 12.5rem, (100vw - 2.4rem) * 4.33); width: calc(var(--lang) / 4.33); height: var(--lang); }
+  .winken .quer .kennzeichen { position: absolute; left: 50%; top: 50%; width: var(--lang); max-width: none; transform: translate(-50%, -50%) rotate(90deg); }
+}
 .winken p { font: 750 1.2rem/1.25 var(--gross); text-align: center; }
 .wagen { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; }
 .kennzeichen { display: block; flex: none; width: 9.4rem; height: auto; }
@@ -228,7 +236,7 @@ small { font-size: .9rem; font-weight: 400; }
 .tempo { display: flex; align-items: center; gap: .5rem; font-size: .95rem; }
 .tempo select { min-height: 44px; padding: 0 .3rem; border: 2px solid var(--linie); background: #fff; }
 .flaechen { flex: 1; min-height: 0; display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; }
-.leiste .schalter, .heim { flex: none; }
+.leiste .schalter, .heim, .tempo { flex: none; }
 .heim { display: grid; place-items: center; min-width: 44px; min-height: 44px; font-size: 1.5rem; text-decoration: none; }
 .leiste .schalter { display: flex; border: 2px solid var(--tinte); }
 .leiste .schalter button { position: relative; min-height: 40px; padding: 0 .7rem; border: 0; background: none; font-weight: 700; font-size: .95rem; }
@@ -267,7 +275,7 @@ small { font-size: .9rem; font-weight: 400; }
 .wort .gross { font-size: min(var(--passt, 30cqi), 50svh, 44rem); line-height: .78; padding-block: .04em; }
 /* Das Auto steht unter der Schrift, sie bleibt lesbar. Vom Dachschild aus wird die Seite gelb, hinter allem anderen. */
 .parkplatz { z-index: -1; align-self: center; margin: -1rem calc(-.75 * var(--rand)) 0; }
-.parkplatz .strahl { position: absolute; left: var(--x); top: var(--y); width: 300vmax; height: 300vmax; margin: -150vmax; border-radius: 50%; background: radial-gradient(closest-side, #fff0b8, var(--licht) 14%, var(--licht) 40%, #e0a200); transform: scale(0); transition: transform .3s cubic-bezier(.4, 0, .8, .4); }
+.parkplatz .strahl { position: absolute; left: var(--x); top: var(--y); width: 300vmax; height: 300vmax; margin: -150vmax; background: radial-gradient(closest-side, #fff6d2, var(--licht) 14%, var(--licht) 40%, #e0a200 88%, transparent); transform: scale(0); transition: transform .3s cubic-bezier(.4, 0, .8, .4); }
 .buehne[data-licht='an'] .strahl { transform: scale(1); transition: transform .8s cubic-bezier(.3, .3, .3, 1); }
 .unten { display: grid; gap: .7rem; align-content: end; font-size: 1.1rem; }
 .unten h1 { font: 800 clamp(1.8rem, 3.4vw, 3rem)/1.03 var(--gross); letter-spacing: -.025em; text-wrap: balance; }
@@ -356,5 +364,13 @@ small { font-size: .9rem; font-weight: 400; }
   .ablauf li > h3, .ablauf li > p { padding-inline: var(--rand); }
   .feldbild { min-height: 15rem; padding: 1.4rem var(--rand); }
 }
-@media (max-width: 420px) { .leiste { flex-wrap: wrap; gap: .35rem; padding-inline: .5rem; } .leiste .knopf { padding-inline: .4rem; } .leiste .schalter button { padding-inline: .5rem; } }
+@media (max-width: 420px) { .leiste { gap: .3rem; padding-inline: .4rem; } .leiste .knopf, .leiste .schalter button, .leiste select { padding-inline: .35rem; font-size: .88rem; } }
+@media (max-width: 345px) { .heim { min-width: 1.6rem; } .leiste .knopf, .leiste .schalter button, .leiste select { font-size: .8rem; padding-inline: .28rem; } }
+@media (max-height: 44rem) and (max-width: 899px) {
+  .schild .gross { font-size: min(var(--passt, 24cqi), 14svh); }
+  .parkplatz { width: 78%; margin: -1.9rem auto 0; }
+  .buehne .unten { gap: .55rem; }
+  .buehne .unten h1 { font-size: 1.6rem; }
+  .buehne .unten .tun { margin-top: 0; gap: .55rem; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

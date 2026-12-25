@@ -15,7 +15,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 f = instantiateVariableFont(TTFont(sys.argv[1]), {'wdth': 112, 'wght': 850}); f.flavor = None; f.save(sys.argv[2])
 PY
 modelle=("$@"); [ $# -gt 0 ] || mapfile -t modelle < <("$py" -c "import json,sys; print(*json.load(open(sys.argv[1])), sep='\n')" "$hier/modelle.json")
-bilder=(); for licht in abend front schild gelb; do for lack in 0 1 m0 m1; do bilder+=("$licht:$lack"); done; done
+bilder=(maske:0); for licht in abend front schild gelb; do for lack in 0 1 m0 m1; do bilder+=("$licht:$lack"); done; done
 export MODELLE="$arbeit" KERNE=2
 printf '%s\n' "${modelle[@]}" | xargs -P 2 -I{} "$py" "$hier/studio.py" {} 1120 30 "$arbeit/roh" "${bilder[@]}"
 "$py" "$hier/misch.py" "$arbeit/roh" "$wurzel/src/autos" "$@"

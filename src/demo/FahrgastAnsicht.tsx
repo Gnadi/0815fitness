@@ -12,14 +12,14 @@ import { AUTOFARBEN, beschreibe, type Autolicht } from '../shared/auto'
 import { istOffen, zeigtStandort, type Aktion, type Fahrt } from '../shared/fahrt'
 import { euro } from '../shared/tarif'
 import { abholungFuer, aufFuenf, grobeWartezeit, wartezeitText } from '../shared/verteilung'
-import { alsEingabe, ausEingabe, MINUTE, uhrzeit, wandzeit, wann } from '../shared/zeit'
+import { alsEingabe, ausEingabe, MINUTE, naechsteTage, uhrzeit, VIERTELSTUNDEN, wandzeit, wann } from '../shared/zeit'
 import { BETRIEB } from './betrieb'
 import { useOben, useTitel, useWach } from './blatt'
 import { KartenFenster } from './KartenFenster'
 import { BEKANNTE, ort, route } from './karte-daten'
 import { tue } from './speicher'
 import { useStrecken } from './strecken'
-import { bestelle, fahrerVon, fahrtVon, handle, istFrei, lage, preisFuer, restweg, rollt, wartezeit, wiederFreiUm, type Welt } from './welt'
+import { bestelle, fahrerVon, fahrtVon, gleichDa, handle, istFrei, lage, preisFuer, restweg, rollt, wartezeit, wiederFreiUm, type Welt } from './welt'
 
 type Melde = (text: string) => void
 type Wann = 'jetzt' | 'dort' | 'ab'
@@ -109,10 +109,7 @@ export function FahrgastAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
               ))}
             </fieldset>
             {modus !== 'jetzt' && (
-              <label className="feld"><span>{modus === 'dort' ? 'Wann musst du dort sein?' : 'Wann sollen wir dich abholen?'}</span>
-                <input type="datetime-local" required value={alsEingabe(zeit)} min={alsEingabe(w.uhr)}
-                  onChange={(e) => { const t = ausEingabe(e.target.value); if (t !== null) setZeit(t) }} />
-              </label>
+              <Zeitwahl frage={modus === 'dort' ? 'Wann musst du dort sein?' : 'Wann sollen wir dich abholen?'} zeit={zeit} uhr={w.uhr} setze={setZeit} />
             )}
             <OrtWahl key="hin" art="ziel" titel="Wohin?" ohne={startId} mitte={startId} wahl={setZielId}>
               <Tafel zeilen={zeilen(w, startId, personen, freie > 0, abholungNach, modus)} wahl={setZielId} />
@@ -135,6 +132,21 @@ export function FahrgastAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
         </div>
       </div>
     </section>
+  )
+}
+
+/** Tag und Uhrzeit zum Auswählen. Vergangene Zeiten stehen nicht zur Wahl. */
+function Zeitwahl({ frage, zeit, uhr, setze }: { frage: string; zeit: number; uhr: number; setze: (t: number) => void }) {
+  const [tag, um] = alsEingabe(zeit).split('T')
+  const frei = (t: string) => VIERTELSTUNDEN.filter((v) => `${t}T${v}` >= alsEingabe(uhr))
+  const zeiten = [...new Set([...frei(tag), um])].sort()
+  const nimm = (t: string, v: string) => { const neu = ausEingabe(`${t}T${frei(t).includes(v) ? v : frei(t)[0]}`); if (neu !== null) setze(neu) }
+  return (
+    <fieldset className="zeitwahl">
+      <legend>{frage}</legend>
+      <label className="feld"><span>Tag</span><select value={tag} onChange={(e) => nimm(e.target.value, um)}>{naechsteTage(uhr, 14).filter((t) => frei(t.wert).length).map((t) => <option key={t.wert} value={t.wert}>{t.name}</option>)}</select></label>
+      <label className="feld"><span>Uhrzeit</span><select value={um} onChange={(e) => nimm(tag, e.target.value)}>{zeiten.map((v) => <option key={v}>{v}</option>)}</select></label>
+    </fieldset>
   )
 }
 
@@ -243,10 +255,10 @@ function Winken({ text, wer }: { text: string; wer: string }) {
   const fenster = useRef<HTMLDialogElement>(null)
   return (
     <>
-      <button type="button" className="knopf haupt" onClick={() => fenster.current?.showModal()}>Kennzeichen groß zeigen</button>
+      <button type="button" className="knopf haupt" onClick={() => fenster.current?.showModal()}>Für {wer} groß zeigen</button>
       <dialog className="winken" ref={fenster} aria-label={`Kennzeichen ${text}`}>
-        <Kennzeichen text={text} riesig />
-        <p>Halt das Handy Richtung Straße, damit {wer} dich sieht.</p>
+        <div className="quer"><Kennzeichen text={text} riesig /></div>
+        <p>Halt das Handy quer Richtung Straße, damit {wer} dich sieht.</p>
         <form method="dialog"><button className="knopf">Zurück</button></form>
       </dialog>
     </>
@@ -269,8 +281,8 @@ function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu:
   )
   const beschreibung = fahrer && <span className="gemeint"><b>{beschreibe(fahrer)}</b>{fahrer.auto}</span>
   const wagen = fahrer && <div className="wagen">{beschreibung}<Kennzeichen text={fahrer.kennzeichen} /></div>
-  const bald = f.status === 'unterwegs' && rest <= 2 && fahrer !== undefined && rollt(fahrer)
-  useTitel(f.status === 'da' ? `${wer} ist da` : f.status === 'unterwegs' && fahrer && rollt(fahrer) ? `${rest} min · ${wer} kommt` : undefined)
+  const bald = f.status === 'unterwegs' && fahrer !== undefined && gleichDa(fahrer)
+  useTitel(f.status === 'da' ? `${wer} ist da` : f.status === 'unterwegs' && fahrer ? (rollt(fahrer) ? `${rest} min · ${wer} kommt` : `${wer} ist gleich da`) : undefined)
   const wechsel = wechselSatz(w, f)
   const strecke = <p className="kurz">{ort(f.startId).name} → {ort(f.zielId).name}<b>{euro((f.vorschlag?.preis ?? f.preis).betrag)}</b></p>
   const storno = <button type="button" className="knopf" onClick={() => mache({ typ: 'stornieren' })}>Stornieren</button>
@@ -287,8 +299,8 @@ function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu:
           <Zusage fix={false}>
             <p>{alleFahren ? 'Alle sitzen gerade am Steuer und antworten beim nächsten Halt.' : `${f.wartetAuf.length === 1 ? 'Ein Fahrer sieht' : `${f.wartetAuf.length} Fahrer sehen`} deine Bestellung.`}</p>
             <h2>Sobald jemand zusagt, steht hier der Name.</h2>
-            <Strasse />
             {frist !== undefined && !alleFahren && <p className="frist">Antwort in spätestens {Math.ceil(frist / 1000)} Sekunden</p>}
+            <Strasse />
           </Zusage>
           {strecke}
           <button type="button" className="knopf" onClick={() => mache({ typ: 'zurueckziehen' })}>Zurückziehen</button>

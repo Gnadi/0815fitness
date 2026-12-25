@@ -8,12 +8,12 @@ import { Zusage } from './bausteine/Zusage'
 import { ort, route } from './demo/karte-daten'
 import { AUTOFARBEN, KLASSEN, MODELLE, modelleVon, type Autofarbe, type Klasse, type Wagen } from './shared/auto'
 import { abholungFuer, aufViertel } from './shared/verteilung'
-import { alsEingabe, ausEingabe, MINUTE, uhrzeit, wandzeit } from './shared/zeit'
+import { alsEingabe, ausEingabe, MINUTE, uhrzeit, VIERTELSTUNDEN, wandzeit } from './shared/zeit'
 
 const QUELLTEXT = 'https://github.com/Gnadi/0815fitness'
 const LACKE: [string, string][] = [['#1f3b57', 'Nachtblau'], ['#17493a', 'Tannengrün'], ['#6b1f2a', 'Weinrot'], ['#4a2a55', 'Aubergine'], ['#33383d', 'Graphit']]
 /** 05:00 bis 23:45 in Viertelstunden. */
-const UHRZEITEN = Array.from({ length: 76 }, (_, i) => `${String(5 + Math.floor(i / 4)).padStart(2, '0')}:${String((i % 4) * 15).padStart(2, '0')}`)
+const UHRZEITEN = VIERTELSTUNDEN.slice(20)
 const TERMINE = [['klinikum', 'Kepler Uniklinikum'], ['pluscity', 'PlusCity'], ['flughafen', 'Flughafen Linz']] as const
 
 /** Erst geht das Dachschild an (1), dann breitet sich von dort das Gelb aus (2). Beim Öffnen steht das Auto kurz im Dunkeln. */
@@ -23,7 +23,7 @@ function useAufgehen(an: boolean) {
   useEffect(() => {
     const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const uhren = !an ? [setTimeout(() => setStufe(0), 0)]
-      : [setTimeout(() => setStufe((s) => (s ? s : 1)), ruhig || offen ? 0 : 500), setTimeout(() => { setStufe(2); setOffen(true) }, ruhig ? 0 : offen ? 260 : 760)]
+      : [setTimeout(() => setStufe((s) => (s ? s : 1)), ruhig || offen ? 0 : 450), setTimeout(() => { setStufe(2); setOffen(true) }, ruhig ? 0 : offen ? 500 : 1500)]
     return () => uhren.forEach(clearTimeout)
   }, [an, offen])
   return stufe
@@ -108,7 +108,6 @@ function Rechner() {
         <h2 id="rechner">Wann muss das Taxi da sein?</h2>
         <p>Fahrgäste können angeben, wann sie am Ziel sein müssen. taksi rechnet Fahrzeit und zehn Minuten Reserve zurück und schlägt eine Abholzeit vor.</p>
         <label className="feld"><span>Ich muss dort sein um</span>
-          {/* Das Zeitfeld des Browsers zeigt je nach Gerät „09:00 AM“. Hier steht die Uhrzeit überall gleich. */}
           <select value={alsEingabe(termin).slice(11)} onChange={(e) => { const t = ausEingabe(`${alsEingabe(termin).slice(0, 10)}T${e.target.value}`); if (t !== null) setTermin(t) }}>
             {UHRZEITEN.map((t) => <option key={t}>{t}</option>)}
           </select>

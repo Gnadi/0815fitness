@@ -65,6 +65,8 @@ export function lage(f: Fahrer): Lage {
 }
 
 export const restweg = (f: Fahrer) => (f.weg ? f.weg.dauer - f.weg.vergangen : 0)
+/** Ab jetzt soll der Fahrgast zum Abholort gehen, auch wenn das Auto schon steht und noch niemand „Bin da“ gedrückt hat. */
+export const gleichDa = (f: Fahrer) => restweg(f) <= 2 * MINUTE
 /** Wo das Auto steht, sobald es wieder steht. */
 const naechsterHalt = (f: Fahrer) => f.weg?.nach ?? f.ortId
 

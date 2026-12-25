@@ -12,7 +12,11 @@ taksi ist eine Bestellseite für Taxiunternehmen. Plan, Entscheidungen und Phase
 - **Gelb ist Licht und nie Dekoration:** „jemand ist frei“, „dein Auto ist da“, beim Fahrer „neue Fahrt“. Knöpfe sind nie gelb.
 - **Die weiße Karte (`Zusage`) gibt es erst, wenn ein Mensch zugesagt hat.** Vorher steht dort ein leerer, gestrichelter Rahmen.
 - **Das Logo (`Marke`) nimmt die Schriftfarbe an und ist nie gelb.** Gelb ist nur das Dachschild am Automodell, und das leuchtet nur, wenn es das echte auch täte (frei oder da).
-- Automodelle zeigen Form und Farbe, keine Herstellerlogos. Neue Formen oder Farben: `src/shared/auto.ts` und `scripts/autos/` gemeinsam ändern, dann `scripts/autos/alle.sh`.
+- **Das Licht am Auto zeigt den Zustand:** geparkt (`aus`), Anfahrt mit Scheinwerfern (`front`), da mit Dachschild (`an`). `tag` ist für gelben Hintergrund. Auf Weiß steht
+  das Auto immer in einer `Strasse`, sonst sieht man das gelbe Licht kaum. Bewegt werden nur `transform`, `opacity` und `clip-path`.
+- Schreib Fahrgästen nie, sie sollen nach dem leuchtenden Schild schauen: Kurz vor der Ankunft darf es an sein, muss aber nicht. Sicher ist nur das Kennzeichen.
+- Automodelle zeigen Klasse und Farbe, keine Herstellerlogos. Neue Modelle oder Farben: `src/shared/auto.ts` und `scripts/autos/modelle.json` gemeinsam ändern, dann
+  `scripts/autos/alle.sh`. Nur 3D-Modelle nehmen, deren Lizenz und Urheber klar sind, und in `docs/QUELLEN.md` eintragen. Modelle aus Spielen sind tabu.
 - Kennzeichen immer mit `Kennzeichen` (`src/bausteine/Kennzeichen.tsx`) zeigen. Es zeichnet die österreichische Tafel, bisher nur mit dem Wappen von Oberösterreich.
 - Nach jeder Änderung an der Startseite bei 320, 360 und 430 px Breite nachsehen, ob Text abgeschnitten ist.
 - **Fahrgäste sehen zuerst Zustand und Uhrzeit.** Die Karte öffnet sich nur auf Wunsch und wird erst dann geladen.

@@ -1,21 +1,39 @@
-"""Mischt aus schwarz und hell gerendertem Lack jede Farbe: Licht addiert sich, also genügt eine Gerade je Bildpunkt."""
+"""Mischt aus den Renderings jede Farbe und jeden Lichtzustand. Licht addiert sich, also genügt je Licht ein Bild."""
 import sys, numpy as np
 from PIL import Image
-def lin(h): c=np.array([int(h[i:i+2],16) for i in (1,3,5)])/255; return np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
-def bild(name,farbe,schild,e=.78):
-    a,b=(np.load(f'r_{name}_{q}{schild}.npy').astype(np.float64) for q in '01')
-    t=(lin(farbe)-.02)/.78; al=a[...,3:4]; x=np.maximum(a[...,:3]+(b[...,:3]-a[...,:3])*t,0)
-    x=x/np.maximum(al,1e-4)*e; x=np.where(x>.6,.6+.4*(1-np.exp(-(x-.6)/.4)),x)
-    s=np.where(x<=.0031308,12.92*x,1.055*np.maximum(x,1e-9)**(1/2.4)-.055)
-    s=s.clip(0,1); s=s+.4*(s*s*(3-2*s)-s)
-    h,w=al.shape[:2]; X,Y=np.meshgrid(np.linspace(0,1,w),np.linspace(0,1,h)); r=np.minimum(np.minimum(X,1-X)/.07,np.minimum(Y,1-Y)/.08).clip(0,1); r=r*r*(3-2*r)
-    al=((al-.07)/.93).clip(0,1)  # Den kaum sichtbaren Rest des Schattens weglassen, sonst sieht man seinen Rand.
-    return Image.fromarray((np.dstack([s,al*r[...,None]]).clip(0,1)*255+.5).astype(np.uint8),'RGBA')
+from scipy.ndimage import binary_closing, binary_erosion, gaussian_filter as gf
+METALL={'silber':(.60,.62,.64),'grau':(.115,.122,.130),'blau':(.012,.070,.27),'rot':(.36,.008,.012),'gruen':(.014,.10,.05)}
+UNI={'schwarz':(.006,.006,.0065),'weiss':(.84,.84,.82),'beige':(.80,.61,.37)}
+def lade(t,f,l,k): return np.load(f'{t}/{f}_{l}_{k}.npy').astype(np.float32)
+def paar(t,f,l,farbe):
+    m=farbe in METALL; a,b=(lade(t,f,l,('m' if m else '')+q) for q in '01'); u,o=(.02,.62) if m else (.006,.80)
+    z=((np.array((METALL if m else UNI)[farbe])-u)/(o-u)).astype(np.float32); x=a.copy(); x[...,:3]=np.maximum(a[...,:3]+(b[...,:3]-a[...,:3])*z,0); return x
+def ton(x,k=.62):  # weiche Schulter, damit Lichter nicht ausreißen
+    x=np.where(x>k,k+(1-k)*(1-np.exp(-(x-k)/(1-k)*.8)),x); return np.where(x<=.0031308,12.92*x,1.055*np.maximum(x,1e-9)**(1/2.4)-.055).clip(0,1)
+def schein(x,w):  # Überstrahlung nur aus dem wirklich Hellen
+    h=np.maximum(x-.85,0).clip(0,6); s=w/1320; return sum(gf(h,(r*s,r*s,0))*g for r,g in ((4,.12),(18,.16),(75,.34)))
+def maske(x):  # Dunkle Schrift am Schild bleibt dunkel: Was ganz von Hellem umgeben ist, bekommt keinen Schein
+    l=x.max(-1); r=max(2,round(7*x.shape[1]/1120)); y,z=np.ogrid[-r:r+1,-r:r+1]; q=np.pad(l>.9,r+2); voll=binary_erosion(binary_closing(q,y*y+z*z<=r*r))[r+2:-r-2,r+2:-r-2]
+    return gf((voll*(1-l.clip(0,.25)*4)).clip(0,1).astype(np.float32),.6)[...,None]
+def bild(t,f,farbe,art,bel=1.0):
+    if art=='gelb': x=paar(t,f,'gelb',farbe)
+    else:
+        x=paar(t,f,'abend',farbe)
+        if art in('front','an'): x[...,:3]+=paar(t,f,'front',farbe)[...,:3]
+        if art=='an': x[...,:3]=x[...,:3]*.82+paar(t,f,'schild',farbe)[...,:3]
+    al=x[...,3:4].clip(0,1); rgb=x[...,:3]*bel; w=al.shape[1]
+    if art in('front','an'):
+        g=schein(rgb,w)*(1-.8*maske(rgb)); rgb=rgb+g; al=np.maximum(al,1-(1-al)*(1-ton(g).max(-1,keepdims=True)))
+    s=ton(rgb/np.maximum(al,1e-3)); h=al.shape[0]
+    X,Y=np.meshgrid(np.linspace(0,1,w),np.linspace(0,1,h)); g=lambda q:(q.clip(0,1)**2*(3-2*q.clip(0,1))); r=(g(np.minimum(X,1-X)/.13)*g((1-Y)/.22)*g(Y/.05))[...,None]
+    return Image.fromarray((np.dstack([s,al*r]).clip(0,1)*255+.5).astype(np.uint8),'RGBA')
 
-# Dieselben Namen wie in src/shared/auto.ts. Weiß und Silber sind hier dunkler, das Studiolicht hellt sie auf.
-FARBEN={'weiss':'#dcdddb','silber':'#9ba1a7','grau':'#5b6167','schwarz':'#0c0d0f','beige':'#dccfa6','blau':'#1d4e8f','rot':'#a3161c','gruen':'#1f5a41'}
-if __name__=='__main__':
-    ziel=sys.argv[1]
-    for form in ('limousine','kombi','van','suv'):
-        for name,hexfarbe in FARBEN.items():
-            for schild,licht in (('a','an'),('n','aus')): bild(form,hexfarbe,schild).save(f'{ziel}/{form}-{name}-{licht}.webp',quality=80,alpha_quality=80,method=6)
+if __name__=='__main__':  # python misch.py <Renderings> <Ziel> [Modell …]
+    import json, os
+    from concurrent.futures import ProcessPoolExecutor
+    t,ziel=sys.argv[1:3]; hier=os.path.dirname(os.path.abspath(__file__)); alle=list(json.load(open(f'{hier}/modelle.json')))
+    LICHT={'aus':'abend','front':'front','an':'an','tag':'gelb'}
+    def eins(a):
+        f,farbe,l=a; bild(t,f,farbe,LICHT[l]).save(f'{ziel}/{f}-{farbe}-{l}.avif',quality=52,speed=3)
+    with ProcessPoolExecutor(3) as p: list(p.map(eins,[(f,c,l) for f in sys.argv[3:] or alle for c in (*UNI,*METALL) for l in LICHT]))
+    if len(sys.argv)<4: json.dump({f:json.load(open(f'{t}/{f}.json')) for f in alle},open(f'{ziel}/lage.json','w'),indent=2)

@@ -1,5 +1,5 @@
-import { useMemo, useState, type ReactNode } from 'react'
-import { AutoBild } from '../bausteine/AutoBild'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { AutoBild, schildLage, Strasse } from '../bausteine/AutoBild'
 import { autoVon, lackStil, useAuftritt } from '../bausteine/auftritt'
 import { Gross } from '../bausteine/Gross'
 import type { Nadel } from '../bausteine/Karte'
@@ -8,13 +8,13 @@ import { Marke } from '../bausteine/Marke'
 import { OrtWahl } from '../bausteine/OrtWahl'
 import { Tafel, type Zeile } from '../bausteine/Tafel'
 import { Zusage } from '../bausteine/Zusage'
-import { AUTOFARBEN } from '../shared/auto'
+import { AUTOFARBEN, beschreibe, type Autolicht } from '../shared/auto'
 import { istOffen, zeigtStandort, type Aktion, type Fahrt } from '../shared/fahrt'
 import { euro } from '../shared/tarif'
 import { abholungFuer, aufFuenf, grobeWartezeit, wartezeitText } from '../shared/verteilung'
 import { alsEingabe, ausEingabe, MINUTE, uhrzeit, wandzeit, wann } from '../shared/zeit'
 import { BETRIEB } from './betrieb'
-import { useOben, useWach } from './blatt'
+import { useOben, useTitel, useWach } from './blatt'
 import { KartenFenster } from './KartenFenster'
 import { BEKANNTE, ort, route } from './karte-daten'
 import { tue } from './speicher'
@@ -53,6 +53,25 @@ export function FahrgastAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
   const licht = !fahrt ? (freie > 0 ? 1 : 0)
     : fahrt.status === 'unterwegs' ? 0.08 + anfahrt * 0.72
       : fahrt.status === 'da' || fahrt.status === 'fertig' ? 1 : 0
+
+  // Ist das Auto da, breitet sich das Gelb vom Dachschild über den ganzen Bildschirm aus, und das Handy vibriert einmal.
+  const strahl = useRef<HTMLDivElement>(null)
+  const vorher = useRef(fahrt?.status)
+  const da = fahrt?.status === 'da'
+  const daModell = fahrer && autoVon(auftritt, fahrer).modell
+  useEffect(() => {
+    if (da && vorher.current === 'unterwegs') navigator.vibrate?.([200, 100, 200])
+    vorher.current = fahrt?.status
+  }, [da, fahrt?.status])
+  useEffect(() => {
+    const el = strahl.current
+    const strasse = el?.parentElement?.querySelector('.strasse')?.getBoundingClientRect()
+    if (!el || !strasse || !daModell) return
+    const flaeche = el.getBoundingClientRect()
+    const [x, y] = schildLage(daModell)
+    el.style.setProperty('--x', `${strasse.left - flaeche.left + strasse.width * x}px`)
+    el.style.setProperty('--y', `${strasse.top - flaeche.top + strasse.height * y}px`)
+  }, [da, daModell])
 
   const waehleZeit = (m: Wann) => {
     setModus(m)
@@ -107,7 +126,8 @@ export function FahrgastAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
 
   return (
     <section className="schild" data-licht={licht === 1 ? 'an' : 'aus'} data-nacht={istNacht(w.uhr) && fahrt?.status !== 'da' ? '' : undefined} style={lackStil(auftritt.lack)} aria-label="Ansicht für Fahrgäste">
-      <div className="licht" style={{ transform: `translateY(${((1 - licht) * 100).toFixed(2)}%)` }} />
+      <div className="licht" style={{ transform: `translateY(${((1 - licht) * 100).toFixed(2)}%)`, transitionDelay: da ? '1s' : undefined }} />
+      {da && <div className="strahl" ref={strahl} />}
       <div className="lauf" ref={ref} tabIndex={-1}>
         <div className="spalte">
           <header className="firma"><Marke /><b>{auftritt.name}</b><button type="button" onClick={() => melde('In der Demo wird nicht wirklich angerufen.')}><span className="nur-vorlesen">Anrufen: </span>{BETRIEB.telefon}</button></header>
@@ -215,6 +235,24 @@ function wechselSatz(w: Welt, f: Fahrt): string | undefined {
   return `Jetzt kommt ${fahrerVon(w, f.fahrerId)?.name} statt ${fahrerVon(w, vorher?.wer)?.name}. Der Preis bleibt.`
 }
 
+/** Mit jeder Minute steht das Auto ein Stück näher. */
+const naehe = (rest: number) => Math.max(0.62, 1 - (rest - 1) * 0.055)
+
+/** Das Kennzeichen so groß wie das Handy, damit man einander im Dunkeln oder in der Menge findet. */
+function Winken({ text, wer }: { text: string; wer: string }) {
+  const fenster = useRef<HTMLDialogElement>(null)
+  return (
+    <>
+      <button type="button" className="knopf haupt" onClick={() => fenster.current?.showModal()}>Kennzeichen groß zeigen</button>
+      <dialog className="winken" ref={fenster} aria-label={`Kennzeichen ${text}`}>
+        <Kennzeichen text={text} riesig />
+        <p>Halt das Handy Richtung Straße, damit {wer} dich sieht.</p>
+        <form method="dialog"><button className="knopf">Zurück</button></form>
+      </dialog>
+    </>
+  )
+}
+
 function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu: (von?: string, nach?: string) => void }) {
   const auftritt = useAuftritt()
   const gefunden = fahrerVon(w, f.fahrerId)
@@ -222,10 +260,17 @@ function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu:
   const wer = fahrer?.name ?? ''
   const mache = (a: Aktion) => { if (!tue((x) => handle(x, f.id, a))) melde('Das geht gerade nicht mehr.') }
   const rest = fahrer ? Math.max(1, Math.ceil(restweg(fahrer) / MINUTE)) : 0
-  // Das Schild am Modell leuchtet wie das echte erst, wenn der Wagen dasteht.
-  const modell = fahrer && <AutoBild key="modell" wagen={fahrer} an={f.status === 'da'} />
-  const beschreibung = fahrer && `${fahrer.auto}, ${AUTOFARBEN[fahrer.farbe].name}`
-  const wagen = fahrer && <div className="wagen">{modell}<span>{beschreibung}</span><Kennzeichen text={fahrer.kennzeichen} /></div>
+  // Wie beim echten Wagen: Vorbestellt steht er geparkt, zur Anfahrt gehen die Scheinwerfer an, das Dachschild erst bei dir.
+  const licht: Autolicht = f.status === 'geplant' ? 'aus' : f.status === 'da' ? 'an' : 'front'
+  const modell = fahrer && (
+    <Strasse key="modell" rollt nah={f.status === 'unterwegs' ? naehe(rest) : 1}>
+      <AutoBild wagen={fahrer} licht={licht} stufen={['aus', 'front', 'an']} kennzeichen={fahrer.kennzeichen} />
+    </Strasse>
+  )
+  const beschreibung = fahrer && <span className="gemeint"><b>{beschreibe(fahrer)}</b>{fahrer.auto}</span>
+  const wagen = fahrer && <div className="wagen">{beschreibung}<Kennzeichen text={fahrer.kennzeichen} /></div>
+  const bald = f.status === 'unterwegs' && rest <= 2 && fahrer !== undefined && rollt(fahrer)
+  useTitel(f.status === 'da' ? `${wer} ist da` : f.status === 'unterwegs' && fahrer && rollt(fahrer) ? `${rest} min · ${wer} kommt` : undefined)
   const wechsel = wechselSatz(w, f)
   const strecke = <p className="kurz">{ort(f.startId).name} → {ort(f.zielId).name}<b>{euro((f.vorschlag?.preis ?? f.preis).betrag)}</b></p>
   const storno = <button type="button" className="knopf" onClick={() => mache({ typ: 'stornieren' })}>Stornieren</button>
@@ -242,6 +287,7 @@ function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu:
           <Zusage fix={false}>
             <p>{alleFahren ? 'Alle sitzen gerade am Steuer und antworten beim nächsten Halt.' : `${f.wartetAuf.length === 1 ? 'Ein Fahrer sieht' : `${f.wartetAuf.length} Fahrer sehen`} deine Bestellung.`}</p>
             <h2>Sobald jemand zusagt, steht hier der Name.</h2>
+            <Strasse />
             {frist !== undefined && !alleFahren && <p className="frist">Antwort in spätestens {Math.ceil(frist / 1000)} Sekunden</p>}
           </Zusage>
           {strecke}
@@ -270,6 +316,7 @@ function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu:
             <h2>{f.status === 'geplant' ? `${wer} holt dich um ${uhrzeit(f.abholung)} ab.` : `${wer} hat zugesagt und fährt gleich los.`}</h2>
             {wechsel && <p><b>{wechsel}</b></p>}
             {f.weitergabe && <p>{wer} fragt gerade im Team, ob jemand schneller bei dir ist. Findet sich niemand, bleibt es bei {wer}.</p>}
+            {modell}
             {wagen}
             {strecke}
           </Zusage>
@@ -279,12 +326,14 @@ function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu:
     case 'unterwegs':
       return (
         <>
-          <Kopf vorlesen={`${wer} ist unterwegs zu dir`} />
+          <Kopf vorlesen={bald ? `${wer} ist in zwei Minuten da. Komm jetzt zum Abholort: ${ort(f.startId).name}.` : `${wer} ist unterwegs zu dir`} />
           <Zusage fix>
             <h2>{wer} kommt.</h2>
             {fahrer && !rollt(fahrer) ? <p className="minuten"><b>Gleich</b></p> : <p className="minuten"><b>{rest}</b> min</p>}
-            <p>Gegen {uhrzeit(w.uhr + (fahrer ? restweg(fahrer) : 0))} bei dir. Abholung: {ort(f.startId).name}.</p>
+            {bald ? <p><b>Komm jetzt zum Abholort: {ort(f.startId).name}.</b></p>
+              : <p>Gegen {uhrzeit(w.uhr + (fahrer ? restweg(fahrer) : 0))} bei dir. Abholung: {ort(f.startId).name}.</p>}
             {wechsel && <p><b>{wechsel}</b></p>}
+            {modell}
             {wagen}
             {/* Alles auf der Karte: Dahinter steigt das Licht, auf ihm oder dem Lack wäre Schrift mal unlesbar. */}
             <div className="knoepfe">{teilen}{storno}</div>
@@ -295,12 +344,14 @@ function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu:
     case 'da':
       return (
         <>
-          <Kopf vorlesen={`${wer} ist da`} />
+          <Kopf vorlesen={`${wer} ist da. ${fahrer ? `${beschreibe(fahrer)}, Kennzeichen ${fahrer.kennzeichen}.` : ''}`} />
           <Zusage fix>
             <h2>{wer} ist da.</h2>
             {modell}
-            {fahrer && <Kennzeichen text={fahrer.kennzeichen} riesig />}
-            <p>{beschreibung}</p>
+            {fahrer && <div className="waechst"><Kennzeichen text={fahrer.kennzeichen} riesig /></div>}
+            <p>Vergleich das Kennzeichen, bevor du einsteigst.</p>
+            {beschreibung}
+            {fahrer && <Winken text={fahrer.kennzeichen} wer={wer} />}
             <div className="knoepfe">{teilen}{storno}</div>
             {karte}
           </Zusage>

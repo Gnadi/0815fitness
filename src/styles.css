@@ -34,8 +34,18 @@ small { font-size: .9rem; font-weight: 400; }
 .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .laedt { padding: 2rem; color: #fff; }
 .marke { display: block; flex: none; width: 5rem; height: auto; fill: currentColor; }
-.autobild { position: relative; display: block; aspect-ratio: 2; }
-.autobild img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .35s; }
+.autobild { position: relative; display: block; aspect-ratio: 1120 / 627; }
+/* Das neue Licht blendet über dem alten ein, das alte verschwindet erst danach. So wird das Auto nie durchsichtig. */
+.autobild img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0s .4s; }
+.autobild img.zeigt { z-index: 1; opacity: 1; transition: opacity .4s; }
+.autobild svg { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; }
+
+/* Die dunkle Straße unter dem Auto, in der Farbe des Unternehmens */
+.strasse { overflow: hidden; aspect-ratio: 1120 / 627; background: linear-gradient(color-mix(in srgb, var(--lack) 42%, #000), color-mix(in srgb, var(--lack) 95%, #000) 55%, color-mix(in srgb, var(--lack) 45%, #000) 62%, color-mix(in srgb, var(--lack) 22%, #000)); }
+/* Von weiter weg steht es kleiner und näher am Horizont. */
+.spur { transform: scale(var(--nah)); transform-origin: 42% 50%; transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.rollt .autobild { animation: rollt .5s .12s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes rollt { from { opacity: 0; transform: translate(-24px, -8px); } }
 .betrag, .minuten b, time, .fixpreis b, .kurz b, .rechner li b, .firma button, input[type='tel'], input[type='time'], input[type='datetime-local'] { font-family: var(--gross); font-variant-numeric: tabular-nums; }
 
 /* Das große Wort */
@@ -48,6 +58,10 @@ small { font-size: .9rem; font-weight: 400; }
 .schild[data-nacht] { --licht: #e09b00; }
 .schild.fahrer { --lack: var(--tinte); }
 .licht { position: absolute; inset: 0; background: var(--licht); transition: transform .28s cubic-bezier(.3, .7, .2, 1); will-change: transform; }
+.schild .strahl { position: absolute; inset: 0; background: var(--licht); animation: strahlt .62s .3s cubic-bezier(.16, .84, .3, 1) both; }
+/* Die Schrift wird erst dunkel, wenn das Gelb bei ihr ist. */
+.schild:has(.strahl) { transition: color .2s .45s; }
+@keyframes strahlt { from { clip-path: circle(0 at var(--x, 50%) var(--y, 30%)); } to { clip-path: circle(150vmax at var(--x, 50%) var(--y, 30%)); } }
 .lauf:focus { outline: none; }
 .lauf { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; container-type: inline-size; }
 .spalte { display: flex; flex-direction: column; gap: 1rem; min-height: 100%; max-width: 34rem; margin-inline: auto; padding: 1rem 1.15rem calc(1.5rem + env(safe-area-inset-bottom)); container-type: inline-size; }
@@ -146,9 +160,16 @@ small { font-size: .9rem; font-weight: 400; }
 .zusage h2, .zusage h3 { font: 800 1.55rem/1.12 var(--gross); letter-spacing: -.015em; text-wrap: balance; }
 .minuten { font: 750 1.6rem/1 var(--gross); }
 .minuten b { font-size: clamp(4rem, 30cqi, 8rem); font-weight: 850; line-height: .86; letter-spacing: -.04em; }
-.wagen .autobild, .zusage > .autobild { margin-inline: -.6rem; }
-.wagen .autobild { flex: 1 0 100%; }
-.wagen > span:not(.autobild) { flex: 1 1 7rem; }
+.zusage > .strasse { margin-inline: -1.25rem; }
+.zusage.offen > .strasse { margin: 0 calc(3px - 1.25rem) calc(3px - 1.25rem); }
+.gemeint b { display: block; font: 750 1.2rem/1.2 var(--gross); }
+.wagen > .gemeint { flex: 1 1 7rem; }
+.waechst { animation: waechst .52s .7s cubic-bezier(.2, .8, .2, 1) both; transform-origin: 80% -30%; }
+@keyframes waechst { from { opacity: 0; transform: scale(.3); } }
+.winken { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 1.2rem; border: 0; background: var(--licht); color: var(--tinte); --linie: var(--tinte); }
+.winken[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; }
+.winken .kennzeichen { max-width: calc((100dvh - 11rem) * 4.33); }
+.winken p { font: 750 1.2rem/1.25 var(--gross); text-align: center; }
 .wagen { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; }
 .kennzeichen { display: block; flex: none; width: 9.4rem; height: auto; }
 .kennzeichen.riesig { width: 100%; }
@@ -196,7 +217,7 @@ small { font-size: .9rem; font-weight: 400; }
 .tag .luft { grid-column: 2; padding-bottom: .5rem; color: var(--leiser); font-style: italic; }
 /* Der schwarze Wagen braucht hinter sich etwas Helleres als den Bildschirm. */
 .team li { display: flex; align-items: center; gap: .8rem; padding-block: .25rem; }
-.team .autobild { flex: none; width: 6.4rem; background: #55606a; }
+.team .strasse { flex: none; width: 6.4rem; --lack: #55606a; }
 .team li span { margin-left: auto; text-align: right; color: var(--leiser); }
 
 /* ── Demo-Rahmen ─────────────────────────────────────────────────────────── */
@@ -238,18 +259,21 @@ small { font-size: .9rem; font-weight: 400; }
 
 /* ── Startseite ──────────────────────────────────────────────────────────── */
 .start { --rand: clamp(1.15rem, 4.5vw, 4.5rem); background: #fff; }
-.buehne { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 1.1rem var(--rand) clamp(1.3rem, 3.5vw, 3rem); }
-.buehne > *:not(.licht) { position: relative; }
+.buehne { isolation: isolate; min-height: 100svh; display: grid; grid-template-rows: auto auto auto 1fr; padding: 1.1rem var(--rand) clamp(1.3rem, 3vw, 2.6rem); transition: color .25s;
+  background: linear-gradient(color-mix(in srgb, var(--lack) 62%, #000), color-mix(in srgb, var(--lack) 92%, #000) 60%, color-mix(in srgb, var(--lack) 50%, #000)); }
+.buehne > * { position: relative; }
 .buehne header { display: flex; justify-content: flex-end; align-items: center; }
-.wort { container-type: inline-size; display: grid; gap: clamp(.8rem, 2vw, 1.6rem); }
-.wort .gross { font-size: min(var(--passt, 30cqi), 58svh, 44rem); line-height: .78; padding-block: .04em; }
-.wort > p:last-child { font-size: 1.1rem; }
-.wort > p:last-child span { display: block; font-size: .95rem; }
-/* Das Auto parkt vor der Schrift. */
-.wort .autobild { width: min(100%, 62svh, 46rem); margin: -13cqi -2cqi 0 auto; }
-.unten { display: grid; grid-template-columns: 1fr; gap: 1.4rem; align-items: end; }
-.unten h1 { font: 800 clamp(1.8rem, 3.7vw, 3.2rem)/1.03 var(--gross); letter-spacing: -.025em; text-wrap: balance; }
-.unten h1 + p { margin-top: .7rem; font-size: 1.1rem; max-width: 34rem; }
+.wort { container-type: inline-size; }
+.wort .gross { font-size: min(var(--passt, 30cqi), 50svh, 44rem); line-height: .78; padding-block: .04em; }
+/* Das Auto steht unter der Schrift, sie bleibt lesbar. Vom Dachschild aus wird die Seite gelb, hinter allem anderen. */
+.parkplatz { z-index: -1; align-self: center; margin: -1rem calc(-.75 * var(--rand)) 0; }
+.parkplatz .strahl { position: absolute; left: var(--x); top: var(--y); width: 300vmax; height: 300vmax; margin: -150vmax; border-radius: 50%; background: radial-gradient(closest-side, #fff0b8, var(--licht) 14%, var(--licht) 40%, #e0a200); transform: scale(0); transition: transform .3s cubic-bezier(.4, 0, .8, .4); }
+.buehne[data-licht='an'] .strahl { transform: scale(1); transition: transform .8s cubic-bezier(.3, .3, .3, 1); }
+.unten { display: grid; gap: .7rem; align-content: end; font-size: 1.1rem; }
+.unten h1 { font: 800 clamp(1.8rem, 3.4vw, 3rem)/1.03 var(--gross); letter-spacing: -.025em; text-wrap: balance; }
+.unten p { max-width: 34rem; }
+.lage span { display: block; font-size: .95rem; }
+.unten .tun { margin-top: .5rem; max-width: 27rem; }
 .tun { display: grid; gap: .7rem; }
 .kippe { display: flex; align-items: center; gap: 1rem; min-height: 76px; padding: .6rem 1rem .6rem .6rem; border: 2px solid var(--linie); background: none; text-align: left; line-height: 1.25; }
 .kippe b { display: block; }
@@ -268,6 +292,9 @@ small { font-size: .9rem; font-weight: 400; }
 .ablauf li > p { margin-top: .3rem; padding-right: 1.5rem; max-width: 26rem; }
 .feldbild { display: grid; align-content: center; min-height: clamp(18rem, 30vw, 27rem); padding: clamp(.8rem, 1.6vw, 1.6rem); background: linear-gradient(to top, var(--licht) var(--stand), var(--lack) var(--stand)); color: #fff; }
 .feldbild .zusage { padding: 1.1rem; }
+.feldbild .zusage > .strasse { margin-inline: -1.1rem; }
+.feldbild .zusage > .strasse:last-child { margin-bottom: -1.1rem; }
+.feldbild .zusage.offen > .strasse { margin: 0 -1.1rem -1.1rem; }
 .feldbild .zusage h3 { font-size: 1.3rem; }
 .feldbild .minuten b { font-size: 4.4rem; }
 
@@ -289,12 +316,16 @@ small { font-size: .9rem; font-weight: 400; }
 .formen { display: flex; flex-wrap: wrap; border: 2px solid #fff; }
 .formen button { flex: 1 0 auto; min-height: 52px; padding: 0 .7rem; border: 0; background: none; font-weight: 700; }
 .formen button[aria-pressed='true'] { background: #fff; color: var(--tinte); }
+.modelle { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .6rem; max-width: 34rem; }
+.modelle button { display: grid; gap: .4rem; padding: 0 0 .5rem; border: 2px solid rgb(255 255 255 / .5); background: none; font-weight: 700; }
+.modelle button[aria-pressed='true'] { border-color: #fff; background: #fff; color: var(--tinte); }
 .lacke { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
 .lacke button { width: 52px; height: 52px; border: 2px solid #fff; }
 .lacke button[aria-pressed='true'] { box-shadow: inset 0 0 0 6px var(--lack), inset 0 0 0 9px #fff; }
 .lacke label { display: flex; align-items: center; gap: .6rem; margin-left: .4rem; }
 .lacke input { width: 52px; height: 52px; padding: 0; border: 2px solid #fff; background: none; cursor: pointer; }
 .tuer { display: grid; align-content: space-between; gap: 2rem; min-height: 17rem; padding: 1.4rem; background: var(--licht); color: var(--tinte); text-decoration: none; }
+.tuer .autobild { margin-inline: -1.4rem; }
 .tuer b { font: 850 clamp(2.1rem, 5vw, 4rem)/.95 var(--gross); font-stretch: 88%; letter-spacing: -.03em; overflow-wrap: anywhere; }
 .tuer small { justify-self: start; padding: .1rem .5rem; border: 2px solid; font-weight: 700; }
 .tuer span { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
@@ -306,7 +337,11 @@ small { font-size: .9rem; font-weight: 400; }
 .start footer p { flex: 1 1 18rem; }
 
 @media (min-width: 900px) {
-  .unten { grid-template-columns: 1fr minmax(20rem, 25rem); gap: 3rem; }
+  .buehne { grid-template: auto auto 1fr / minmax(24rem, 1fr) minmax(0, 1.25fr); column-gap: 2rem; }
+  .buehne > header, .wort { grid-column: 1 / -1; }
+  .wort .gross { font-size: min(var(--passt, 30cqi), 46svh, 44rem); }
+  .parkplatz { grid-area: 3 / 2; margin: -3.5rem calc(-.6 * var(--rand)) 0 0; }
+  .unten { grid-area: 3 / 1; padding-top: 1.5rem; }
   .rechner, .muster { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 7vw, 7rem); }
 }
 @media (max-width: 899px) {
@@ -315,6 +350,7 @@ small { font-size: .9rem; font-weight: 400; }
   .ablauf li { padding-bottom: 2rem; }
 }
 @media (max-width: 620px) {
+  .formen button { flex-basis: 30%; padding-inline: .2rem; }
   .ablauf ol { grid-template-columns: 1fr; margin-inline: calc(-1 * var(--rand)); row-gap: 0; }
   .ablauf li { padding-bottom: 1.8rem; }
   .ablauf li > h3, .ablauf li > p { padding-inline: var(--rand); }

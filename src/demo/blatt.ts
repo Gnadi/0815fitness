@@ -40,3 +40,13 @@ export function useWach(an: boolean) {
     }
   }, [an])
 }
+
+/** Was im Tab steht, während man in einer anderen App ist. Danach steht dort wieder der alte Titel. */
+export function useTitel(text: string | undefined) {
+  useEffect(() => {
+    if (!text) return
+    const vorher = document.title
+    document.title = text
+    return () => { document.title = vorher }
+  }, [text])
+}

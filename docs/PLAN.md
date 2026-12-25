@@ -60,11 +60,17 @@ Bestellung aus und füllt sich wieder, während das Auto näher kommt.
   Oberösterreich nachfragen. Taxis haben je nach Bundesland eine eigene Endung wie „TX“, in der Demo steht absichtlich ein erfundenes „L DEMO 1“.
 - **Das Logo ist das Dachschild mit „taksi“.** Es steht auf jeder Seite neben dem Namen des Unternehmens und auf jedem Automodell.
 
+- **Die Startseite richtet sich an Taxiunternehmen und erklärt nur.** Vier Bilder zeigen den Ablauf, zwei Knöpfe führen in die Demo. Der frühere Lichtschalter und der
+  Zeitrechner standen auch dort und ließen die Seite wie die App selbst wirken.
+- **In der Demo spielt man eine Rolle, die andere Seite läuft von selbst.** Vorher musste man zwischen Fahrgast und Fahrer wechseln und blieb nach dem Bestellen
+  leicht hängen. Eine graue Leiste sagt jetzt bei jedem Schritt, was zu tun ist.
+
 Geprüft und verworfen: Bestellen per Sprache (am iPhone unzuverlässig, am Android nicht lokal), Abfahrtstafel (die Zeilen mit Ziel und Preis
 blieben), Zeitband (daraus wurde „Dort sein um“), Türklingel (daraus wurde der QR-Code, der den Abholort kennt), Bestellung als ausfüllbarer Satz.
 
 **Noch offen, weil nur am Computer ausprobiert:**
 
+- Mit zwei Taxlern testen, die sonst wenig am Handy machen: Kommen sie ohne Hilfe durch die Demo?
 - Mit fünf Menschen über 65 testen: Verstehen sie den Unterschied zwischen „Gesendet“ und „Fix“? Was denken sie bei „Licht aus“?
 - Gelb und das gedämpfte Nachtlicht auf echten Handys prüfen, in der Sonne und im Dunkeln.
 - „Frei“ braucht ein frisches Lebenszeichen vom Fahrerhandy. Fehlt es, steht dort „Bitte ruf an“ statt „Frei“.

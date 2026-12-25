@@ -1,8 +1,15 @@
 // Verbindet die Demo-Welt mit React. Beide Ansichten lesen denselben Zustand.
 import { useSyncExternalStore } from 'react'
-import { neueWelt, rollt, schritt, type Welt } from './welt'
+import { neueWelt, rollt, schritt, type Rolle, type Welt } from './welt'
 
-let welt: Welt = neueWelt(Date.now())
+/** /demo?als=fahrer oder ?als=fahrgast. Wer über einen QR-Code mit Abholort kommt, ist Fahrgast. */
+export function rolleAusAdresse(): Rolle | undefined {
+  const suche = new URLSearchParams(window.location.search)
+  const als = suche.get('als')
+  return als === 'fahrer' ? 'fahrer' : als === 'fahrgast' || suche.has('ab') ? 'gast' : undefined
+}
+
+let welt: Welt = neueWelt(Date.now(), rolleAusAdresse())
 const hoerer = new Set<() => void>()
 let uhr: ReturnType<typeof setInterval> | undefined
 let zuletzt = 0
@@ -45,4 +52,4 @@ export function tue(aenderung: (w: Welt) => Welt | null): boolean {
   return true
 }
 
-export const vonVorn = () => tue((w) => ({ ...neueWelt(Date.now()), zeitraffer: w.zeitraffer }))
+export const vonVorn = () => tue((w) => neueWelt(Date.now(), w.rolle))

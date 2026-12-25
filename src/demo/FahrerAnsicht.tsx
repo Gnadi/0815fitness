@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Gross } from '../bausteine/Gross'
-import { AutoBild } from '../bausteine/AutoBild'
+import { AutoBild, Strasse } from '../bausteine/AutoBild'
 import { autoVon, useAuftritt } from '../bausteine/auftritt'
 import type { Nadel } from '../bausteine/Karte'
 import { Marke } from '../bausteine/Marke'
@@ -174,7 +174,7 @@ function Team({ w, ich, aktiv }: { w: Welt; ich: Fahrer; aktiv?: Fahrt }) {
     <div className="team">
       <h2>Team</h2>
       <ul>
-        {w.fahrer.filter((f) => f.id !== ich.id).map((f) => <li key={f.id}><AutoBild wagen={autoVon(auftritt, f)} an={istFrei(w, f)} /><b>{f.name}</b><span>{lagebericht(w, f)}</span></li>)}
+        {w.fahrer.filter((f) => f.id !== ich.id).map((f) => <li key={f.id}><Strasse><AutoBild wagen={autoVon(auftritt, f)} licht={istFrei(w, f) ? 'an' : 'front'} stufen={['front', 'an']} /></Strasse><b>{f.name}</b><span>{lagebericht(w, f)}</span></li>)}
       </ul>
       <KartenFenster titel="Teamkarte zeigen" stil="dunkel" beschreibung="Karte mit dem Team" linie={linie} nadeln={nadeln} autos={autos}
         rahmen={autos.map((a) => [a.lng, a.lat])} rahmenSchluessel={`${ich.id}/${autos.length}`} />

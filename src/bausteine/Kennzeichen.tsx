@@ -35,12 +35,13 @@ function setze(bezirk: string, nummer: string) {
   return { teile, wappen, breite: x - ABSTAND }
 }
 
-export function Kennzeichen({ text, riesig = false }: { text: string; riesig?: boolean }) {
+/** Die Tafel selbst, 520 × 120 Einheiten, für ein eigenes SVG. */
+export function KennzeichenInhalt({ text }: { text: string }) {
   const [bezirk, ...rest] = text.toUpperCase().split(' ')
   const { teile, wappen, breite } = setze(bezirk, rest.join(' '))
   const eng = Math.min(1, 434 / breite)
   return (
-    <svg className={`kennzeichen${riesig ? ' riesig' : ''}`} viewBox="0 0 520 120" role="img" aria-label={`Kennzeichen ${text}`}>
+    <>
       <rect x="1" y="1" width="518" height="118" rx="7" fill="#fcfcfa" stroke="#7d868d" strokeWidth="2" />
       <path d="M5 5.500H515M5 12.500H515M5 107.500H515M5 114.500H515" stroke="#c8102e" strokeWidth="3.500" />
       <path d="M4 17H48V103H4Z" fill="#1550a8" />
@@ -52,8 +53,12 @@ export function Kennzeichen({ text, riesig = false }: { text: string; riesig?: b
         </g>
         {OBEROESTERREICH.has(bezirk) && <g transform={`translate(${wappen} 0)`}><Wappen /></g>}
       </g>
-    </svg>
+    </>
   )
+}
+
+export function Kennzeichen({ text, riesig = false }: { text: string; riesig?: boolean }) {
+  return <svg className={`kennzeichen${riesig ? ' riesig' : ''}`} viewBox="0 0 520 120" role="img" aria-label={`Kennzeichen ${text}`}><KennzeichenInhalt text={text} /></svg>
 }
 
 /** Oberösterreich, vereinfacht: Adler auf Schwarz, daneben Silber und Rot gestreift, darüber der Herzogshut. */

@@ -20,10 +20,22 @@ export function wandzeit(zeitpunkt: number): Wandzeit {
 
 const zwei = (n: number) => String(n).padStart(2, '0')
 
-/** Zeitpunkt → Wert für <input type="datetime-local">, immer in österreichischer Zeit. */
+/** Zeitpunkt → „2026-12-24T09:00“, immer in österreichischer Zeit. */
 export function alsEingabe(zeitpunkt: number): string {
   const w = wandzeit(zeitpunkt)
   return `${w.jahr}-${zwei(w.monat)}-${zwei(w.tag)}T${zwei(w.stunde)}:${zwei(w.minute)}`
+}
+
+/** Alle Viertelstunden eines Tages, „00:00“ bis „23:45“. Eigene Auswahl, weil das Zeitfeld des Browsers je nach Gerät „09:00 AM“ zeigt. */
+export const VIERTELSTUNDEN = Array.from({ length: 96 }, (_, i) => `${zwei(Math.floor(i / 4))}:${zwei((i % 4) * 15)}`)
+
+/** Die nächsten Tage ab heute, wert wie der vordere Teil von `alsEingabe`. */
+export function naechsteTage(jetzt: number, anzahl: number): { wert: string; name: string }[] {
+  const w = wandzeit(jetzt)
+  return Array.from({ length: anzahl }, (_, i) => {
+    const mittag = Date.UTC(w.jahr, w.monat - 1, w.tag + i, 12)
+    return { wert: new Date(mittag).toISOString().slice(0, 10), name: i === 0 ? 'Heute' : i === 1 ? 'Morgen' : new Intl.DateTimeFormat('de-AT', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'numeric' }).format(mittag) }
+  })
 }
 
 /** Umkehrung von `alsEingabe`, oder null bei unvollständiger Eingabe. */

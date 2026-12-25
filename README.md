@@ -17,7 +17,7 @@ npm run preview   # Build mit denselben Sicherheits-Headern wie auf Vercel
 ## Der Ansatz: das Licht
 
 Die Bestellseite funktioniert wie das Schild am Taxidach: **Der Bildschirm ist gelb, wenn jemand frei ist.** Nach der Bestellung
-wird er dunkel. Hat ein Fahrer zugesagt und ist unterwegs, füllt er sich wieder mit Gelb, bis das Auto da ist. Begründung und verworfene Ideen: [docs/PLAN.md](docs/PLAN.md), Abschnitt 2.
+wird er dunkel. Hat ein Fahrer zugesagt und ist unterwegs, füllt er sich wieder mit Gelb, bis das Auto da ist. Auch das Automodell zeigt den Stand mit seinem Licht. Begründung und verworfene Ideen: [docs/PLAN.md](docs/PLAN.md), Abschnitt 2.
 
 ## Was die Demo zeigt
 
@@ -25,7 +25,7 @@ Am Computer stehen Fahrgast und Fahrer nebeneinander, am Handy schaltet man oben
 
 - Ziel antippen, Fixpreis sehen, bestellen; oder „Dort sein um“ angeben und die Abholzeit ausrechnen lassen
 - `/demo?ab=hauptplatz` spielt den QR-Code an einer Tür: Der Abholort steht schon fest
-- Name und Autofarbe des Unternehmens auf der Startseite wählen, die Demo übernimmt beides
+- Name, Seitenfarbe und Auto des Unternehmens auf der Startseite wählen, die Demo übernimmt alles
 - Annehmen, ablehnen mit Grund, spätere Abholung vorschlagen
 - An einen Kollegen oder alle Freien weitergeben; Kollegen handeln von selbst
 - Lichtschalter Frei / Pause / Feierabend, Einsteiger und Anrufe eintragen, Tagesliste
@@ -42,8 +42,8 @@ Punkt auf der Karte. Ziele weiter weg wählt man über den Ort und dann auf der 
 | `src/shared/` | Fahrtablauf, Tarif, Zeit, Fahrersuche. Reines TypeScript, später auch für die Cloud Functions |
 | `src/demo/` | Demo-Welt mit Fahrern und Uhr, beide Ansichten, Orte und Routen |
 | `src/bausteine/` | Großschrift, Zieltafel, Zusagekarte, Ortswahl, Karte, Name und Farbe des Unternehmens |
-| `src/autos/` | Automodelle: 4 Formen in 8 Farben, je mit und ohne Licht |
-| `scripts/autos/` | Baut die Automodelle mit Blender neu |
+| `src/autos/` | Automodelle: 11 Modelle in 5 Klassen und 8 Farben, je mit vier Lichtern. Herkunft: [docs/QUELLEN.md](docs/QUELLEN.md) |
+| `scripts/autos/` | Lädt die 3D-Modelle und rendert sie mit Blender neu |
 | `src/adressen/` | Rund 100.000 Adressen und alle Gemeinden, lädt erst beim Suchen |
 | `scripts/adressen.mjs` | Erzeugt `src/adressen/` aus einem neuen Stand des Adressregisters |
 | `scripts/demo-daten.mjs` | Lädt die Routen einmalig neu (`npm run demo:daten`) |

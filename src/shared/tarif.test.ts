@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { erlaubt, euro, fixpreis, istNachttarif, nachStaffel, type Betriebstarif, type TagNacht } from './tarif'
-import { alsEingabe, ausEingabe, istFeiertag } from './zeit'
+import { alsEingabe, ausEingabe, istFeiertag, naechsteTage } from './zeit'
 
 const staffel = { grund: 700, je100m: 20, weitAb: 5000, je100mWeit: 15 }
 const beide: TagNacht = { tag: staffel, nacht: { ...staffel, grund: 800 } }
@@ -72,3 +72,10 @@ it('rechnet Eingabefelder in österreichische Zeit um', () => {
 })
 
 it('zeigt Euro österreichisch', () => { expect(euro(1840).replace(/\s/g, ' ')).toBe('€ 18,40') })
+
+it('zählt die nächsten Tage in österreichischer Zeit, auch über den Jahreswechsel', () => {
+  // 23:30 UTC am 30. ist in Linz schon der 31.
+  const tage = naechsteTage(Date.UTC(2026, 11, 30, 23, 30), 3)
+  expect(tage.map((t) => t.wert)).toEqual(['2026-12-31', '2027-01-01', '2027-01-02'])
+  expect(tage.slice(0, 2).map((t) => t.name)).toEqual(['Heute', 'Morgen'])
+})

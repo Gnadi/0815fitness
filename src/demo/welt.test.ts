@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ANTWORTFRIST } from '../shared/fahrt'
-import { aktiveFahrt, anfragenFuer, bestelle, fahrerVon, fahrtVon, handle, lage, neueWelt, preisFuer, rollt, schritt, setzeDienst, telefonfahrt, wartezeit, wiederFreiUm, type Bestellung, type Welt } from './welt'
+import { aktiveFahrt, anfragenFuer, bestelle, fahrerVon, fahrtVon, gleichDa, handle, lage, neueWelt, preisFuer, rollt, schritt, setzeDienst, telefonfahrt, wartezeit, wiederFreiUm, type Bestellung, type Welt } from './welt'
 import { BEKANNTE, merkeOrt, merkeStrecke, ORTE, ort, route } from './karte-daten'
 
 const START = Date.parse('2026-11-24T09:00:00Z')
@@ -28,9 +28,12 @@ describe('Eigene Fahrt', () => {
     let w = handle(mitAuftrag(), 'F1', { typ: 'annehmen', fahrerId: 'ayla' })!
     w = handle(w, 'F1', { typ: 'losfahren', fahrerId: 'ayla' })!
     expect(rollt(fahrerVon(w, 'ayla')!)).toBe(true)
+    expect(gleichDa(fahrerVon(w, 'ayla')!)).toBe(false)
     expect(handle(w, 'F1', { typ: 'angekommen', fahrerId: 'ayla' })).toBeNull()
     w = lauf(w, 120, (x) => !rollt(fahrerVon(x, 'ayla')!))
     expect(fahrerVon(w, 'ayla')!.ortId).toBe('hauptplatz')
+    // Das Auto steht, „Bin da“ fehlt noch: Der Fahrgast soll trotzdem weiter zum Abholort gehen.
+    expect(gleichDa(fahrerVon(w, 'ayla')!)).toBe(true)
     w = handle(w, 'F1', { typ: 'angekommen', fahrerId: 'ayla' })!
     expect(status(w)).toBe('da')
   })

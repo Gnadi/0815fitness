@@ -10,7 +10,7 @@ taksi ist eine Bestellseite für Taxiunternehmen. Plan, Entscheidungen und Phase
 - **Knöpfe, die ihren Platz mit einem Absende-Knopf teilen, brauchen einen eigenen `key`.** Sonst schickt der Browser das Formular beim Umschalten ab.
 - Neue fremde Adressen (Karten, APIs) gehören in die CSP in `vercel.json`; `npm run preview` prüft mit denselben Headern.
 - **Gelb ist Licht und nie Dekoration:** „jemand ist frei“, „dein Auto ist da“, beim Fahrer „neue Fahrt“. Knöpfe sind nie gelb.
-- **Die weiße Karte (`Zusage`) gibt es erst, wenn ein Mensch zugesagt hat.** Vorher steht dort ein leerer, gestrichelter Rahmen.
+- **Die weiße Karte (`Zusage`) gibt es erst, wenn ein Mensch zugesagt hat.** Vorher steht dort ein gestrichelter Rahmen mit „Wir warten auf eine Zusage“ und ohne leere Bildfläche.
 - **Das Logo (`Marke`) nimmt die Schriftfarbe an und ist nie gelb.** Gelb ist nur das Dachschild am Automodell, und das leuchtet nur, wenn es das echte auch täte (frei oder da).
 - **Das Licht am Auto zeigt den Zustand:** geparkt (`aus`), Anfahrt mit Scheinwerfern (`front`), da mit Dachschild (`an`). `tag` ist für gelben Hintergrund. Auf Weiß steht
   das Auto immer in einer `Strasse`, sonst sieht man das gelbe Licht kaum. Bewegt werden nur `transform`, `opacity` und `clip-path`.

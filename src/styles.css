@@ -164,7 +164,8 @@ small { font-size: .9rem; font-weight: 400; }
 .minuten { font: 750 1.6rem/1 var(--gross); }
 .minuten b { font-size: clamp(4rem, 30cqi, 8rem); font-weight: 850; line-height: .86; letter-spacing: -.04em; }
 .zusage > .strasse { margin-inline: -1.25rem; }
-.zusage.offen > .strasse { margin: 0 calc(3px - 1.25rem) calc(3px - 1.25rem); }
+.wartebalken { height: 8px; background: rgb(255 255 255 / .25); }
+.wartebalken i { display: block; height: 100%; background: currentColor; transform-origin: left; transition: transform 1s linear; }
 .gemeint b { display: block; font: 750 1.2rem/1.2 var(--gross); }
 .wagen > .gemeint { flex: 1 1 7rem; }
 .waechst { animation: waechst .5s .15s cubic-bezier(.2, .8, .2, 1) both; transform-origin: 80% -30%; }
@@ -302,7 +303,6 @@ small { font-size: .9rem; font-weight: 400; }
 .feldbild .zusage { padding: 1.1rem; }
 .feldbild .zusage > .strasse { margin-inline: -1.1rem; }
 .feldbild .zusage > .strasse:last-child { margin-bottom: -1.1rem; }
-.feldbild .zusage.offen > .strasse { margin: 0 -1.1rem -1.1rem; }
 .feldbild .zusage h3 { font-size: 1.3rem; }
 .feldbild .minuten b { font-size: 4.4rem; }
 

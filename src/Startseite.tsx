@@ -4,7 +4,7 @@ import { lackStil, musterWagen, setzeAuftritt, useAuftritt, VORGABE, type Auftri
 import { Gross } from './bausteine/Gross'
 import { Kennzeichen } from './bausteine/Kennzeichen'
 import { Marke } from './bausteine/Marke'
-import { Zusage } from './bausteine/Zusage'
+import { Wartebalken, Zusage } from './bausteine/Zusage'
 import { ort, route } from './demo/karte-daten'
 import { AUTOFARBEN, KLASSEN, MODELLE, modelleVon, type Autofarbe, type Klasse, type Wagen } from './shared/auto'
 import { abholungFuer, aufViertel } from './shared/verteilung'
@@ -62,7 +62,7 @@ export function Startseite() {
       <section className="ablauf" aria-labelledby="ablauf">
         <h2 id="ablauf">Was dein Fahrgast nach dem Bestellen sieht</h2>
         <ol>
-          <Moment licht={0} titel="Gesendet" satz="Deine freien Fahrer haben die Bestellung am Handy und können zusagen."><Zusage fix={false}><p>Sobald jemand zusagt, steht hier der Name.</p><Strasse /></Zusage></Moment>
+          <Moment licht={0} titel="Gesendet" satz="Deine freien Fahrer haben die Bestellung am Handy und können zusagen."><Zusage fix={false}><h3>Wir warten auf eine Zusage.</h3><Wartebalken anteil={0.7} /><p>Wenn jemand zusagt, siehst du hier Name, Auto und Kennzeichen.</p></Zusage></Moment>
           <Moment licht={0} titel="Fix" satz="Ayla hat angenommen. Der Fahrgast sieht ihren Namen und ihr Auto."><Zusage fix><h3>Ayla hat zugesagt.</h3><Strasse>{auto('front')}</Strasse></Zusage></Moment>
           <Moment licht={0.55} titel="Unterwegs" satz="Während das Auto näher kommt, füllt sich der Bildschirm mit Gelb."><Zusage fix><h3>Ayla kommt.</h3><p className="minuten"><b>4</b> min</p><Strasse nah={0.8}>{auto('front')}</Strasse></Zusage></Moment>
           <Moment licht={1} titel="Da" satz="Der Bildschirm ist ganz gelb und zeigt groß das Kennzeichen."><Zusage fix><h3>Ayla ist da.</h3><Strasse>{auto('an')}</Strasse><Kennzeichen text="L DEMO 1" riesig /></Zusage></Moment>

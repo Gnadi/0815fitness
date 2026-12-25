@@ -34,8 +34,8 @@ export function AutoBild({ wagen, licht = 'aus', stufen = [licht], kennzeichen }
 
 /**
  * Die dunkle Straße, auf der das Auto steht. Hier leuchten Scheinwerfer und Dachschild, auf Weiß sähe man das Gelb kaum.
- * Ohne Auto bleibt sie leer: So sieht der Fahrgast, dass noch niemand zugesagt hat.
+ * Es gibt sie nur mit Auto. Leer sieht sie aus wie ein Bild, das nicht geladen hat.
  */
-export function Strasse({ nah = 1, rollt = false, children }: { /** 1 heißt: steht vor dir. */ nah?: number; rollt?: boolean; children?: ReactNode }) {
-  return <div className={rollt ? 'strasse rollt' : 'strasse'} style={{ '--nah': nah } as CSSProperties}>{children && <div className="spur">{children}</div>}</div>
+export function Strasse({ nah = 1, rollt = false, children }: { /** 1 heißt: steht vor dir. */ nah?: number; rollt?: boolean; children: ReactNode }) {
+  return <div className={rollt ? 'strasse rollt' : 'strasse'} style={{ '--nah': nah } as CSSProperties}><div className="spur">{children}</div></div>
 }

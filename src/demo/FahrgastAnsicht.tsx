@@ -7,9 +7,9 @@ import { Kennzeichen } from '../bausteine/Kennzeichen'
 import { Marke } from '../bausteine/Marke'
 import { OrtWahl } from '../bausteine/OrtWahl'
 import { Tafel, type Zeile } from '../bausteine/Tafel'
-import { Zusage } from '../bausteine/Zusage'
+import { Wartebalken, Zusage } from '../bausteine/Zusage'
 import { AUTOFARBEN, beschreibe, type Autolicht } from '../shared/auto'
-import { istOffen, zeigtStandort, type Aktion, type Fahrt } from '../shared/fahrt'
+import { ANTWORTFRIST, istOffen, zeigtStandort, type Aktion, type Fahrt } from '../shared/fahrt'
 import { euro } from '../shared/tarif'
 import { abholungFuer, aufFuenf, grobeWartezeit, wartezeitText } from '../shared/verteilung'
 import { alsEingabe, ausEingabe, MINUTE, naechsteTage, uhrzeit, VIERTELSTUNDEN, wandzeit, wann } from '../shared/zeit'
@@ -247,6 +247,9 @@ function wechselSatz(w: Welt, f: Fahrt): string | undefined {
   return `Jetzt kommt ${fahrerVon(w, f.fahrerId)?.name} statt ${fahrerVon(w, vorher?.wer)?.name}. Der Preis bleibt.`
 }
 
+/** Restzeit als „1:57“. */
+const dauer = (ms: number) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` }
+
 /** Mit jeder Minute steht das Auto ein Stück näher. */
 const naehe = (rest: number) => Math.max(0.62, 1 - (rest - 1) * 0.055)
 
@@ -295,12 +298,11 @@ function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu:
       const frist = w.fristen[f.id]
       return (
         <>
-          <Kopf titel="Gesendet" satz="Bitte warte noch, bis jemand zusagt." />
+          <Kopf titel="Gesendet" satz={alleFahren ? 'Alle sitzen gerade am Steuer und antworten beim nächsten Halt.' : f.wartetAuf.length === 1 ? 'Ein Fahrer hat deine Bestellung am Handy.' : `${f.wartetAuf.length} Fahrer haben deine Bestellung am Handy.`} />
           <Zusage fix={false}>
-            <p>{alleFahren ? 'Alle sitzen gerade am Steuer und antworten beim nächsten Halt.' : `${f.wartetAuf.length === 1 ? 'Ein Fahrer sieht' : `${f.wartetAuf.length} Fahrer sehen`} deine Bestellung.`}</p>
-            <h2>Sobald jemand zusagt, steht hier der Name.</h2>
-            {frist !== undefined && !alleFahren && <p className="frist">Antwort in spätestens {Math.ceil(frist / 1000)} Sekunden</p>}
-            <Strasse />
+            <h2>Wir warten auf eine Zusage.</h2>
+            {frist !== undefined && !alleFahren && <><Wartebalken anteil={frist / ANTWORTFRIST} /><p>Spätestens in <b>{dauer(frist)} min</b> weißt du Bescheid.</p></>}
+            <p>Wenn jemand zusagt, siehst du hier Name, Auto und Kennzeichen.</p>
           </Zusage>
           {strecke}
           <button type="button" className="knopf" onClick={() => mache({ typ: 'zurueckziehen' })}>Zurückziehen</button>

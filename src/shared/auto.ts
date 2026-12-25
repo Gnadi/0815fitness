@@ -7,7 +7,8 @@ export const MODELLE = {
   limousine: { klasse: 'limousine', name: 'Limousine' }, elektro: { klasse: 'limousine', name: 'Elektrolimousine' }, oberklasse: { klasse: 'limousine', name: 'Oberklasse' },
   kombi: { klasse: 'kombi', name: 'Großer Kombi' }, kleinkombi: { klasse: 'kombi', name: 'Kleiner Kombi' },
   van: { klasse: 'van', name: 'Großer Van' }, kleinvan: { klasse: 'van', name: 'Kleiner Van' },
-  suv: { klasse: 'suv', name: 'SUV' }, kompakt: { klasse: 'kompakt', name: 'Kompaktwagen' },
+  suv: { klasse: 'suv', name: 'Großer SUV' }, kleinsuv: { klasse: 'suv', name: 'Kleiner SUV' },
+  kompakt: { klasse: 'kompakt', name: 'Kompaktwagen' }, elektrokompakt: { klasse: 'kompakt', name: 'Elektro-Kompaktwagen' },
 } as const satisfies Record<string, { klasse: Klasse; name: string }>
 export const AUTOFARBEN = {
   schwarz: { name: 'schwarz', hex: '#0c0d0f' }, weiss: { name: 'weiß', hex: '#f1f1ee' }, silber: { name: 'silber', hex: '#b4b9be' }, grau: { name: 'grau', hex: '#5b6167' },

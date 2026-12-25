@@ -42,7 +42,7 @@ Punkt auf der Karte. Ziele weiter weg wählt man über den Ort und dann auf der 
 | `src/shared/` | Fahrtablauf, Tarif, Zeit, Fahrersuche. Reines TypeScript, später auch für die Cloud Functions |
 | `src/demo/` | Demo-Welt mit Fahrern und Uhr, beide Ansichten, Orte und Routen |
 | `src/bausteine/` | Großschrift, Zieltafel, Zusagekarte, Ortswahl, Karte, Name und Farbe des Unternehmens |
-| `src/autos/` | Automodelle: 9 Modelle in 5 Klassen und 8 Farben, je mit vier Lichtern. Herkunft: [docs/QUELLEN.md](docs/QUELLEN.md) |
+| `src/autos/` | Automodelle: 11 Modelle in 5 Klassen und 8 Farben, je mit vier Lichtern. Herkunft: [docs/QUELLEN.md](docs/QUELLEN.md) |
 | `scripts/autos/` | Lädt die 3D-Modelle und rendert sie mit Blender neu |
 | `src/adressen/` | Rund 100.000 Adressen und alle Gemeinden, lädt erst beim Suchen |
 | `scripts/adressen.mjs` | Erzeugt `src/adressen/` aus einem neuen Stand des Adressregisters |

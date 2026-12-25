@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import lage from '../autos/lage.json'
 import { beschreibe, type Autolicht, type Modell, type Wagen } from '../shared/auto'
 import { KennzeichenInhalt } from './Kennzeichen'
@@ -22,10 +22,12 @@ interface Bild { wagen: Wagen; licht?: Autolicht; /** Lichter, zwischen denen gl
  * Alle Stufen liegen übereinander: So gehen Scheinwerfer und Dachschild an, ohne dass das Auto kurz verschwindet.
  */
 export function AutoBild({ wagen, licht = 'aus', stufen = [licht], kennzeichen }: Bild) {
+  // Das Kennzeichen kommt erst mit dem Auto, sonst schwebt es bei langsamem Netz allein im Bild.
+  const [geladen, setGeladen] = useState<Modell>()
   return (
     <span className="autobild" role="img" aria-label={`Modell: ${beschreibe(wagen)}`}>
-      {stufen.map((s) => <img key={s} className={s === licht ? 'zeigt' : undefined} src={BILDER[`../autos/${wagen.modell}-${wagen.farbe}-${s}.avif`]} alt="" width={BREITE} height={HOEHE} decoding="async" />)}
-      {kennzeichen && <svg viewBox={`0 0 ${BREITE} ${HOEHE}`} aria-hidden="true"><g transform={aufTafel(lage[wagen.modell].tafel)}><KennzeichenInhalt text={kennzeichen} /></g></svg>}
+      {stufen.map((s) => <img key={s} className={s === licht ? 'zeigt' : undefined} src={BILDER[`../autos/${wagen.modell}-${wagen.farbe}-${s}.avif`]} alt="" width={BREITE} height={HOEHE} decoding="sync" onLoad={() => { if (s === licht) setGeladen(wagen.modell) }} />)}
+      {kennzeichen && geladen === wagen.modell && <svg viewBox={`0 0 ${BREITE} ${HOEHE}`} aria-hidden="true"><g transform={aufTafel(lage[wagen.modell].tafel)}><KennzeichenInhalt text={kennzeichen} /></g></svg>}
     </span>
   )
 }

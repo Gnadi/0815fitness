@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Baut die Automodelle in src/autos/ neu: scripts/autos/alle.sh [Arbeitsordner] [Modell …]. Alle neun dauern auf vier Kernen rund eine Stunde.
+# Baut die Automodelle in src/autos/ neu: scripts/autos/alle.sh [Arbeitsordner] [Modell …]. Alle elf dauern auf vier Kernen rund eineinhalb Stunden.
 # Braucht Python 3.13 mit: pip install bpy scipy pillow fonttools brotli. Bei PYTHON=… den ganzen Pfad angeben.
 set -euo pipefail
 hier="$(cd "$(dirname "$0")" && pwd)"

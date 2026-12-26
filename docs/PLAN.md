@@ -62,8 +62,21 @@ Bestellung aus und füllt sich wieder, während das Auto näher kommt.
 
 - **Die Startseite richtet sich an Taxiunternehmen und erklärt nur.** Vier Bilder zeigen den Ablauf, zwei Knöpfe führen in die Demo. Der frühere Lichtschalter und der
   Zeitrechner standen auch dort und ließen die Seite wie die App selbst wirken.
+- **Das Auto auf der Startseite lässt sich drehen.** Zuerst steht dort ein Bild, das 3D-Modell lädt, sobald jemand mit der Maus zum Auto fährt oder es am Handy
+  antippt. Bei einem Doppelklick fährt es die Seite hinunter und parkt vor der Fußzeile, die Seite scrollt mit. Wer selbst scrollt, hat Vorrang.
 - **In der Demo spielt man eine Rolle, die andere Seite läuft von selbst.** Vorher musste man zwischen Fahrgast und Fahrer wechseln und blieb nach dem Bestellen
   leicht hängen. Eine graue Leiste sagt jetzt bei jedem Schritt, was zu tun ist.
+- **Als Fahrer sitzt man in der Demo im Taxi.** Taxler kennen diesen Platz, neu ist für sie nur das Handy. Es ist die echte App: klein in der Halterung, groß
+  beim Drücken, weil „Annehmen“ sonst auf einem schmalen Bildschirm aus dem Bild rutscht. Gedrückt wird nur geparkt, denn beim Fahren und an der Ampel ist das in
+  Österreich verboten (§ 102 Abs. 3 KFG).
+- **Die Fahrt ist eine 3D-Szene, in der man sich umschauen kann.** Das Auto fährt von selbst, eine Fahrt dauert höchstens 15 Sekunden und lässt sich vorspulen, weil
+  manchen bei längeren Fahrszenen am Bildschirm übel wird. Wer am Gerät weniger Bewegung eingestellt hat, Daten spart oder ein zu langsames Handy hat, sieht Standbilder.
+- **Engine: Three.js mit WebGL2.** Verglichen im Dezember 2026: Im [offenen Vergleich mehrerer Web-Engines](https://github.com/mvaligursky/webgpu-webgl-benchmarks)
+  hat Three.js den kleinsten Download (166 KB gepackt, PlayCanvas 202 KB, Babylon.js 279 KB) und zeigt mit PlayCanvas am schnellsten ein erstes Bild. PlayCanvas ist bei sehr
+  vielen Lichtern schneller. Die braucht die Szene nicht, weil das Licht vorab berechnet ist. Handys wurden dort nicht gemessen. Godot (rund 9 MB), Unity und Unreal scheiden wegen
+  Größe, Kosten oder fehlendem Web-Export aus. WebGPU bringt hier nichts: Der neue Renderer von Three.js war im selben Vergleich langsamer als der bewährte.
+- **Die Stadt ist erfunden.** Alles Licht steht in einem Lichtbild, das Blender berechnet. Dazu kommen im Browser nasse Straßen mit Spiegelung, Zimmer hinter den
+  Fenstern, Gegenverkehr, Passanten, echte Rückspiegel und Laternen, deren Schein durchs Auto wandert.
 
 Geprüft und verworfen: Bestellen per Sprache (am iPhone unzuverlässig, am Android nicht lokal), Abfahrtstafel (die Zeilen mit Ziel und Preis
 blieben), Zeitband (daraus wurde „Dort sein um“), Türklingel (daraus wurde der QR-Code, der den Abholort kennt), Bestellung als ausfüllbarer Satz.
@@ -72,6 +85,8 @@ blieben), Zeitband (daraus wurde „Dort sein um“), Türklingel (daraus wurde 
 
 - Mit zwei Taxlern testen, die sonst wenig am Handy machen: Kommen sie ohne Hilfe durch die Demo?
 - Mit fünf Menschen über 65 testen: Verstehen sie den Unterschied zwischen „Gesendet“ und „Fix“? Was denken sie bei „Licht aus“?
+- Das drehbare Auto auf der Startseite auf denselben Handys prüfen: Scrollt die Seite ruckelfrei mit?
+- Die 3D-Fahrt auf einem günstigen Android und einem älteren iPhone prüfen: Wie viele Bilder je Sekunde, wird das Handy heiß, hält der Speicher, ist das Läuten zu hören?
 - Gelb und das gedämpfte Nachtlicht auf echten Handys prüfen, in der Sonne und im Dunkeln.
 - „Frei“ braucht ein frisches Lebenszeichen vom Fahrerhandy. Fehlt es, steht dort „Bitte ruf an“ statt „Frei“.
 - Das Licht darf bei Verspätung nicht sinken. Stattdessen steht dort in Worten „3 Minuten später als gedacht“.
@@ -122,7 +137,7 @@ angenommen / geplant / unterwegs → weitergegeben → angenommen bzw. geplant b
 - Ein Gegenvorschlag oder ein neues Ziel ist ein neues Angebot: Preis neu rechnen, der Fahrgast bestätigt noch einmal.
 - Ohne Ziel gibt es keinen Fixpreis, dann gilt „nach Taxameter“.
 - **Am Steuer wird nicht getippt.** Rollt das Auto, sind Annehmen und Status gesperrt; es gibt Ton und Ansage. Der
-  Fahrgast sieht „Fahrer ist gerade unterwegs und antwortet beim nächsten Halt“ und kann warten, anrufen oder zurückziehen.
+  Fahrgast sieht „Fahrer ist gerade unterwegs und antwortet, sobald er geparkt hat“ und kann warten, anrufen oder zurückziehen.
   Steht das Auto, läuft die Anfrage nach 120 s ab; fährt es, nach 5 min.
 - Je Fahrer kann nur eine Fahrt aktiv sein. Annahme und Storno laufen als Transaktion, damit nichts doppelt passiert.
 - Vergisst der Fahrer „Fertig“, endet die Freigabe der Position von selbst (5 min nach Ankunft am Ziel, dazu eine harte Obergrenze).

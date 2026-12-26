@@ -9,6 +9,16 @@ export function rolleAusAdresse(): Rolle | undefined {
   return als === 'fahrer' ? 'fahrer' : als === 'fahrgast' || suche.has('ab') ? 'gast' : undefined
 }
 
+/** Wer den Fahrer spielt, sitzt im Taxi. Mit ?szene=aus sieht man nur das Handy. */
+export const mitSzene = () => new URLSearchParams(window.location.search).get('szene') !== 'aus'
+
+/** Mit ?grafik=aus bleibt es bei Standbildern, mit ?grafik=an kommt die 3D-Szene auch ohne Grafikchip. */
+export const grafikwunsch = new URLSearchParams(window.location.search).get('grafik')
+
+/** Beim Neuladen bleibt man in derselben Rolle und Ansicht. */
+export const merkeAdresse = (rolle: Rolle, szene: boolean) =>
+  window.history.replaceState(null, '', `?als=${rolle === 'gast' ? 'fahrgast' : 'fahrer'}${szene ? '' : '&szene=aus'}${grafikwunsch ? `&grafik=${encodeURIComponent(grafikwunsch)}` : ''}`)
+
 let welt: Welt = neueWelt(Date.now(), rolleAusAdresse())
 const hoerer = new Set<() => void>()
 let uhr: ReturnType<typeof setInterval> | undefined

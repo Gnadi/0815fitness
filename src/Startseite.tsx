@@ -2,9 +2,10 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { AutoBild, schildLage, Strasse } from './bausteine/AutoBild'
 import { lackStil, musterWagen, setzeAuftritt, useAuftritt, VORGABE, type Auftritt } from './bausteine/auftritt'
 import { Gross } from './bausteine/Gross'
-import { Kennzeichen } from './bausteine/Kennzeichen'
+import { Kennzeichen, KennzeichenInhalt } from './bausteine/Kennzeichen'
 import { Marke } from './bausteine/Marke'
 import { Zusage } from './bausteine/Zusage'
+import { useDrehauto } from './start/Drehauto'
 import { AUTOFARBEN, KLASSEN, MODELLE, modelleVon, type Autofarbe, type Klasse, type Wagen } from './shared/auto'
 
 const QUELLTEXT = 'https://github.com/Gnadi/0815fitness'
@@ -33,15 +34,22 @@ export function Startseite() {
   const stufe = useAufgehen()
   const wagen = musterWagen(auftritt)
   const [schildX, schildY] = schildLage(wagen.modell)
+  const dreh = useDrehauto(wagen)
+  const weg = dreh.phase !== 'oben'
   const auto = (licht: 'front' | 'an') => <AutoBild wagen={wagen} licht={licht} kennzeichen="L DEMO 1" />
 
   return (
-    <main className="start" style={lackStil(auftritt.lack)}>
+    <main className="start" ref={dreh.seite} style={lackStil(auftritt.lack)}>
       <section className="buehne" data-licht={stufe === 2 ? 'an' : 'aus'}>
         <div className="wort"><Gross text="taksi" /></div>
-        <div className="parkplatz" style={{ '--x': `${schildX * 100}%`, '--y': `${schildY * 100}%` } as CSSProperties}>
+        <div className="parkplatz" style={{ '--x': `${schildX * 100}%`, '--y': `${schildY * 100}%`, '--hoch': schildY } as CSSProperties}>
           <div className="strahl" />
-          <AutoBild wagen={wagen} licht={stufe === 2 ? 'tag' : stufe ? 'an' : 'front'} stufen={['front', 'an', 'tag']} kennzeichen="L DEMO 1" />
+          <div className="autostand" ref={dreh.kopf} data-bild={dreh.dreht ? 'aus' : 'an'}>
+            <AutoBild wagen={wagen} licht={stufe === 2 ? 'tag' : stufe ? 'an' : 'front'} stufen={['front', 'an', 'tag']} kennzeichen="L DEMO 1" />
+          </div>
+          {dreh.geht && stufe === 2 && !weg && <div className="griff" {...dreh.griff} />}
+          {dreh.geht && stufe === 2 && !weg && <p className="ziehen" data-weg={dreh.gedreht || undefined}>{dreh.laedt ? '3D-Modell lädt …' : <><Pfeile />Zum Drehen am Auto ziehen</>}</p>}
+          {dreh.phase === 'unten' && <div className="fort"><p>Dein Taxi parkt ganz unten.</p><button type="button" className="knopf" onClick={() => void dreh.fahre('oben', true)}>Zurückholen</button></div>}
         </div>
         <div className="unten">
           <h1>Die Bestellseite für dein Taxiunternehmen</h1>
@@ -74,16 +82,25 @@ export function Startseite() {
           <div><dt>Was kostet es?</dt><dd>taksi ist gratis, auch Provision verlangen wir keine. Der Fahrgast zahlt bei dir im Auto. Unsere laufenden Kosten sollen Spenden decken.</dd></div>
           <div><dt>Was brauchen meine Fahrgäste?</dt><dd>Ein Handy mit Internet. Sie öffnen deine Seite über einen Link oder einen QR-Code und müssen nichts installieren.</dd></div>
           <div><dt>Können Fahrgäste vorbestellen?</dt><dd>Ja. Sie geben an, wann sie abgeholt werden oder am Ziel sein wollen. Die passende Abholzeit rechnet taksi aus.</dd></div>
-          <div><dt>Wie höre ich eine Bestellung?</dt><dd>Dein Handy läutet und sagt Abholung und Ziel an. Annehmen kannst du, sobald das Auto steht.</dd></div>
+          <div><dt>Wie höre ich eine Bestellung?</dt><dd>Dein Handy läutet und sagt Abholung und Ziel an. Annehmen kannst du, sobald du geparkt hast.</dd></div>
           <div><dt>Wer bekommt die Fahrt?</dt><dd>Alle freien Kollegen im Unternehmen sehen sie gleichzeitig, und wer zuerst zusagt, fährt. Danach kannst du die Fahrt noch an Kollegen weitergeben.</dd></div>
           <div><dt>Was ist mit Leuten, die anrufen?</dt><dd>Die können weiter anrufen. Du trägst Abholung und Ziel ein, dann sehen deine Kollegen, dass du besetzt bist.</dd></div>
           <div><dt>Sehen Fahrgäste, wo ich stehe?</dt><dd>Ja, ab dem Zeitpunkt, zu dem du zu ihnen losfährst. Davor bekommen sie eine ungefähre Wartezeit angezeigt.</dd></div>
         </dl>
       </section>
-      <footer><Marke /><p>Freie Software unter der <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL</a>, im Aufbau. Alle Namen, Zeiten und Preise auf dieser Seite sind Beispiele. <a href={`${QUELLTEXT}/blob/main/docs/QUELLEN.md`}>Wer die Automodelle gebaut hat</a></p><a href={QUELLTEXT}>Quelltext</a><a href="/demo">Zur Demo</a></footer>
+      {weg && (
+        <section className="bucht" aria-label="Parkplatz">
+          <div><p>Hier parkt dein Taxi.</p><button type="button" className="knopf" disabled={dreh.phase !== 'unten'} onClick={() => void dreh.fahre('oben')}>Wieder nach oben fahren</button></div>
+          <div className="luecke"><div className="linien" /><div className="autostand" ref={dreh.bucht} />{dreh.phase === 'unten' && <div className="griff" {...dreh.griff} />}</div>
+        </section>
+      )}
+      <footer><Marke /><p>Freie Software unter der <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL</a>, im Aufbau. Alle Namen, Zeiten und Preise auf dieser Seite sind Beispiele. <a href={`${QUELLTEXT}/blob/main/docs/QUELLEN.md`}>Wer die Automodelle und Figuren gebaut hat</a></p><a href={QUELLTEXT}>Quelltext</a><a href="/demo">Zur Demo</a></footer>
+      <div className="fahrbahn" ref={dreh.bahn} aria-hidden="true"><svg ref={dreh.tafel} viewBox="0 0 520 120" width="0" height="0"><KennzeichenInhalt text="L DEMO 1" /></svg></div>
     </main>
   )
 }
+
+const Pfeile = () => <svg viewBox="0 0 30 14" width="30" height="14" aria-hidden="true"><path d="M8 1 2 7l6 6M22 1l6 6-6 6M2 7h26" fill="none" stroke="currentColor" strokeWidth="2.2" /></svg>
 
 /** Ein Bild vom Handy, zum Anschauen. Vorgelesen werden Titel und Satz. */
 const Moment = ({ nr, licht, handy, titel, satz, children }: { nr: number; licht: number; handy: string; titel: string; satz: string; children: React.ReactNode }) => (

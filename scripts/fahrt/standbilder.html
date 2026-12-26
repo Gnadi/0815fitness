@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><!-- Leere Seite für standbilder.mjs und zum Ausprobieren der Szene ohne App. --><body style="margin:0;background:#000"><canvas id="c" style="width:100vw;height:100vh;display:block"></canvas><script type="module">
+import { Buehne } from '/src/demo/fahrt/buehne.ts'
+window.fehler = []
+try { const b = await Buehne.lade(document.getElementById('c'), { software: true }); b.groesse(innerWidth, innerHeight); window.b = b } catch (e) { window.fehler.push(String(e.stack || e)) }
+window.fertig = true
+</script>

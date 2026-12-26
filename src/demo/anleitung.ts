@@ -5,7 +5,7 @@ import { aktiveFahrt, anfragenFuer, fahrerVon, fahrtVon, rollt, type Welt } from
 
 /** Was der Fahrgast vor dem Bestellen gerade vor sich hat. */
 export type Wahl = 'abholung' | 'ziel' | 'bestellen'
-export type Tat = 'testbestellung' | 'einsteigen' | 'vorspulen' | 'frei' | 'neu' | 'tauschen'
+export type Tat = 'warten' | 'testbestellung' | 'einsteigen' | 'vorspulen' | 'frei' | 'neu' | 'tauschen'
 export interface Knopf { text: string; tat: Tat; fahrtId?: string }
 export interface Anleitung {
   /** 1 bis `SCHRITTE`. Danach ist die Runde geschafft. */
@@ -17,6 +17,7 @@ export interface Anleitung {
 export const SCHRITTE = 6
 const sag = (schritt: number, text: string, ...knoepfe: Knopf[]): Anleitung => ({ schritt, text, knoepfe })
 const spule = (fahrtId: string, text = 'Vorspulen'): Knopf => ({ text, tat: 'vorspulen', fahrtId })
+const WARTEN: Knopf = { text: 'Auf Fahrgäste warten', tat: 'warten' }
 const TEST: Knopf = { text: 'Testbestellung schicken', tat: 'testbestellung' }
 
 export const anleitung = (w: Welt, wahl: Wahl): Anleitung => (w.rolle === 'gast' ? fuerGast(w, wahl) : fuerFahrer(w))
@@ -66,5 +67,6 @@ function fuerFahrer(w: Welt): Anleitung {
   if (g?.status === 'fertig' && meine) return sag(SCHRITTE + 1, 'Geschafft! So läuft eine Fahrt für dich als Fahrer ab.', { text: 'Weiter als Fahrgast', tat: 'tauschen' }, { ...TEST, text: 'Noch eine Bestellung' })
   if (g?.status === 'abgelaufen') return sag(1, 'Zwei Minuten lang hat niemand geantwortet. Der Fahrgast muss jetzt anrufen.', TEST)
   if (g && !meine) return sag(1, `${fahrerVon(w, g.fahrerId)?.name ?? 'Niemand'} fährt diesmal. Du bist frei für die nächste Bestellung.`, TEST)
-  return sag(1, `Du bist ${ich.name} und fährst Taxi. Schick dir eine Testbestellung, dann läutet dein Handy.`, TEST)
+  if (w.meldetSich !== undefined) return sag(1, 'Du stehst am Standplatz und bist frei. Gleich läutet dein Handy.')
+  return sag(1, `Du bist ${ich.name} und sitzt in deinem Taxi. Das Handy steckt rechts neben dem Lenkrad.`, WARTEN)
 }

@@ -5,9 +5,11 @@ import { Marke } from '../bausteine/Marke'
 import { anleitung, SCHRITTE, type Knopf, type Wahl } from './anleitung'
 import { FahrerAnsicht } from './FahrerAnsicht'
 import { FahrgastAnsicht } from './FahrgastAnsicht'
-import { rolleAusAdresse, tue, useWelt, vonVorn } from './speicher'
+import { merkeAdresse, mitSzene, rolleAusAdresse, tue, useWelt, vonVorn } from './speicher'
 import { useLinien } from './strecken'
-import { fahrtVon, handle, setzeDienst, tausche, testbestellung, vorspulen, type Rolle, type Welt } from './welt'
+import { Taxi } from './Taxi'
+import { wecke } from './ton'
+import { fahrtVon, handle, setzeDienst, tausche, testbestellung, vorspulen, warteAufFahrgast, type Rolle, type Welt } from './welt'
 
 const BREIT = '(min-width: 900px)'
 
@@ -22,7 +24,7 @@ function useBreit() {
   return breit
 }
 
-/** Alles Graue gehört zur Demo, alles im Handy ist die App. */
+/** Alles Graue und das Taxi gehören zur Demo, alles im Handy ist die App. */
 export default function Demo() {
   const w = useWelt()
   useLinien(w)
@@ -30,6 +32,7 @@ export default function Demo() {
   const [gewaehlt, setGewaehlt] = useState(() => rolleAusAdresse() !== undefined)
   const [wahl, setWahl] = useState<Wahl>('ziel')
   const [hinweis, setHinweis] = useState('')
+  const [sitzt, setSitzt] = useState(mitSzene)
   // „Von vorn“ soll auch halb ausgefüllte Formulare leeren.
   const [durchgang, setDurchgang] = useState(0)
 
@@ -41,18 +44,20 @@ export default function Demo() {
   }, [hinweis])
 
   const spiele = (rolle: Rolle) => {
+    wecke()
     if (gewaehlt && rolle === w.rolle) return
     tue((x) => tausche(x, rolle))
     setGewaehlt(true)
-    // Beim Neuladen bleibt man in derselben Rolle.
-    window.history.replaceState(null, '', `?als=${rolle === 'gast' ? 'fahrgast' : 'fahrer'}`)
+    merkeAdresse(rolle, sitzt)
   }
   if (!gewaehlt) return <Auswahl spiele={spiele} />
 
   const tat = ({ tat: was, fahrtId = '' }: Knopf) => {
+    wecke()
     if (was === 'tauschen') return spiele(w.rolle === 'gast' ? 'fahrer' : 'gast')
     const geht = tue((x): Welt | null => {
       switch (was) {
+        case 'warten': return warteAufFahrgast(x)
         case 'testbestellung': return testbestellung(x)
         case 'vorspulen': return vorspulen(x, fahrtId)
         case 'einsteigen': return handle(x, fahrtId, { typ: 'einsteigen', fahrerId: fahrtVon(x, fahrtId)?.fahrerId ?? '' })
@@ -64,6 +69,7 @@ export default function Demo() {
   }
 
   const a = anleitung(w, wahl)
+  const imTaxi = sitzt && w.rolle === 'fahrer'
   const handy = (rolle: Rolle, ansicht: ReactNode) => (breit || w.rolle === rolle) && (
     <Handy titel={rolle === 'gast' ? 'Handy vom Fahrgast' : 'Handy vom Fahrer'} selbst={w.rolle === rolle} breit={breit} uebernimm={() => spiele(rolle)}>{ansicht}</Handy>
   )
@@ -79,13 +85,15 @@ export default function Demo() {
       </header>
       <section className="anleitung" aria-label="Anleitung">
         <div>
-          <p className="stand"><b>Demo</b>{a.schritt > SCHRITTE ? 'Fertig' : `Schritt ${a.schritt} von ${SCHRITTE}`}<span aria-hidden="true">{Array.from({ length: SCHRITTE }, (_, i) => <i key={i} data-voll={i < a.schritt ? '' : undefined} />)}</span></p>
+          <p className="stand"><b>Demo</b>{a.schritt > SCHRITTE ? 'Fertig' : `Schritt ${a.schritt} von ${SCHRITTE}`}<span aria-hidden="true">{Array.from({ length: SCHRITTE }, (_, i) => <i key={i} data-voll={i < a.schritt ? '' : undefined} />)}</span>
+            {w.rolle === 'fahrer' && <button type="button" onClick={() => { setSitzt(!sitzt); merkeAdresse('fahrer', !sitzt) }}>{sitzt ? 'Ohne Szene' : 'Im Taxi zeigen'}</button>}</p>
           <p className="ansage" role="status">{a.text}</p>
         </div>
         {a.knoepfe.length > 0 && <div className="tun">{a.knoepfe.map((k, i) => <button key={k.tat} type="button" className={i ? 'knopf' : 'knopf haupt'} onClick={() => tat(k)}>{k.text}</button>)}</div>}
       </section>
-      <main className="flaechen" key={durchgang}>
-        {handy('fahrer', <FahrerAnsicht w={w} melde={setHinweis} stumm={w.rolle !== 'fahrer'} />)}
+      <main className={imTaxi ? 'flaechen im-taxi' : 'flaechen'} key={imTaxi ? 'taxi' : durchgang}>
+        {imTaxi ? <Taxi w={w} melde={setHinweis}><FahrerAnsicht key={durchgang} w={w} melde={setHinweis} stumm={false} /></Taxi>
+          : handy('fahrer', <FahrerAnsicht w={w} melde={setHinweis} stumm={w.rolle !== 'fahrer'} />)}
         {handy('gast', <FahrgastAnsicht w={w} melde={setHinweis} beiWahl={setWahl} />)}
       </main>
       <p className={`meldung${hinweis ? ' da' : ''}`} role="status">{hinweis}</p>

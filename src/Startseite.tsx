@@ -4,123 +4,97 @@ import { lackStil, musterWagen, setzeAuftritt, useAuftritt, VORGABE, type Auftri
 import { Gross } from './bausteine/Gross'
 import { Kennzeichen } from './bausteine/Kennzeichen'
 import { Marke } from './bausteine/Marke'
-import { Wartebalken, Zusage } from './bausteine/Zusage'
-import { ort, route } from './demo/karte-daten'
+import { Zusage } from './bausteine/Zusage'
 import { AUTOFARBEN, KLASSEN, MODELLE, modelleVon, type Autofarbe, type Klasse, type Wagen } from './shared/auto'
-import { abholungFuer, aufViertel } from './shared/verteilung'
-import { alsEingabe, ausEingabe, MINUTE, uhrzeit, VIERTELSTUNDEN, wandzeit } from './shared/zeit'
 
 const QUELLTEXT = 'https://github.com/Gnadi/0815fitness'
 const LACKE: [string, string][] = [['#1f3b57', 'Nachtblau'], ['#17493a', 'Tannengrün'], ['#6b1f2a', 'Weinrot'], ['#4a2a55', 'Aubergine'], ['#33383d', 'Graphit']]
-/** 05:00 bis 23:45 in Viertelstunden. */
-const UHRZEITEN = VIERTELSTUNDEN.slice(20)
-const TERMINE = [['klinikum', 'Kepler Uniklinikum'], ['pluscity', 'PlusCity'], ['flughafen', 'Flughafen Linz']] as const
-
-/** Erst geht das Dachschild an (1), dann breitet sich von dort das Gelb aus (2). Beim Öffnen steht das Auto kurz im Dunkeln. */
-function useAufgehen(an: boolean) {
+/** Beim Öffnen steht das Auto kurz im Dunkeln, dann geht das Dachschild an (1), und von dort breitet sich das Gelb aus (2). */
+function useAufgehen() {
   const [stufe, setStufe] = useState<0 | 1 | 2>(0)
-  const [offen, setOffen] = useState(false)
   useEffect(() => {
     const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const uhren = !an ? [setTimeout(() => setStufe(0), 0)]
-      : [setTimeout(() => setStufe((s) => (s ? s : 1)), ruhig || offen ? 0 : 450), setTimeout(() => { setStufe(2); setOffen(true) }, ruhig ? 0 : offen ? 500 : 1500)]
+    const uhren = [setTimeout(() => setStufe(1), ruhig ? 0 : 450), setTimeout(() => setStufe(2), ruhig ? 0 : 1500)]
     return () => uhren.forEach(clearTimeout)
-  }, [an, offen])
+  }, [])
   return stufe
 }
 
-/** Die Startseite ist selbst ein Dachschild: Wer den Schalter umlegt, sieht, was seine Fahrgäste sehen. */
+const ZurDemo = () => (
+  <div className="tun">
+    <a className="knopf haupt" href="/demo?als=fahrer">Demo als Fahrer starten</a>
+    <a className="knopf haupt" href="/demo?als=fahrgast">Demo als Fahrgast starten</a>
+  </div>
+)
+
+/** Erklärt Taxiunternehmen, was taksi ist. Bedienen kann man die App nur in der Demo, hier sind Bilder davon. */
 export function Startseite() {
   const auftritt = useAuftritt()
-  const [an, setAn] = useState(true)
-  const stufe = useAufgehen(an)
+  const stufe = useAufgehen()
   const wagen = musterWagen(auftritt)
   const [schildX, schildY] = schildLage(wagen.modell)
   const auto = (licht: 'front' | 'an') => <AutoBild wagen={wagen} licht={licht} kennzeichen="L DEMO 1" />
-  const [wieder] = useState(() => uhrzeit(aufViertel(Date.now() + 20 * MINUTE)))
 
   return (
-    <main className="start" data-licht={an ? 'an' : 'aus'} style={lackStil(auftritt.lack)}>
+    <main className="start" style={lackStil(auftritt.lack)}>
       <section className="buehne" data-licht={stufe === 2 ? 'an' : 'aus'}>
-        <header><a href={QUELLTEXT}>Quelltext</a></header>
         <div className="wort"><Gross text="taksi" /></div>
         <div className="parkplatz" style={{ '--x': `${schildX * 100}%`, '--y': `${schildY * 100}%` } as CSSProperties}>
           <div className="strahl" />
           <AutoBild wagen={wagen} licht={stufe === 2 ? 'tag' : stufe ? 'an' : 'front'} stufen={['front', 'an', 'tag']} kennzeichen="L DEMO 1" />
         </div>
         <div className="unten">
-          <p className="lage" aria-live="polite">{an ? <><b>Licht an:</b> Jemand ist frei.</> : <><b>Licht aus:</b> Alle unterwegs, wieder frei gegen {wieder}.</>} <span>Das ist ein Beispiel, echte Taxis kannst du hier noch nicht bestellen.</span></p>
           <h1>Die Bestellseite für dein Taxiunternehmen</h1>
-          <p>Deine Fahrgäste sehen, ob gerade jemand frei ist, und bestellen zum Fixpreis. Für dich ist taksi gratis.</p>
-          <div className="tun">
-            <button type="button" className="kippe" role="switch" aria-checked={an} onClick={() => setAn(!an)}><i aria-hidden="true" /><span><b>Du bist der Fahrer.</b>{an ? 'Schalte das Licht aus.' : 'Schalte das Licht ein.'}</span></button>
-            <a className="knopf haupt" href="/demo?ab=hauptplatz">Als Fahrgast bestellen</a>
-          </div>
+          <p>Deine Fahrgäste bestellen am Handy, und bei dir und deinen Fahrern läutet es. Wer zuerst annimmt, fährt. taksi ist gratis.</p>
+          <ZurDemo />
+          <p className="dazu">Die Demo dauert zwei Minuten und braucht keine Anmeldung. Es kommt kein echtes Taxi.</p>
         </div>
       </section>
 
       <section className="ablauf" aria-labelledby="ablauf">
-        <h2 id="ablauf">Was dein Fahrgast nach dem Bestellen sieht</h2>
+        <h2 id="ablauf">So läuft eine Bestellung ab</h2>
         <ol>
-          <Moment licht={0} titel="Gesendet" satz="Deine freien Fahrer haben die Bestellung am Handy und können zusagen."><Zusage fix={false}><h3>Wir warten auf eine Zusage.</h3><Wartebalken anteil={0.7} /><p>Wenn jemand zusagt, siehst du hier Name, Auto und Kennzeichen.</p></Zusage></Moment>
-          <Moment licht={0} titel="Fix" satz="Ayla hat angenommen. Der Fahrgast sieht ihren Namen und ihr Auto."><Zusage fix><h3>Ayla hat zugesagt.</h3><Strasse>{auto('front')}</Strasse></Zusage></Moment>
-          <Moment licht={0.55} titel="Unterwegs" satz="Während das Auto näher kommt, füllt sich der Bildschirm mit Gelb."><Zusage fix><h3>Ayla kommt.</h3><p className="minuten"><b>4</b> min</p><Strasse nah={0.8}>{auto('front')}</Strasse></Zusage></Moment>
-          <Moment licht={1} titel="Da" satz="Der Bildschirm ist ganz gelb und zeigt groß das Kennzeichen."><Zusage fix><h3>Ayla ist da.</h3><Strasse>{auto('an')}</Strasse><Kennzeichen text="L DEMO 1" riesig /></Zusage></Moment>
+          <Moment nr={1} licht={1} handy="Handy vom Fahrgast" titel="Dein Fahrgast bestellt" satz="Er sieht, dass jemand frei ist, wählt sein Ziel und kennt den Preis schon vor der Fahrt.">
+            <Gross text="Frei" /><p className="ziel">Hauptplatz nach Hauptbahnhof</p><p className="preis">€ 12,60</p><p className="taste">Bestellen</p>
+          </Moment>
+          <Moment nr={2} licht={1} handy="Dein Handy" titel="Dein Handy läutet" satz="Es sagt Abholung und Ziel an. Du drückst auf „Annehmen“, dann gehört die Fahrt dir.">
+            <p>Neue Fahrt</p><p className="ziel">Hauptplatz nach Hauptbahnhof</p><p className="preis">€ 12,60</p><p className="taste">Annehmen</p>
+          </Moment>
+          <Moment nr={3} licht={0.55} handy="Handy vom Fahrgast" titel="Dein Fahrgast wartet" satz="Er sieht deinen Namen, dein Auto und wie viele Minuten es noch dauert."><Zusage fix><p className="wer">Ayla kommt.</p><p className="minuten"><b>4</b> min</p><Strasse nah={0.8}>{auto('front')}</Strasse></Zusage></Moment>
+          <Moment nr={4} licht={1} handy="Handy vom Fahrgast" titel="Du bist da" satz="Am Kennzeichen erkennt er dein Taxi. Bezahlt wird bei dir im Auto."><Zusage fix><p className="wer">Ayla ist da.</p><Strasse>{auto('an')}</Strasse><Kennzeichen text="L DEMO 1" riesig /></Zusage></Moment>
         </ol>
       </section>
 
-      <Rechner />
-      <Muster auftritt={auftritt} an={an} />
+      <Muster auftritt={auftritt} />
 
       <section className="fragen" aria-labelledby="fragen">
         <h2 id="fragen">Fragen und Antworten</h2>
         <dl>
+          <div><dt>Kann ich mein Unternehmen schon anmelden?</dt><dd>Noch nicht, taksi ist im Aufbau. Ausprobieren kannst du es in der Demo mit einem erfundenen Unternehmen. Zum Mitbauen suchen wir ein Taxiunternehmen in Linz mit ein paar Fahrern und einer gemeinsamen Konzession. <a href={`${QUELLTEXT}/issues`}>Schreib uns auf GitHub</a>.</dd></div>
           <div><dt>Was kostet es?</dt><dd>taksi ist gratis, auch Provision verlangen wir keine. Der Fahrgast zahlt bei dir im Auto. Unsere laufenden Kosten sollen Spenden decken.</dd></div>
+          <div><dt>Was brauchen meine Fahrgäste?</dt><dd>Ein Handy mit Internet. Sie öffnen deine Seite über einen Link oder einen QR-Code und müssen nichts installieren.</dd></div>
+          <div><dt>Können Fahrgäste vorbestellen?</dt><dd>Ja. Sie geben an, wann sie abgeholt werden oder am Ziel sein wollen. Die passende Abholzeit rechnet taksi aus.</dd></div>
           <div><dt>Wie höre ich eine Bestellung?</dt><dd>Dein Handy läutet und sagt Abholung und Ziel an. Annehmen kannst du, sobald das Auto steht.</dd></div>
           <div><dt>Wer bekommt die Fahrt?</dt><dd>Alle freien Kollegen im Unternehmen sehen sie gleichzeitig, und wer zuerst zusagt, fährt. Danach kannst du die Fahrt noch an Kollegen weitergeben.</dd></div>
           <div><dt>Was ist mit Leuten, die anrufen?</dt><dd>Die können weiter anrufen. Du trägst Abholung und Ziel ein, dann sehen deine Kollegen, dass du besetzt bist.</dd></div>
           <div><dt>Sehen Fahrgäste, wo ich stehe?</dt><dd>Ja, ab dem Zeitpunkt, zu dem du zu ihnen losfährst. Davor bekommen sie eine ungefähre Wartezeit angezeigt.</dd></div>
-          <div><dt>Kann ich morgen anfangen?</dt><dd>Leider nein, taksi ist noch ein Prototyp mit einem erfundenen Betrieb. Zum Mitbauen suchen wir ein Taxiunternehmen in Linz mit ein paar Fahrern und einer gemeinsamen Konzession. <a href={`${QUELLTEXT}/issues`}>Schreib uns auf GitHub</a>.</dd></div>
         </dl>
       </section>
-      <footer><Marke /><p>Freie Software unter der <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL</a>, im Aufbau. Alle Namen, Zeiten und Preise auf dieser Seite sind Beispiele. <a href={`${QUELLTEXT}/blob/main/docs/QUELLEN.md`}>Wer die Automodelle gebaut hat</a></p><a href="/demo?ab=hauptplatz">Zur Klick-Demo</a></footer>
+      <footer><Marke /><p>Freie Software unter der <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL</a>, im Aufbau. Alle Namen, Zeiten und Preise auf dieser Seite sind Beispiele. <a href={`${QUELLTEXT}/blob/main/docs/QUELLEN.md`}>Wer die Automodelle gebaut hat</a></p><a href={QUELLTEXT}>Quelltext</a><a href="/demo">Zur Demo</a></footer>
     </main>
   )
 }
 
-const Moment = ({ licht, titel, satz, children }: { licht: number; titel: string; satz: string; children: React.ReactNode }) => (
-  <li style={{ '--stand': `${licht * 100}%` } as CSSProperties} data-licht={licht === 1 ? 'an' : 'aus'}>
-    <div className="feldbild">{children}</div>
-    <h3>{titel}</h3>
+/** Ein Bild vom Handy, zum Anschauen. Vorgelesen werden Titel und Satz. */
+const Moment = ({ nr, licht, handy, titel, satz, children }: { nr: number; licht: number; handy: string; titel: string; satz: string; children: React.ReactNode }) => (
+  <li>
+    <div className="bild" aria-hidden="true"><div style={{ '--stand': `${licht * 100}%` } as CSSProperties} data-licht={licht === 1 ? 'an' : 'aus'}>{children}</div><span>{handy}</span></div>
+    <h3><i>{nr}</i>{titel}</h3>
     <p>{satz}</p>
   </li>
 )
 
-/** „Ich muss um neun dort sein“: Aus dem Termin wird die Abholzeit, für jedes Ziel eine andere. */
-function Rechner() {
-  const [termin, setTermin] = useState(() => {
-    const w = wandzeit(Date.now() + 24 * 60 * MINUTE)
-    return ausEingabe(`${w.jahr}-${String(w.monat).padStart(2, '0')}-${String(w.tag).padStart(2, '0')}T09:00`)!
-  })
-  return (
-    <section className="rechner" aria-labelledby="rechner">
-      <div>
-        <h2 id="rechner">Wann muss das Taxi da sein?</h2>
-        <p>Fahrgäste können angeben, wann sie am Ziel sein müssen. taksi rechnet Fahrzeit und zehn Minuten Reserve zurück und schlägt eine Abholzeit vor.</p>
-        <label className="feld"><span>Ich muss dort sein um</span>
-          <select value={alsEingabe(termin).slice(11)} onChange={(e) => { const t = ausEingabe(`${alsEingabe(termin).slice(0, 10)}T${e.target.value}`); if (t !== null) setTermin(t) }}>
-            {UHRZEITEN.map((t) => <option key={t}>{t}</option>)}
-          </select>
-        </label>
-      </div>
-      <ul aria-live="polite">
-        {TERMINE.map(([id, name]) => <li key={id}><span>{name}<small>ab {ort('hauptplatz').name}, {Math.ceil(route('hauptplatz', id).dauer / MINUTE)} min Fahrt</small></span><b>{uhrzeit(abholungFuer(termin, route('hauptplatz', id).dauer))}</b></li>)}
-      </ul>
-    </section>
-  )
-}
-
-function Muster({ auftritt, an }: { auftritt: Auftritt; an: boolean }) {
+function Muster({ auftritt }: { auftritt: Auftritt }) {
   const wagen = musterWagen(auftritt)
   const setzeWagen = (neu: Partial<Wagen>) => setzeAuftritt({ ...auftritt, wagen: { ...wagen, ...neu } })
   const klasse = MODELLE[wagen.modell].klasse
@@ -129,8 +103,8 @@ function Muster({ auftritt, an }: { auftritt: Auftritt; an: boolean }) {
   return (
     <section className="muster" aria-labelledby="muster">
       <div>
-        <h2 id="muster">Probier es mit deinem Namen und deinem Auto</h2>
-        <p>Die Startseite und die Demo übernehmen deine Angaben sofort, und in der Demo fährt Ayla deinen Wagen. Gespeichert wird alles in deinem Browser.</p>
+        <h2 id="muster">So sieht es mit deinem Namen und deinem Auto aus</h2>
+        <p>Trag hier den Namen ein und wähl Farbe und Auto. Die Demo übernimmt deine Angaben. Gespeichert werden sie nur in deinem Browser.</p>
         <label className="feld"><span>Name deines Unternehmens</span>
           <input maxLength={32} value={name} placeholder={VORGABE.name} autoComplete="off" onChange={(e) => { setName(e.target.value); setzeAuftritt({ ...auftritt, name: e.target.value }) }} />
         </label>
@@ -152,7 +126,7 @@ function Muster({ auftritt, an }: { auftritt: Auftritt; an: boolean }) {
           {(Object.keys(AUTOFARBEN) as Autofarbe[]).map((farbe) => <button key={farbe} type="button" aria-pressed={wagen.farbe === farbe} aria-label={AUTOFARBEN[farbe].name} title={AUTOFARBEN[farbe].name} style={{ background: AUTOFARBEN[farbe].hex }} onClick={() => setzeWagen({ farbe })} />)}
         </div>
       </div>
-      <a className="tuer" href="/demo?ab=hauptplatz"><small>Muster</small><AutoBild wagen={wagen} licht={an ? 'tag' : 'front'} stufen={['front', 'tag']} kennzeichen="L DEMO 1" /><b>{auftritt.name}</b><span>In der Demo öffnen</span></a>
+      <a className="tuer" href="/demo?als=fahrgast"><small>Beispiel</small><AutoBild wagen={wagen} licht="tag" kennzeichen="L DEMO 1" /><b>{auftritt.name}</b><span>Demo mit deinen Angaben starten</span></a>
     </section>
   )
 }

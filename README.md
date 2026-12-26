@@ -21,10 +21,12 @@ wird er dunkel. Hat ein Fahrer zugesagt und ist unterwegs, füllt er sich wieder
 
 ## Was die Demo zeigt
 
-Am Computer stehen Fahrgast und Fahrer nebeneinander, am Handy schaltet man oben um.
+Man spielt den Fahrer (`/demo?als=fahrer`) oder den Fahrgast (`/demo?als=fahrgast`), die andere Seite handelt von selbst. Eine Anleitung sagt bei jedem
+Schritt, was zu tun ist. Am Computer liegen beide Handys nebeneinander. Die Rolle lässt sich auch mitten in der Fahrt wechseln.
 
 - Ziel antippen, Fixpreis sehen, bestellen; oder „Dort sein um“ angeben und die Abholzeit ausrechnen lassen
-- `/demo?ab=hauptplatz` spielt den QR-Code an einer Tür: Der Abholort steht schon fest
+- „Vorspulen“ überspringt das Warten, „Testbestellung schicken“ lässt einen erfundenen Fahrgast bestellen
+- `/demo?ab=bahnhof` spielt den QR-Code an einer Tür: Der Abholort steht schon fest
 - Name, Seitenfarbe und Auto des Unternehmens auf der Startseite wählen, die Demo übernimmt alles
 - Annehmen, ablehnen mit Grund, spätere Abholung vorschlagen
 - An einen Kollegen oder alle Freien weitergeben; Kollegen handeln von selbst
@@ -40,7 +42,7 @@ Punkt auf der Karte. Ziele weiter weg wählt man über den Ort und dann auf der 
 | | |
 |---|---|
 | `src/shared/` | Fahrtablauf, Tarif, Zeit, Fahrersuche. Reines TypeScript, später auch für die Cloud Functions |
-| `src/demo/` | Demo-Welt mit Fahrern und Uhr, beide Ansichten, Orte und Routen |
+| `src/demo/` | Demo-Welt mit Fahrern und Uhr, Anleitung (`anleitung.ts`), beide Ansichten, Orte und Routen |
 | `src/bausteine/` | Großschrift, Zieltafel, Zusagekarte, Ortswahl, Karte, Name und Farbe des Unternehmens |
 | `src/autos/` | Automodelle: 11 Modelle in 5 Klassen und 8 Farben, je mit vier Lichtern. Herkunft: [docs/QUELLEN.md](docs/QUELLEN.md) |
 | `scripts/autos/` | Lädt die 3D-Modelle und rendert sie mit Blender neu |

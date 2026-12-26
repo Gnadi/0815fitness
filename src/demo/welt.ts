@@ -23,7 +23,9 @@ export interface Welt {
   /** Uhrzeit in der Demo. Läuft schneller, solange ein Auto fährt. */
   uhr: number
   zeitraffer: number
-  /** Der Fahrer, den man selbst spielt. Die anderen handeln von allein. */
+  /** Wen man spielt. Die andere Seite handelt von allein, damit niemand zwischen zwei Handys wechseln muss. */
+  rolle: Rolle
+  /** Der Fahrer, der in der Fahreransicht zu sehen ist. Als Fahrer spielt man ihn selbst. */
   ich: string
   fahrer: Fahrer[]
   fahrten: Fahrt[]
@@ -36,6 +38,8 @@ export interface Welt {
   naechsteNr: number
 }
 
+export type Rolle = 'gast' | 'fahrer'
+
 export interface Bestellung {
   startId: string; zielId: string; personen: number
   gast: Fahrt['gast']
@@ -43,9 +47,9 @@ export interface Bestellung {
   abholung?: number
 }
 
-export function neueWelt(jetzt: number): Welt {
+export function neueWelt(jetzt: number, rolle: Rolle = 'fahrer'): Welt {
   return {
-    uhr: jetzt, zeitraffer: 20, ich: 'ayla', fahrten: [], ruhe: {}, fristen: {}, naechsteNr: 1,
+    uhr: jetzt, zeitraffer: 20, rolle, ich: 'ayla', fahrten: [], ruhe: {}, fristen: {}, naechsteNr: 1,
     fahrer: KOLLEGEN.map((k) => ({ ...k, dienst: 'frei' })),
   }
 }
@@ -200,45 +204,75 @@ export const setzeDienst = (w: Welt, fahrerId: string, dienst: Dienst): Welt => 
 
 /** Was ein Kollege als Nächstes tut, nachdem `ruhe` echte Millisekunden nichts passiert ist. */
 function kollegenzug(w: Welt, f: Fahrt, ruhe: number): Aktion | null {
+  const selbst = w.rolle === 'fahrer' ? w.ich : undefined
+  // Spielt man den Fahrgast, sagt zuerst der Fahrer zu, dessen Handy daneben zu sehen ist.
+  const reihung = (k: Fahrer) => (k.id === w.ich ? -1 : dauerBis(w, k, f.startId))
   const naechster = (ids: string[]) => w.fahrer
-    .filter((k) => ids.includes(k.id) && k.id !== w.ich && !rollt(k) && (f.art === 'vorbestellung' || istFrei(w, k)))
-    .sort((a, b) => dauerBis(w, a, f.startId) - dauerBis(w, b, f.startId))[0]
+    .filter((k) => ids.includes(k.id) && k.id !== selbst && !rollt(k) && (f.art === 'vorbestellung' || istFrei(w, k)))
+    .sort((a, b) => reihung(a) - reihung(b))[0]
 
   // Solange man selbst gefragt ist, mischt sich niemand ein.
-  if (f.status === 'angefragt' && !f.wartetAuf.includes(w.ich) && ruhe >= 4000) {
+  if (f.status === 'angefragt' && !(selbst && f.wartetAuf.includes(selbst)) && ruhe >= 4000) {
     const k = naechster(f.wartetAuf)
     return k ? { typ: 'annehmen', fahrerId: k.id } : null
   }
   if (f.weitergabe && ruhe >= 4000) {
-    if (istAngeboten(w, f, w.ich)) return null
+    if (selbst && istAngeboten(w, f, selbst)) return null
     const k = naechster(w.fahrer.filter((x) => istAngeboten(w, f, x.id)).map((x) => x.id))
     return k ? { typ: 'uebernehmen', fahrerId: k.id } : null
   }
-  if (f.weitergabe || !f.fahrerId || f.fahrerId === w.ich) return null
+  if (f.status === 'vorschlag' && w.rolle === 'fahrer' && ruhe >= 3000) return { typ: 'vorschlagBestaetigen' }
+  if (f.weitergabe || !f.fahrerId || f.fahrerId === selbst) return null
   const fahrer = fahrerVon(w, f.fahrerId)
   if (!fahrer || rollt(fahrer)) return null
   const fahrerId = fahrer.id
   const faellig = f.status === 'geplant' && istFrei(w, fahrer) && w.uhr + dauerBis(w, fahrer, f.startId) >= f.abholung
-  if ((f.status === 'angenommen' && ruhe >= 2500) || faellig) return { typ: 'losfahren', fahrerId }
+  if ((f.status === 'angenommen' && ruhe >= 4000) || faellig) return { typ: 'losfahren', fahrerId }
   if (f.status === 'unterwegs' && ruhe >= 1000) return { typ: 'angekommen', fahrerId }
-  if (f.status === 'da' && ruhe >= 3500) return { typ: 'einsteigen', fahrerId }
+  // Wer den Fahrgast spielt, steigt selbst ein. Nach einer halben Minute geht es auch so weiter.
+  if (f.status === 'da' && ruhe >= (w.rolle === 'gast' && f.id === w.gastFahrtId ? 30_000 : 3500)) return { typ: 'einsteigen', fahrerId }
   if (f.status === 'fahrt' && ruhe >= 1500) return { typ: 'beenden', fahrerId, zahlungsart: 'karte' }
   return null
 }
 
+/** Stellt die Uhr vor und bewegt dabei alle Autos. */
+const stelleVor = (w: Welt, dauer: number): Welt => ({
+  ...w, uhr: w.uhr + dauer,
+  fahrer: !w.fahrer.some(rollt) ? w.fahrer : w.fahrer.map((f) => {
+    if (!f.weg) return f
+    const vergangen = f.weg.vergangen + dauer
+    return vergangen >= f.weg.dauer ? { ...f, ortId: f.weg.nach, weg: undefined } : { ...f, weg: { ...f.weg, vergangen } }
+  }),
+})
+
+/** Überspringt das Warten: bis das Auto dieser Fahrt steht, bei einer Vorbestellung bis zum Losfahren. */
+export function vorspulen(w: Welt, fahrtId: string): Welt | null {
+  const f = fahrtVon(w, fahrtId)
+  const fahrer = fahrerVon(w, f?.fahrerId)
+  if (!f || !fahrer) return null
+  if (fahrer.weg) return stelleVor(w, restweg(fahrer))
+  return f.status === 'geplant' ? stelleVor(w, Math.max(0, f.abholung - dauerBis(w, fahrer, f.startId) - w.uhr)) : null
+}
+
+/** Man spielt ab jetzt die andere Seite. Eine laufende Fahrt geht weiter, eine beendete ist erledigt. */
+export function tausche(w: Welt, rolle: Rolle): Welt {
+  const f = fahrtVon(w, w.gastFahrtId)
+  return { ...w, rolle, gastFahrtId: f && istOffen(f) ? f.id : undefined, ich: (f && istOffen(f) && f.fahrerId) || w.ich }
+}
+
+const TESTGAESTE = [['hauptplatz', 'klinikum', 'Maria'], ['designcenter', 'bahnhof', 'Josef'], ['klinikum', 'pluscity', 'Elif'], ['jku', 'hauptplatz', 'Peter']] as const
+
+/** Wer den Fahrer spielt, lässt damit einen erfundenen Fahrgast bestellen. */
+export function testbestellung(w: Welt): Welt | null {
+  const [startId, zielId, name] = TESTGAESTE[(w.naechsteNr - 1) % TESTGAESTE.length]
+  return bestelle(w, { startId, zielId, personen: 1, gast: { name, telefon: '0660 000 00 00', notiz: '' } })
+}
+
 /** Lässt `echt` Millisekunden vergehen. */
 export function schritt(w: Welt, echt: number): Welt {
-  const inFahrt = w.fahrer.some(rollt)
-  const dauer = echt * (inFahrt ? w.zeitraffer : 1)
   let neu: Welt = {
-    ...w,
-    uhr: w.uhr + dauer,
+    ...stelleVor(w, echt * (w.fahrer.some(rollt) ? w.zeitraffer : 1)),
     ruhe: Object.fromEntries(w.fahrten.filter(istOffen).map((f) => [f.id, (w.ruhe[f.id] ?? 0) + echt])),
-    fahrer: !inFahrt ? w.fahrer : w.fahrer.map((f) => {
-      if (!f.weg) return f
-      const vergangen = f.weg.vergangen + dauer
-      return vergangen >= f.weg.dauer ? { ...f, ortId: f.weg.nach, weg: undefined } : { ...f, weg: { ...f.weg, vergangen } }
-    }),
   }
 
   for (const id of Object.keys(w.fristen)) {

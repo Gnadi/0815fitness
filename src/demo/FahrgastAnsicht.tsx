@@ -13,6 +13,7 @@ import { ANTWORTFRIST, istOffen, zeigtStandort, type Aktion, type Fahrt } from '
 import { euro } from '../shared/tarif'
 import { abholungFuer, aufFuenf, grobeWartezeit, wartezeitText } from '../shared/verteilung'
 import { alsEingabe, ausEingabe, MINUTE, naechsteTage, uhrzeit, VIERTELSTUNDEN, wandzeit, wann } from '../shared/zeit'
+import type { Wahl } from './anleitung'
 import { BETRIEB } from './betrieb'
 import { useOben, useTitel, useWach } from './blatt'
 import { KartenFenster } from './KartenFenster'
@@ -27,12 +28,12 @@ type Wann = 'jetzt' | 'dort' | 'ab'
 /** Nachts wäre volles Gelb im Gesicht zu grell. Nur wenn das Auto da ist, leuchtet es ganz. */
 export const istNacht = (uhr: number) => { const { stunde } = wandzeit(uhr); return stunde >= 22 || stunde < 5 }
 
-/** Ein QR-Code am Standplatz oder im Lokal kennt den Abholort schon: /demo?ab=hauptplatz */
-const vomCode = () => { const ab = new URLSearchParams(window.location.search).get('ab'); return BEKANNTE.some((o) => o.id === ab) ? ab! : undefined }
+/** Ein QR-Code am Standplatz oder im Lokal kennt den Abholort schon: /demo?ab=bahnhof. Sonst beginnt die Demo am Hauptplatz, damit man gleich ein Ziel wählen kann. */
+const vomCode = () => { const ab = new URLSearchParams(window.location.search).get('ab'); return BEKANNTE.some((o) => o.id === ab) ? ab! : 'hauptplatz' }
 
-export function FahrgastAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
+export function FahrgastAnsicht({ w, melde, beiWahl }: { w: Welt; melde: Melde; beiWahl: (wahl: Wahl) => void }) {
   const auftritt = useAuftritt()
-  const [startId, setStartId] = useState(vomCode)
+  const [startId, setStartId] = useState<string | undefined>(vomCode)
   const [zielId, setZielId] = useState<string>()
   const [feld, setFeld] = useState<'start' | 'ziel'>()
   const [modus, setModus] = useState<Wann>('jetzt')
@@ -43,6 +44,8 @@ export function FahrgastAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
   const fahrer = fahrt && zeigtStandort(fahrt) ? fahrerVon(w, fahrt.fahrerId) : undefined
   const freie = w.fahrer.filter((f) => istFrei(w, f) && f.plaetze >= personen).length
   const wieder = wiederFreiUm(w, personen)
+  const wahl: Wahl = feld === 'start' || !startId ? 'abholung' : feld === 'ziel' || !zielId ? 'ziel' : 'bestellen'
+  useEffect(() => beiWahl(wahl), [beiWahl, wahl])
   const strecken = useStrecken(w, startId && !fahrt ? [startId, ...(zielId ? [zielId] : haeufigeZiele(w, startId))] : [])
   const schrittName = fahrt ? `${fahrt.id}/${fahrt.status}` : `${feld ?? ''}/${startId ?? ''}/${zielId ?? ''}`
   const ref = useOben(schrittName)

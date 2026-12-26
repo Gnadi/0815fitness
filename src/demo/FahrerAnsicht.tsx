@@ -26,8 +26,10 @@ type Melde = (text: string) => void
 const minuten = (ms: number) => Math.max(1, Math.ceil(ms / MINUTE))
 const DIENSTE: [Dienst, string, string][] = [['frei', 'Frei', 'Licht an, Bestellungen kommen'], ['pause', 'Pause', 'Nur Vorbestellungen'], ['feierabend', 'Feierabend', 'Keine Bestellungen, das Team sieht dich nicht']]
 
-export function FahrerAnsicht({ w, melde }: { w: Welt; melde: Melde }) {
-  const [ton, setTon] = useState(true)
+/** `stumm`: Man schaut dem Fahrer nur zu und könnte den Ton nicht abdrehen. */
+export function FahrerAnsicht({ w, melde, stumm }: { w: Welt; melde: Melde; stumm: boolean }) {
+  const [tonAn, setTon] = useState(true)
+  const ton = tonAn && !stumm
   const [telefon, setTelefon] = useState<{ startId?: string }>()
   const ich = fahrerVon(w, w.ich)!
   const aktiv = aktiveFahrt(w, ich.id)

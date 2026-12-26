@@ -18,6 +18,9 @@ taksi ist eine Bestellseite für Taxiunternehmen. Plan, Entscheidungen und Phase
 - Automodelle zeigen Klasse und Farbe, keine Herstellerlogos. Neue Modelle oder Farben: `src/shared/auto.ts` und `scripts/autos/modelle.json` gemeinsam ändern, dann
   `scripts/autos/alle.sh`. Nur 3D-Modelle nehmen, deren Lizenz und Urheber klar sind, und in `docs/QUELLEN.md` eintragen. Modelle aus Spielen sind tabu.
 - Kennzeichen immer mit `Kennzeichen` (`src/bausteine/Kennzeichen.tsx`) zeigen. Es zeichnet die österreichische Tafel, bisher nur mit dem Wappen von Oberösterreich.
+- **In der Demo spielt man immer nur eine Seite.** Die andere handelt von selbst (`kollegenzug` in `src/demo/welt.ts`). Neue Zustände brauchen einen Satz und einen Weg
+  weiter in `src/demo/anleitung.ts`, samt Test. Grau ist der Rahmen der Demo, alles im Handy ist die App.
+- **Die Startseite erklärt taksi für Taxiunternehmen, bedient wird nur in der Demo.** Bilder der App stehen dort in einem Handyrahmen. Knöpfe in die Demo sagen „Demo“.
 - Nach jeder Änderung an der Startseite bei 320, 360 und 430 px Breite nachsehen, ob Text abgeschnitten ist.
 - **Fahrgäste sehen zuerst Zustand und Uhrzeit.** Die Karte öffnet sich nur auf Wunsch und wird erst dann geladen.
 - **Standort und Adresssuche bleiben am Gerät** (`src/shared/adressen.ts`, Daten in `src/adressen/`). Keinen fremden Adressdienst einbauen.

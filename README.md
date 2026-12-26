@@ -21,6 +21,9 @@ wird er dunkel. Hat ein Fahrer zugesagt und ist unterwegs, füllt er sich wieder
 
 ## Was die Demo zeigt
 
+Das Auto auf der Startseite lässt sich mit Maus, Finger oder Pfeiltasten drehen. Bei einem Doppelklick fährt es ans Ende der Seite und parkt dort. `/?grafik=aus` zeigt
+nur das Bild, `/?grafik=an` erzwingt 3D auf Rechnern ohne Grafikchip.
+
 Man spielt den Fahrer (`/demo?als=fahrer`) oder den Fahrgast (`/demo?als=fahrgast`), die andere Seite handelt von selbst. Eine Anleitung sagt bei jedem
 Schritt, was zu tun ist. Am Computer liegen beide Handys nebeneinander. Die Rolle lässt sich auch mitten in der Fahrt wechseln.
 
@@ -47,9 +50,10 @@ Punkt auf der Karte. Ziele weiter weg wählt man über den Ort und dann auf der 
 |---|---|
 | `src/shared/` | Fahrtablauf, Tarif, Zeit, Fahrersuche. Reines TypeScript, später auch für die Cloud Functions |
 | `src/demo/` | Demo-Welt mit Fahrern und Uhr, Anleitung (`anleitung.ts`), Blick aus dem Taxi (`szene.ts`, `Taxi.tsx`, 3D-Szene mit Three.js in `fahrt/`), beide Ansichten, Orte und Routen |
+| `src/start/` | Das drehbare Auto auf der Startseite: Zeichner mit WebGL2 (`auto3d.ts`), Weg über die Seite (`weg.ts`), Ablauf (`steuerung.ts`), 3D-Formen der elf Modelle (`formen/`) |
 | `src/bausteine/` | Großschrift, Zieltafel, Zusagekarte, Ortswahl, Karte, Name und Farbe des Unternehmens |
 | `src/autos/` | Automodelle: 11 Modelle in 5 Klassen und 8 Farben, je mit vier Lichtern. Herkunft: [docs/QUELLEN.md](docs/QUELLEN.md) |
-| `scripts/autos/` | Lädt die 3D-Modelle und rendert mit Blender die Autos neu (`alle.sh`) |
+| `scripts/autos/` | Lädt die 3D-Modelle, rendert mit Blender die Autos neu und baut die Formen zum Drehen (`alle.sh`, nur die Formen: `drehen.py`) |
 | `scripts/fahrt/` | Baut Stadt, Innenraum, Verkehr und Menschen der 3D-Fahrt mit Blender neu (`fahrt.sh`) |
 | `src/adressen/` | Rund 100.000 Adressen und alle Gemeinden, lädt erst beim Suchen |
 | `scripts/adressen.mjs` | Erzeugt `src/adressen/` aus einem neuen Stand des Adressregisters |

@@ -334,9 +334,32 @@ small { font-size: .9rem; font-weight: 400; }
 .wort { container-type: inline-size; }
 .wort .gross { font-size: min(var(--passt, 30cqi), 50svh, 44rem); line-height: .78; padding-block: .04em; }
 /* Das Auto steht unter der Schrift, sie bleibt lesbar. Vom Dachschild aus wird die Seite gelb, hinter allem anderen. */
-.parkplatz { z-index: -1; align-self: center; margin: -1rem calc(-.75 * var(--rand)) 0; }
-.parkplatz .strahl { position: absolute; left: var(--x); top: var(--y); width: 300vmax; height: 300vmax; margin: -150vmax; background: radial-gradient(closest-side, #fff6d2, var(--licht) 14%, var(--licht) 40%, #e0a200 88%, transparent); transform: scale(0); transition: transform .3s cubic-bezier(.4, 0, .8, .4); }
+.parkplatz { z-index: -1; align-self: center; margin: -1rem calc(-.75 * var(--rand)) 0; padding-bottom: 1.3rem; }
+.parkplatz .strahl { position: absolute; left: var(--x); top: calc(var(--y) - 1.3rem * var(--hoch)); width: 300vmax; height: 300vmax; margin: -150vmax; background: radial-gradient(closest-side, #fff6d2, var(--licht) 14%, var(--licht) 40%, #e0a200 88%, transparent); transform: scale(0); transition: transform .3s cubic-bezier(.4, 0, .8, .4); }
 .buehne[data-licht='an'] .strahl { transform: scale(1); transition: transform .8s cubic-bezier(.3, .3, .3, 1); }
+/* Das Auto zum Drehen. Die Leinwand liegt am Platz des Bildes, beim Fahren über der ganzen Seite (.fahrbahn), danach in der Parklücke (.bucht). */
+.start { position: relative; }
+.wort { pointer-events: none; }
+.autostand { position: relative; }
+.autostand[data-bild='aus'] > .autobild { visibility: hidden; }
+.dreh { position: absolute; left: 0; top: 0; z-index: 2; width: 1000px; height: 1000px; max-width: none; pointer-events: none; will-change: transform; }
+.fahrbahn { position: absolute; inset: 0; z-index: 5; overflow: clip; pointer-events: none; }
+.griff { position: absolute; z-index: 3; inset: 12% 6% 8%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.griff:active { cursor: grabbing; }
+.ziehen { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: .55rem; font-weight: 700; font-size: .98rem; white-space: nowrap; pointer-events: none; transition: opacity .4s; }
+.ziehen[data-weg] { opacity: 0; }
+.fort { position: absolute; z-index: 3; inset: 0; display: grid; place-content: center; justify-items: center; gap: .8rem; padding-top: 2.4rem; text-align: center; white-space: nowrap; font-weight: 700; font-size: 1.15rem; animation: rein .5s both; }
+@keyframes rein { from { opacity: 0; } }
+/* Drei Parklücken auf Asphalt. --mass sind Bildpunkte je Meter, die Schräge ist dieselbe wie bei der Kamera in src/start/steuerung.ts (PARKHOEHE). */
+.bucht { --mass: 66; --m: calc(var(--mass) * 1px); display: grid; gap: 1rem; overflow: hidden; background: #2b3035; color: #fff; --linie: rgb(255 255 255 / .6); }
+.bucht > div:first-child { z-index: 2; display: grid; justify-items: start; align-content: center; gap: .8rem; padding: 2.4rem var(--rand) 0; font: 800 1.6rem/1.1 var(--gross); }
+.bucht .knopf { font: 700 1.05rem/1.2 var(--text, inherit); }
+.luecke { position: relative; height: calc(4.9 * var(--m)); }
+.luecke .autostand { position: absolute; left: 0; right: 0; top: calc(2.55 * var(--m)); height: 0; }
+.luecke .griff { inset: 10% 20% 5%; }
+.linien { position: absolute; left: 50%; top: calc(2.55 * var(--m)); width: calc(7.92 * var(--m)); height: calc(5.6 * var(--m)); margin: calc(-2.8 * var(--m)) calc(-3.96 * var(--m));
+  background: linear-gradient(#f3f4f2 0 0) top / 100% calc(.12 * var(--m)) no-repeat, repeating-linear-gradient(90deg, #f3f4f2 0 calc(.12 * var(--m)), transparent 0 calc(2.6 * var(--m)));
+  transform: perspective(calc(14 * var(--m))) translateY(calc(.39 * var(--m))) translateZ(calc(-.225 * var(--m))) rotateX(60deg); }
 .unten { display: grid; gap: .7rem; align-content: end; font-size: 1.1rem; }
 .unten h1 { font: 800 clamp(1.8rem, 3.4vw, 3rem)/1.03 var(--gross); letter-spacing: -.025em; text-wrap: balance; }
 .unten p { max-width: 34rem; }
@@ -402,6 +425,8 @@ small { font-size: .9rem; font-weight: 400; }
   .wort .gross { font-size: min(var(--passt, 30cqi), 46svh, 44rem); }
   .parkplatz { grid-area: 2 / 2; margin: -3.5rem calc(-.6 * var(--rand)) 0 0; }
   .unten { grid-area: 2 / 1; padding-top: 1.5rem; }
+  .bucht { --mass: 96; grid-template-columns: minmax(16rem, 1fr) 2fr; }
+  .bucht > div:first-child { padding-block: 2rem; }
   .muster { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 7vw, 7rem); }
 }
 @media (max-width: 1099px) {

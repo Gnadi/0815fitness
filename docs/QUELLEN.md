@@ -1,7 +1,9 @@
 # Quellen der Bilder
 
 Die Automodelle in `src/autos/` sind Renderings aus 3D-Modellen, die andere Menschen gebaut und unter
-[Creative Commons Namensnennung 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) veröffentlicht haben. Danke dafür.
+[Creative Commons Namensnennung 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) veröffentlicht haben. Danke dafür. Für das drehbare Auto auf der
+Startseite liegen dieselben elf Modelle als vereinfachte 3D-Formen in `src/start/formen/`. Geändert haben wir: weniger Flächen, Herstellerzeichen entfernt, Dachschild
+und Kennzeichen ergänzt, eigene Farben. Die Formen stehen weiter unter CC BY 4.0.
 
 | Modell bei taksi | Original | Von |
 | --- | --- | --- |

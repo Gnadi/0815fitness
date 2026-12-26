@@ -62,6 +62,8 @@ Bestellung aus und füllt sich wieder, während das Auto näher kommt.
 
 - **Die Startseite richtet sich an Taxiunternehmen und erklärt nur.** Vier Bilder zeigen den Ablauf, zwei Knöpfe führen in die Demo. Der frühere Lichtschalter und der
   Zeitrechner standen auch dort und ließen die Seite wie die App selbst wirken.
+- **Das Auto auf der Startseite lässt sich drehen.** Zuerst steht dort ein Bild, das 3D-Modell lädt, sobald jemand mit der Maus zum Auto fährt oder es am Handy
+  antippt. Bei einem Doppelklick fährt es die Seite hinunter und parkt vor der Fußzeile, die Seite scrollt mit. Wer selbst scrollt, hat Vorrang.
 - **In der Demo spielt man eine Rolle, die andere Seite läuft von selbst.** Vorher musste man zwischen Fahrgast und Fahrer wechseln und blieb nach dem Bestellen
   leicht hängen. Eine graue Leiste sagt jetzt bei jedem Schritt, was zu tun ist.
 - **Als Fahrer sitzt man in der Demo im Taxi.** Taxler kennen diesen Platz, neu ist für sie nur das Handy. Es ist die echte App: klein in der Halterung, groß
@@ -83,6 +85,7 @@ blieben), Zeitband (daraus wurde „Dort sein um“), Türklingel (daraus wurde 
 
 - Mit zwei Taxlern testen, die sonst wenig am Handy machen: Kommen sie ohne Hilfe durch die Demo?
 - Mit fünf Menschen über 65 testen: Verstehen sie den Unterschied zwischen „Gesendet“ und „Fix“? Was denken sie bei „Licht aus“?
+- Das drehbare Auto auf der Startseite auf denselben Handys prüfen: Scrollt die Seite ruckelfrei mit?
 - Die 3D-Fahrt auf einem günstigen Android und einem älteren iPhone prüfen: Wie viele Bilder je Sekunde, wird das Handy heiß, hält der Speicher, ist das Läuten zu hören?
 - Gelb und das gedämpfte Nachtlicht auf echten Handys prüfen, in der Sonne und im Dunkeln.
 - „Frei“ braucht ein frisches Lebenszeichen vom Fahrerhandy. Fehlt es, steht dort „Bitte ruf an“ statt „Frei“.

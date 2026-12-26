@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Baut die Automodelle in src/autos/ neu: scripts/autos/alle.sh [Arbeitsordner] [Modell …]. Alle elf dauern auf vier Kernen rund eineinhalb Stunden.
+# Baut die Automodelle in src/autos/ und die Formen zum Drehen in src/start/formen/ neu: scripts/autos/alle.sh [Arbeitsordner] [Modell …]. Alle elf dauern auf vier Kernen rund eineinhalb Stunden.
 # Braucht Python 3.13 mit: pip install bpy scipy pillow fonttools brotli. Bei PYTHON=… den ganzen Pfad angeben.
 set -euo pipefail
 hier="$(cd "$(dirname "$0")" && pwd)"
@@ -19,3 +19,4 @@ bilder=(maske:0); for licht in abend front schild gelb; do for lack in 0 1 m0 m1
 export MODELLE="$arbeit" KERNE=2
 printf '%s\n' "${modelle[@]}" | xargs -P 2 -I{} "$py" "$hier/studio.py" {} 1120 30 "$arbeit/roh" "${bilder[@]}"
 "$py" "$hier/misch.py" "$arbeit/roh" "$wurzel/src/autos" "$@"
+printf '%s\n' "${modelle[@]}" | xargs -P 2 -I{} "$py" "$hier/drehen.py" "$arbeit" "$wurzel/src/start/formen" {}

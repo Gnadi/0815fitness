@@ -28,6 +28,10 @@ taksi ist eine Bestellseite für Taxiunternehmen. Plan, Entscheidungen und Phase
 - **3D-Szene:** Three.js wird erst geladen, wenn jemand den Fahrer spielt. Ruhendes Licht wird in Blender berechnet, im Browser gibt es keine Schattenberechnung. Maße und
   Orte stehen doppelt, in `scripts/fahrt/` und `src/demo/fahrt/`, und müssen zusammenpassen. Ein Bild soll unter 900.000 Dreiecken bleiben.
 - **Die Startseite erklärt taksi für Taxiunternehmen, bedient wird nur in der Demo.** Bilder der App stehen dort in einem Handyrahmen. Knöpfe in die Demo sagen „Demo“.
+- **Das Auto im Kopf der Startseite dreht sich in 3D** (`src/start/`). Zuerst steht dort das Bild, Programm und Form laden erst beim Hingreifen, und beide zeigen das Auto
+  in derselben Haltung. Fährt es nach einem Doppelklick zum Parkplatz, scrollt die Seite mit, bis jemand selbst scrollt. Ohne 3D bleibt das Bild. Bei weniger Bewegung
+  steht das Auto gleich am Ziel. Die Schräge der Parklücke steht in `styles.css` (`.linien`) und in `steuerung.ts` (`PARKHOEHE`).
+- **Beim Drehen sieht man auch das Heck.** Neue Modelle dort auf Herstellerzeichen prüfen (`ZEICHEN` und `HINTEN` in `scripts/autos/drehen.py`).
 - Nach jeder Änderung an der Startseite bei 320, 360 und 430 px Breite nachsehen, ob Text abgeschnitten ist.
 - **Fahrgäste sehen zuerst Zustand und Uhrzeit.** Die Karte öffnet sich nur auf Wunsch und wird erst dann geladen.
 - **Standort und Adresssuche bleiben am Gerät** (`src/shared/adressen.ts`, Daten in `src/adressen/`). Keinen fremden Adressdienst einbauen.

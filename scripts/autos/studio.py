@@ -145,13 +145,18 @@ for r in (1,-1):
 K=A['tafel']; km=neu('tafel',(.78,.78,.76),.4)[0]; bpy.ops.mesh.primitive_cube_add(size=1,location=(K['x'],0,K['z']),rotation=(0,math.radians(K.get('neig',0)),0)); kz=bpy.context.object; kz.scale=(.012,.52,.12); kz.data.materials.append(km); b=kz.modifiers.new('b','BEVEL'); b.width=.004; b.segments=3
 bpy.context.view_layer.update()
 if os.environ.get('FORM'):  # Nur die fertige Form mit ihren Stoffen, für die 3D-Fahrt (scripts/fahrt/autos.py)
-    dg=bpy.context.evaluated_depsgraph_get(); Pk,Nk,Rk,Sk=[],[],[],[]
+    dg=bpy.context.evaluated_depsgraph_get(); Pk,Nk,Rk,Sk,Ck=[],[],[],[],[]
     for o in sc.objects:
         if o.type not in ('MESH','FONT'): continue
         e=o.evaluated_get(dg); me=e.to_mesh(); me.calc_loop_triangles(); M=np.array(o.matrix_world); p=np.empty(len(me.vertices)*3); me.vertices.foreach_get('co',p); p=p.reshape(-1,3)@M[:3,:3].T+M[:3,3]
         i=np.empty(len(me.loop_triangles)*3,int); me.loop_triangles.foreach_get('vertices',i); m=np.empty(len(me.loop_triangles),int); me.loop_triangles.foreach_get('material_index',m); n=np.empty(len(i)*3); me.loop_triangles.foreach_get('split_normals',n)
         namen=[q.name.split('.')[0] if q else 'kunst' for q in me.materials] or ['kunst']; Pk.append(p[i].reshape(-1,3,3)); Nk.append((n.reshape(-1,3)@np.linalg.inv(M[:3,:3])).reshape(-1,3,3)); Rk+=[namen[min(q,len(namen)-1)] for q in m]; Sk+=[o.name.split('.')[0] in ('schild','fuss','t')]*len(m)
-    np.savez(os.environ['FORM'],p=np.concatenate(Pk),n=np.concatenate(Nk),rolle=np.array(Rk),schild=np.array(Sk)); print('FORM',len(Rk),sorted(set(Rk))); sys.exit()
+        c=np.full((len(m),3),-1.)  # Modelle mit Textur: Farbe in der Mitte jedes Dreiecks, linear
+        if A.get('textur') and me.uv_layers and 'bemalt' in namen:
+            u=np.empty(len(me.loops)*2); me.uv_layers.active.data.foreach_get('uv',u); l=np.empty(len(me.loop_triangles)*3,int); me.loop_triangles.foreach_get('loops',l); u=u.reshape(-1,2)[l].reshape(-1,3,2).mean(1)%1
+            px=np.empty(bild_.size[0]*bild_.size[1]*4,np.float32); bild_.pixels.foreach_get(px); px=px.reshape(bild_.size[1],bild_.size[0],4)[...,:3]; f=px[(u[:,1]*bild_.size[1]).astype(int).clip(0,bild_.size[1]-1),(u[:,0]*bild_.size[0]).astype(int).clip(0,bild_.size[0]-1)]; c=np.where((np.array([namen[min(q,len(namen)-1)] for q in m])=='bemalt')[:,None],np.where(f<=.04045,f/12.92,((f+.055)/1.055)**2.4),c)
+        Ck.append(c)
+    np.savez(os.environ['FORM'],p=np.concatenate(Pk),n=np.concatenate(Nk),rolle=np.array(Rk),schild=np.array(Sk),farbe=np.concatenate(Ck)); print('FORM',len(Rk),sorted(set(Rk))); sys.exit()
 # Kamera auf Augenhöhe
 az,el,ab=math.radians(A.get('az',42)),math.radians(5.2),14.; zp=V((A.get('mitte',.05),0,A.get('hoch',.80))); c=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',c); sc.collection.objects.link(co); sc.camera=co
 co.location=zp+V((math.cos(el)*math.cos(az),-math.cos(el)*math.sin(az),math.sin(el)))*ab; co.rotation_euler=(zp-co.location).to_track_quat('-Z','Y').to_euler(); c.sensor_width=36; c.lens=36*ab/A.get('breit',5.55)

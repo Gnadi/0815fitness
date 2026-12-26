@@ -121,10 +121,10 @@ void main() {
 }`
 
 // Hinter jedem Fenster liegt ein Zimmer. Es wird nur gerechnet und besteht aus keinem einzigen Dreieck.
-export const FENSTER_F = KOPF + FLAECHE + `uniform sampler2D uLicht;
+export const FENSTER_F = KOPF + FLAECHE + `uniform sampler2D uLicht, uLaeden;
 in vec3 vP; in vec2 vL; flat in vec4 vF; flat in int vS; in vec2 vEigen;
 out vec4 aus;
-// Gedeckte Farben wie im echten Laden: Holz, Papier, Stoff, Flaschengrün
+// Gedeckte Farben für Wände, Bilder und Vorhänge
 vec3 bunt(float z) { vec3 c = .5 + .5 * cos(6.2832 * (z + vec3(0., .20, .38))); return mix(vec3(dot(c, vec3(.3, .55, .15))), c, .55); }
 void main() {
   vec3 n = flaeche(vP), v = normalize(vP - uAuge);
@@ -132,44 +132,45 @@ void main() {
   vec3 r = vec3(dot(v, t), v.z, max(.02, -dot(v, n)));
   bool laden = vS == 8;
   float z = vF.a, hell = max(vF.r, max(vF.g, vF.b));
-  vec3 ton = vF.rgb;
-  vec3 c = vec3(0);
+  vec3 ton = vF.rgb, c = vec3(0);
+  float seite = dot(dFdx(vP) * dFdx(vEigen.x) + dFdy(vP) * dFdy(vEigen.x), t) > 0. ? 1. : -1.;
+  vec2 fein = vec2(length(vec2(dFdx(vEigen.x), dFdy(vEigen.x))), length(vec2(dFdx(vEigen.y), dFdy(vEigen.y))));
   if (hell > .15) {
-    float seite = dot(t, vec3(1.)) > 0. ? 1. : -1.;
-    vec3 raum = laden ? vec3(5.2, 3.6, 5.) : vec3(3.4, 2.75, 3.6);
-    vec3 o = vec3(vEigen.x * seite + raum.x * (.5 + (z - .5) * .3), vEigen.y + (laden ? .42 : .85), 0.);
+    // Ein Kasten hinter der Scheibe: Wo trifft der Blick Boden, Decke oder Wand?
+    vec3 raum = laden ? vec3(5., 3.2, 4.) : vec3(3.4, 2.75, 3.6);
+    vec3 o = vec3(vEigen.x * seite + raum.x * (laden ? .5 : .5 + (z - .5) * .3), vEigen.y + (laden ? .30 : .85), 0.);
     r.x = abs(r.x) < 1e-3 ? 1e-3 : r.x; r.y = abs(r.y) < 1e-3 ? 1e-3 : r.y;
     vec3 k = vec3(((r.x > 0. ? raum.x : 0.) - o.x) / r.x, ((r.y > 0. ? raum.y : 0.) - o.y) / r.y, raum.z / r.z);
     bool hinten = k.z <= k.x && k.z <= k.y, oben = !hinten && k.y <= k.x;
-    float d = hinten ? k.z : oben ? k.y : k.x;
-    vec3 h = o + r * d;
-    vec3 lampe = vec3(raum.x * .5, raum.y - .35, raum.z * .45);
-    float nah = 1.7 / (.7 + dot(h - lampe, h - lampe) * .55);
-    vec3 wand = mix(vec3(.72, .66, .58), bunt(z * 7.) * .5 + .3, .22);
-    if (oben) wand = r.y > 0. ? vec3(.85) : vec3(.30, .20, .13);
-    else if (laden) {
-      vec2 w = hinten ? h.xy : h.zy;
-      vec2 fach = vec2(.19, .40), i = floor(w / fach), j = fract(w / fach);
-      float a = wuerfel(i + floor(z * 91.));
-      float voll = step(.08, j.x) * step(j.x, .45 + a * .47) * step(.10, j.y) * step(j.y, .34 + .5 * wuerfel(i + 3.1)) * step(.12, a);
-      wand = mix(vec3(.40, .30, .22) * (j.y < .10 ? 1.4 : .55 + .3 * j.y), bunt(a * 3. + z) * .46 + .10, voll * step(w.y, 2.5));
-    } else if (hinten) {
-      vec2 w = h.xy - vec2(raum.x * (.3 + .4 * z), 1.55);
-      vec2 b = vec2(.30 + z * .2, .24 + fract(z * 9.) * .2);
-      if (abs(w.x) < b.x && abs(w.y) < b.y) wand = abs(w.x) > b.x - .04 || abs(w.y) > b.y - .04 ? vec3(.12) : bunt(z * 13. + w.y) * .35 + .2;
-      if (h.y < .8 + z * .9 && abs(h.x - raum.x * fract(z * 5.)) < .7) wand = vec3(.24, .15, .10);
-    }
-    c = wand * nah * (laden ? 1.15 : .8);
-    c += smoothstep(.32, .05, length((o + r * ((lampe.y - o.y) / r.y)).xz - lampe.xz)) * step(0., r.y) * 2.;
+    vec3 h = o + r * (hinten ? k.z : oben ? k.y : k.x);
     if (laden) {
+      // Der Raum ist ein Bild durch die vordere Öffnung, aufgenommen aus 3,5 Metern (scripts/fahrt/laeden.py)
+      float art = floor(z * 8.);
+      vec2 feld = vec2(mod(art, 4.), floor(art / 4.)), halb = vec2(.0015);
+      vec2 b = .5 + (h.xy - raum.xy * .5) * 3.5 / (3.5 + h.z) / raum.xy;
+      b = clamp(b, halb, 1. - halb);
+      vec2 dx = vec2(fein.x / raum.x * .25, 0.), dy = vec2(0., fein.y / raum.y * .3078);
+      c = textureGrad(uLaeden, (feld + vec2(b.x, (1. - b.y) * .6156)) * vec2(.25, .5), dx, dy).rgb * (art == 4. ? .40 : .62);
       // Auslage gleich hinter dem Glas
-      vec3 p = o + r * (.75 / r.z);
-      float i = floor(p.x / .55), a = wuerfel(vec2(i, floor(z * 57.)));
-      float x = abs(fract(p.x / .55) - .5), hoch = .34 + a * .62, b = .14 + .22 * fract(a * 7.);
-      float da = step(x, b * (p.y > hoch - .16 && a > .5 ? .5 : 1.)) * step(p.y, hoch) * step(.18, a);
-      c = mix(c, (bunt(a * 5. + z * 3.) * .34 + .06) * (.45 + .55 * smoothstep(0., 1., p.y)) * (1. - .5 * smoothstep(b * .5, b, x)), da);
-      c = mix(c, vec3(.42, .36, .30) * .8, step(p.y, .18));
+      vec2 w = o.xy + r.xy * (.4 / r.z);
+      if (w.x > 0. && w.x < raum.x && w.y < 1.99) {
+        w = clamp(w / vec2(raum.x, 2.), halb, 1. - halb);
+        vec4 ware = textureGrad(uLaeden, (feld + vec2(w.x, .6156 + (1. - w.y) * .3844)) * vec2(.25, .5), dx, dy);
+        c = mix(c, ware.rgb * .72, smoothstep(.25, .75, ware.a));
+      }
     } else {
+      vec3 lampe = vec3(raum.x * .5, raum.y - .35, raum.z * .45);
+      float nah = 1.7 / (.7 + dot(h - lampe, h - lampe) * .55);
+      vec3 wand = mix(vec3(.72, .66, .58), bunt(z * 7.) * .5 + .3, .22);
+      if (oben) wand = r.y > 0. ? vec3(.85) : vec3(.30, .20, .13);
+      else if (hinten) {
+        vec2 w = h.xy - vec2(raum.x * (.3 + .4 * z), 1.55);
+        vec2 b = vec2(.30 + z * .2, .24 + fract(z * 9.) * .2);
+        if (abs(w.x) < b.x && abs(w.y) < b.y) wand = abs(w.x) > b.x - .04 || abs(w.y) > b.y - .04 ? vec3(.12) : bunt(z * 13. + w.y) * .35 + .2;
+        if (h.y < .8 + z * .9 && abs(h.x - raum.x * fract(z * 5.)) < .7) wand = vec3(.24, .15, .10);
+      }
+      c = wand * nah * .8;
+      c += smoothstep(.32, .05, length((o + r * ((lampe.y - o.y) / r.y)).xz - lampe.xz)) * step(0., r.y) * 2.;
       // Vorhänge an den Seiten, manche ganz zugezogen
       float zu = step(.80, fract(z * 17.)), breit = .16 + .22 * fract(z * 31.);
       float am = smoothstep(.02, -.02, .56 - abs(vEigen.x) - breit);

@@ -22,6 +22,7 @@ PY
 "$py" "$hier/leute.py" "$fahrt/leute" "$roh"
 "$py" "$hier/baum.py" "$fahrt/baum" "$roh/zweig"
 "$py" "$hier/autos.py" "$fahrt/arbeit" "$roh"
+"$py" "$hier/laeden.py" "$roh"
 "$py" "$hier/stadt.py" "$fahrt/arbeit" "$roh" bauen
 "$py" "$hier/stadt.py" "$fahrt/arbeit" "$roh" backen 4096 24
 "$py" "$hier/kabine.py" "$fahrt/arbeit" "$roh" form

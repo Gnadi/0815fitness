@@ -76,7 +76,7 @@ export function Taxi({ w, melde, children }: { w: Welt; melde: (text: string) =>
     import('./fahrt/buehne').then((m) => m.Buehne.lade(el, { software: grafikwunsch === 'an' })).then((neu) => {
       if (weg) return neu.schliesse()
       fertig = neu
-      neu.beiFehler = () => setWill(false)
+      neu.beiFehler = (grund) => { console.warn(`3D-Szene aus: ${grund}`); setWill(false) }
       setBuehne(neu)
     }).catch(() => { if (!weg) setWill(false) })
     return () => {

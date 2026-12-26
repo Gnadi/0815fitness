@@ -95,7 +95,7 @@ export class Buehne {
   private innen = 0
   private tot = false
 
-  private constructor(private maler: WebGLRenderer, private klein: boolean) {}
+  private constructor(private maler: WebGLRenderer, private klein: boolean, private erzwungen: boolean) {}
 
   static async lade(leinwand: HTMLCanvasElement, { software = false } = {}): Promise<Buehne> {
     const maler = new WebGLRenderer({ canvas: leinwand, antialias: false, alpha: false, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !software })
@@ -106,7 +106,7 @@ export class Buehne {
       throw new Error('Kein Grafikchip.')
     }
     const klein = Math.min(window.screen.width, window.screen.height) < 700
-    const b = new Buehne(maler, klein)
+    const b = new Buehne(maler, klein, software)
     try {
       await b.baue()
       return b
@@ -124,13 +124,13 @@ export class Buehne {
     const scharf = Math.min(this.klein ? 4 : 8, maler.capabilities.getMaxAnisotropy())
     const haeute = ['maria', 'jacke', 'sakko', 'stiefel', 'gilet']
     const bild = (n: string, w?: Parameters<typeof ladeBild>[1]) => ladeBild(adresse(`${n}.avif`), w)
-    const [p, flaechen, relief, licht, himmel, schilder, blaetter, vg, vn, vs, rg, rn, rs, lg, ln, ls, sg, si, ...haut] = await Promise.all([
+    const [p, flaechen, relief, licht, himmel, schilder, laeden, blaetter, vg, vn, vs, rg, rn, rs, lg, ln, ls, sg, si, ...haut] = await Promise.all([
       ladePaket(adresse('welt.bin')), ladeLagen(adresse('flaechen.avif'), scharf), ladeLagen(adresse('relief.avif'), scharf),
-      bild('licht', { teil: maler.capabilities.maxTextureSize < 4096 ? .5 : 1 }), bild('himmel'), bild('schilder', { farbe: NoColorSpace, stufen: true }), bild('blaetter', { stufen: true }),
+      bild('licht', { teil: maler.capabilities.maxTextureSize < 4096 ? .5 : 1 }), bild('himmel'), bild('schilder', { farbe: NoColorSpace, stufen: true }), bild('laeden', { stufen: true, teil: this.klein ? .5 : 1 }), bild('blaetter', { stufen: true }),
       bild('vorn_grund'), bild('vorn_nah'), bild('vorn_strasse'), bild('rund_grund'), bild('rund_nah'), bild('rund_strasse'), bild('lenkrad_grund'), bild('lenkrad_nah'), bild('lenkrad_strasse'),
       bild('spiegel_grund'), bild('spiegel_innen'), ...haeute.map((n) => bild(n, { stufen: true })),
     ])
-    schilder.anisotropy = scharf
+    schilder.anisotropy = laeden.anisotropy = scharf
     gemein.uHimmel!.value = himmel
     this.lampen = p.kopf.lampen
 
@@ -138,7 +138,7 @@ export class Buehne {
     this.haupt = new WebGLRenderTarget(8, 8, { type: HalfFloatType, samples: this.klein ? 2 : 4 })
     this.hoefe = [0, 1, 2, 3, 4].map(() => new WebGLRenderTarget(8, 8, { type: HalfFloatType, depthBuffer: false }))
 
-    const mitLicht: Werte = { ...gemein, uLicht: { value: licht }, uFlaechen: { value: flaechen }, uRelief: { value: relief }, uSchrift: { value: schilder } }
+    const mitLicht: Werte = { ...gemein, uLicht: { value: licht }, uFlaechen: { value: flaechen }, uRelief: { value: relief }, uSchrift: { value: schilder }, uLaeden: { value: laeden } }
     this.boden = stoff(S.STADT_V, S.BODEN_F, { ...mitLicht, uSpiegelung: { value: this.nass.texture }, uSpiegelM: { value: new Matrix4() }, uMitSpiegelung: { value: 1 } })
     szene.add(stadt(p, {
       bau: stoff(S.STADT_V, S.BAU_F, mitLicht), fenster: stoff(S.STADT_V, S.FENSTER_F, mitLicht, { defines: { MIT_UV: 1 } }), boden: this.boden,
@@ -225,7 +225,7 @@ export class Buehne {
   }
 
   private baueWagen(p: Paket, t: Record<'vg' | 'vn' | 'vs' | 'rg' | 'rn' | 'rs' | 'lg' | 'ln' | 'ls', Texture>) {
-    this.kabinenwerte = { uSitz: { value: AUGE }, uNah: { value: new Vector3() }, uStrasse: { value: new Vector3() }, uTag: { value: [1.3, 1.3, 1.3] }, uHandyTon: { value: [1, .62, .04] }, uLampenTon: { value: [1, .87, .68] } }
+    this.kabinenwerte = { uSitz: { value: AUGE }, uNah: { value: new Vector3() }, uStrasse: { value: new Vector3() }, uTag: { value: [1.7, 1.7, 1.7] }, uHandyTon: { value: [1, .62, .04] }, uLampenTon: { value: [1, .87, .68] } }
     const kabine = netz(p, 'kabine', 6500, stoff(S.KABINE_V, S.KABINE_F, {
       ...this.kabinenwerte, uVornGrund: { value: t.vg }, uVornNah: { value: t.vn }, uVornStrasse: { value: t.vs }, uRundGrund: { value: t.rg }, uRundNah: { value: t.rn }, uRundStrasse: { value: t.rs },
     }))
@@ -360,9 +360,9 @@ export class Buehne {
     if (this.zeiten.length < 24) return
     const mitte = this.zeiten.sort((a, b) => a - b)[12]!
     this.zeiten = []
-    if (mitte > 180) return this.beiFehler?.('Zu langsam.')
+    if (mitte > 180 && !this.erzwungen) return this.beiFehler?.('Zu langsam.')
     if (mitte > 24 && this.skala > .5) this.skala = Math.max(.5, this.skala * (mitte > 40 ? .7 : .84))
-    else if (mitte > 70) return this.beiFehler?.('Zu langsam.')
+    else if (mitte > 70 && !this.erzwungen) return this.beiFehler?.('Zu langsam.')
     else return
     this.messe()
   }

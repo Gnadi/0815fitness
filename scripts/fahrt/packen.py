@@ -94,7 +94,7 @@ def stadtform(p):
     dreh = (np.abs(l[:, 1, 0] - l[:, 0, 0]) < np.abs(l[:, 1, 1] - l[:, 0, 1])).astype(int)
     p.feld('stadt.licht', np.c_[lo, hi - lo], 'u16')
     p.feld('stadt.quer', dreh, 'u8')
-    p.feld('stadt.farbe', srgb(d['farbe'][o] / [1.3, 1.3, 1.3, 1]) * 255, 'u8')
+    p.feld('stadt.farbe', np.c_[srgb(d['farbe'][o][:, :3] / 1.3), d['farbe'][o][:, 3]] * 255, 'u8')
     p.feld('stadt.stoff', stoff, 'u8')
     mit = np.isin(stoff, (stadt.FENSTER, stadt.AUSLAGE, stadt.SCHILD))
     p.feld('stadt.uv', (d['uv'][o][mit] * 1000).reshape(-1, 8), 'i16')
@@ -305,6 +305,20 @@ def schilder():
     avif(b, 'schilder', 45)
 
 
+def laeden():
+    """Acht Räume und Auslagen als ein Bild: je Laden oben der Raum, unten die Ware mit durchsichtigem Grund. Reihenfolge wie in stadt.LADENART."""
+    b, h, a = 640, 410, 256
+    blatt = Image.new('RGBA', (b * 4, (h + a) * 2))
+    for i, n in enumerate(('brot', 'lokal', 'buch', 'mode', 'hell', 'gruen', 'raeder', 'schuhe')):
+        x, y = i % 4 * b, i // 4 * (h + a)
+        blatt.paste(Image.open(f'{ROH}/raum_{n}.png').convert('RGB').convert('RGBA').resize((b, h), 1), (x, y))
+        ware = np.asarray(Image.open(f'{ROH}/auslage_{n}.png').convert('RGBA').resize((b, a), 1))
+        # Farbe über den Rand hinausziehen, sonst entstehen dunkle Säume
+        i2 = ndimage.distance_transform_edt(ware[..., 3] < 200, return_distances=False, return_indices=True)
+        blatt.paste(Image.fromarray(np.dstack([ware[i2[0], i2[1], :3], ware[..., 3]])), (x, y + h))
+    avif(blatt, 'laeden', 60)
+
+
 def himmel():
     import bpy
     im = bpy.data.images.load(f'{MATERIAL}/arbeit/himmel.hdr')
@@ -323,7 +337,7 @@ def standbilder():
 
 if __name__ == '__main__':
     os.makedirs(ZIEL, exist_ok=True)
-    was = sys.argv[4:] or ['form', 'licht', 'rund', 'flaechen', 'himmel']
+    was = sys.argv[4:] or ['form', 'licht', 'rund', 'flaechen', 'laeden', 'himmel']
     if 'form' in was:
         p = Paket()
         p.kopf['aufstellung'] = json.load(open(f'{HIER}/aufstellung.json'))
@@ -335,6 +349,8 @@ if __name__ == '__main__':
         rundumbilder()
     if 'flaechen' in was:
         flaechen(), schilder()
+    if 'laeden' in was:
+        laeden()
     if 'himmel' in was:
         himmel()
     if 'standbilder' in was:

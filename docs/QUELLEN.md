@@ -20,7 +20,7 @@ Die Automodelle in `src/autos/` sind Renderings aus 3D-Modellen, die andere Mens
 **3D-Fahrt** (`src/demo/fahrt/daten/`, Standbilder daraus in `src/demo/taxi/`): Der Innenraum ist der von „Mercedes E Class W212“ (better_peter), mit schwarzem Leder, ohne
 Zeichen am Lenkrad, mit neuem Spiegelglas und Handyhalterung. Auf der Straße fahren und parken vereinfachte Formen von „Mercedes E Class W212“ (better_peter),
 „Generic USA/EU Station wagon“ (anserkon), „Mazda 3 Hatchback vector“ und „Generic Electric sedan vector“ (Antonis_zks) und „2011 Dacia (Renault) Duster“ (razor24). Die
-Formen stecken in `welt.bin` und stehen dort weiter unter CC BY 4.0. Häuser, Straßen und Laternen sind selbst gebaut.
+Formen stecken in `welt.bin` und stehen dort weiter unter CC BY 4.0. Häuser, Geschäfte, Straßen und Laternen sind selbst gebaut.
 
 **Menschen in der 3D-Fahrt:** Fünf Figuren und ihre Bewegungen aus der [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), MIT-Lizenz
 (Text am Ende). Geladen aus den glTF-Fassungen [Figuren](https://huggingface.co/datasets/codepawl/rocketbox-avatars-glb) und

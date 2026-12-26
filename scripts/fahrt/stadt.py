@@ -17,6 +17,8 @@ LANG, BREIT, SPUR, BORD, HAUS, WEITER = 104.0, 76.0, 1.6, 5.4, 8.8, 64.0
 PUTZ, STEIN, DACH, GLATT, ASPHALT, GEHSTEIG, PFLASTER, FENSTER, AUSLAGE, SCHILD, LAMPE, STRICH = range(12)
 RAHMEN, SOCKEL, DUNKEL = (.62, .60, .56), (.24, .235, .23), (.035, .04, .045)
 FARBEN = [(.66, .62, .54), (.50, .57, .54), (.64, .50, .44), (.60, .60, .59), (.46, .52, .60), (.70, .66, .60), (.55, .42, .40), (.56, .58, .50), (.68, .58, .52), (.40, .43, .47)]
+# Welcher Innenraum aus laeden.py zu welchem Schild gehört
+LADENART = [0, 5, 4, 1, 2, 4, 2, 7, 4, 2, 1, 4, 0, 6, 3, 1]
 LADEN = ['Bäckerei', 'Blumen', 'Apotheke', 'Café', 'Buchhandlung', 'Optik', 'Trafik', 'Schuhe', 'Friseur', 'Papier', 'Weinbar', 'Uhren', 'Konditorei', 'Fahrräder', 'Schneiderei', 'Gasthaus']
 
 
@@ -115,6 +117,10 @@ def reihe(w, u0, u1, z0, z1, achsen, b, h, unten, farbe, r, stil, nah, hell):
     w.front(x, u1, z0 + unten, z0 + unten + h, 0, farbe, PUTZ)
 
 
+def ladenart(name, zufall):
+    return int(zufall * 8) if name is None else LADENART[name]
+
+
 def erdgeschoss(w, breite, hoch, farbe, r, nah, laeden):
     """Sockelzone mit Geschäften oder Haustor."""
     stein = tuple(c * .82 for c in farbe)
@@ -150,7 +156,7 @@ def erdgeschoss(w, breite, hoch, farbe, r, nah, laeden):
         sockel, b, h = .42, e - a, oben - .42 - .62
         w.front(a, e, 0, sockel, 0, dunkel, GLATT)
         w.loch(a, e, sockel, sockel + h, .22, dunkel)
-        w.front(a, e, sockel, sockel + h, -.22, [c * kraft for c in ton] if an else (.05, .055, .065), AUSLAGE, uv=((-b / 2, 0), (b / 2, 0), (b / 2, h), (-b / 2, h)), glut=kraft * 1.5, zufall=r.random(), fein=.3)
+        w.front(a, e, sockel, sockel + h, -.22, [c * kraft for c in ton] if an else (.05, .055, .065), AUSLAGE, uv=((-b / 2, 0), (b / 2, 0), (b / 2, h), (-b / 2, h)), glut=kraft * 1.5, zufall=(ladenart(name, r.random()) + .5) / 8, fein=.3)
         for x in (a + .03, (a + e) / 2 - .03 + b * .18, e - .03):
             w.kasten(x - .03, x + .03, -.22, -.15, sockel, sockel + h, dunkel, GLATT, oben=False, unten=False)
         w.kasten(a, e, 0, .12, sockel + h, oben, dunkel, GLATT)

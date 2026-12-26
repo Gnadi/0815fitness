@@ -298,7 +298,8 @@ export class Buehne {
   /** Mit den Pfeiltasten: eine Drehung in Grad. */
   drehe(gier: number, nick: number) { this.dreheBlick(gier * GRAD, nick * GRAD) }
   private dreheBlick(g: number, n: number) {
-    this.blick.zielGier = klemme(this.blick.zielGier + g, -152 * GRAD, 152 * GRAD)
+    // Links hinten sitzt man sich selbst im Weg, rechts sieht man bis zur Rückbank.
+    this.blick.zielGier = klemme(this.blick.zielGier + g, -152 * GRAD, 85 * GRAD)
     this.blick.zielNick = klemme(this.blick.zielNick + n, -38 * GRAD, 42 * GRAD)
   }
 

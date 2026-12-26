@@ -74,7 +74,7 @@ export function Startseite() {
           <div><dt>Was kostet es?</dt><dd>taksi ist gratis, auch Provision verlangen wir keine. Der Fahrgast zahlt bei dir im Auto. Unsere laufenden Kosten sollen Spenden decken.</dd></div>
           <div><dt>Was brauchen meine Fahrgäste?</dt><dd>Ein Handy mit Internet. Sie öffnen deine Seite über einen Link oder einen QR-Code und müssen nichts installieren.</dd></div>
           <div><dt>Können Fahrgäste vorbestellen?</dt><dd>Ja. Sie geben an, wann sie abgeholt werden oder am Ziel sein wollen. Die passende Abholzeit rechnet taksi aus.</dd></div>
-          <div><dt>Wie höre ich eine Bestellung?</dt><dd>Dein Handy läutet und sagt Abholung und Ziel an. Annehmen kannst du, sobald das Auto steht.</dd></div>
+          <div><dt>Wie höre ich eine Bestellung?</dt><dd>Dein Handy läutet und sagt Abholung und Ziel an. Annehmen kannst du, sobald du geparkt hast.</dd></div>
           <div><dt>Wer bekommt die Fahrt?</dt><dd>Alle freien Kollegen im Unternehmen sehen sie gleichzeitig, und wer zuerst zusagt, fährt. Danach kannst du die Fahrt noch an Kollegen weitergeben.</dd></div>
           <div><dt>Was ist mit Leuten, die anrufen?</dt><dd>Die können weiter anrufen. Du trägst Abholung und Ziel ein, dann sehen deine Kollegen, dass du besetzt bist.</dd></div>
           <div><dt>Sehen Fahrgäste, wo ich stehe?</dt><dd>Ja, ab dem Zeitpunkt, zu dem du zu ihnen losfährst. Davor bekommen sie eine ungefähre Wartezeit angezeigt.</dd></div>

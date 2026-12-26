@@ -64,6 +64,12 @@ Bestellung aus und füllt sich wieder, während das Auto näher kommt.
   Zeitrechner standen auch dort und ließen die Seite wie die App selbst wirken.
 - **In der Demo spielt man eine Rolle, die andere Seite läuft von selbst.** Vorher musste man zwischen Fahrgast und Fahrer wechseln und blieb nach dem Bestellen
   leicht hängen. Eine graue Leiste sagt jetzt bei jedem Schritt, was zu tun ist.
+- **Als Fahrer sitzt man in der Demo im Taxi.** Taxler kennen diesen Platz, neu ist für sie nur das Handy. Es ist die echte App: klein in der Halterung, groß
+  beim Drücken, weil „Annehmen“ sonst auf einem schmalen Bildschirm aus dem Bild rutscht. Gedrückt wird nur geparkt, denn beim Fahren und an der Ampel ist das in
+  Österreich verboten (§ 102 Abs. 3 KFG). Eine Fahrt dauert fünf Sekunden und lässt sich vorspulen, weil manchen bei längeren Fahrszenen am Bildschirm übel wird.
+- **Der Blick aus dem Taxi besteht aus fertigen Bildern und einem kurzen Film.** Geprüft haben wir auch Spiel-Engines (Dezember 2026): Three.js braucht rund
+  150 KB, PlayCanvas 280 KB, Babylon.js 450 KB, Godot 9 MB (alles gepackt, ohne Szene). Unity und Unreal scheiden wegen Größe, Kosten oder fehlendem Web-Export
+  aus. Bei fester Kamera sehen fertige Bilder besser aus und laufen auf alten Handys. Eine Engine lohnt sich, sobald man sich im Auto umschauen soll.
 
 Geprüft und verworfen: Bestellen per Sprache (am iPhone unzuverlässig, am Android nicht lokal), Abfahrtstafel (die Zeilen mit Ziel und Preis
 blieben), Zeitband (daraus wurde „Dort sein um“), Türklingel (daraus wurde der QR-Code, der den Abholort kennt), Bestellung als ausfüllbarer Satz.
@@ -72,6 +78,7 @@ blieben), Zeitband (daraus wurde „Dort sein um“), Türklingel (daraus wurde 
 
 - Mit zwei Taxlern testen, die sonst wenig am Handy machen: Kommen sie ohne Hilfe durch die Demo?
 - Mit fünf Menschen über 65 testen: Verstehen sie den Unterschied zwischen „Gesendet“ und „Fix“? Was denken sie bei „Licht aus“?
+- Den Blick aus dem Taxi auf einem günstigen Android und einem älteren iPhone prüfen: Startet der Film, ruckelt etwas, ist das Läuten zu hören?
 - Gelb und das gedämpfte Nachtlicht auf echten Handys prüfen, in der Sonne und im Dunkeln.
 - „Frei“ braucht ein frisches Lebenszeichen vom Fahrerhandy. Fehlt es, steht dort „Bitte ruf an“ statt „Frei“.
 - Das Licht darf bei Verspätung nicht sinken. Stattdessen steht dort in Worten „3 Minuten später als gedacht“.
@@ -122,7 +129,7 @@ angenommen / geplant / unterwegs → weitergegeben → angenommen bzw. geplant b
 - Ein Gegenvorschlag oder ein neues Ziel ist ein neues Angebot: Preis neu rechnen, der Fahrgast bestätigt noch einmal.
 - Ohne Ziel gibt es keinen Fixpreis, dann gilt „nach Taxameter“.
 - **Am Steuer wird nicht getippt.** Rollt das Auto, sind Annehmen und Status gesperrt; es gibt Ton und Ansage. Der
-  Fahrgast sieht „Fahrer ist gerade unterwegs und antwortet beim nächsten Halt“ und kann warten, anrufen oder zurückziehen.
+  Fahrgast sieht „Fahrer ist gerade unterwegs und antwortet, sobald er geparkt hat“ und kann warten, anrufen oder zurückziehen.
   Steht das Auto, läuft die Anfrage nach 120 s ab; fährt es, nach 5 min.
 - Je Fahrer kann nur eine Fahrt aktiv sein. Annahme und Storno laufen als Transaktion, damit nichts doppelt passiert.
 - Vergisst der Fahrer „Fertig“, endet die Freigabe der Position von selbst (5 min nach Ankunft am Ziel, dazu eine harte Obergrenze).

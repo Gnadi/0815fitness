@@ -301,7 +301,7 @@ function Verfolgen({ w, f, melde, neu }: { w: Welt; f: Fahrt; melde: Melde; neu:
       const frist = w.fristen[f.id]
       return (
         <>
-          <Kopf titel="Gesendet" satz={alleFahren ? 'Alle sitzen gerade am Steuer und antworten beim nächsten Halt.' : f.wartetAuf.length === 1 ? 'Ein Fahrer hat deine Bestellung am Handy.' : `${f.wartetAuf.length} Fahrer haben deine Bestellung am Handy.`} />
+          <Kopf titel="Gesendet" satz={alleFahren ? 'Alle sitzen gerade am Steuer und antworten, sobald sie geparkt haben.' : f.wartetAuf.length === 1 ? 'Ein Fahrer hat deine Bestellung am Handy.' : `${f.wartetAuf.length} Fahrer haben deine Bestellung am Handy.`} />
           <Zusage fix={false}>
             <h2>Wir warten auf eine Zusage.</h2>
             {frist !== undefined && !alleFahren && <><Wartebalken anteil={frist / ANTWORTFRIST} /><p>Spätestens in <b>{dauer(frist)} min</b> weißt du Bescheid.</p></>}

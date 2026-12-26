@@ -20,12 +20,14 @@ Für den Pilot suchen wir ein Unternehmen mit **einer gemeinsamen Konzession**. 
 
 ## Demo zeigen (3 Minuten)
 
-1. Am Handy die Startseite öffnen und Namen, Autoform und Farbe des Taxlers eintragen. In der Demo fährt dann Ayla dieses Auto. Dann „In der Demo öffnen“, den Flughafen antippen und bestellen. Danach einmal mit „Mein Standort“ und einer Adresse, die der Taxler gerade nennt.
-2. Bei „Gesendet“ kurz stoppen (Frage unten). Auf „Fahrer“ wechseln, annehmen, losfahren. Auf „Fahrgast“ wechseln und zusehen, wie das Licht steigt.
-3. „Von vorn“. Diesmal annehmen und an Kollegen weitergeben.
-4. „Von vorn“. Das Licht auf Pause stellen und bestellen: Ein Kollege übernimmt von selbst.
+Ton am Handy einschalten.
 
-Dann das Handy übergeben und zuschauen. Notieren, wo die Person zögert.
+1. Auf der Startseite „Demo als Fahrer starten“, dann das Handy gleich übergeben und nichts erklären. Läutet es, warten, bis der Taxler selbst drückt.
+2. Nach der Fahrt „Weiter als Fahrgast“: ein Ziel antippen, bestellen und zusehen, wie das Licht steigt. Bei „Gesendet“ kurz stoppen (Frage unten).
+3. Zurück als Fahrer, „Von vorn“. Diesmal annehmen und an Kollegen weitergeben.
+4. Fragen: „Wann darfst du am Handy drücken?“ und „Und an der roten Ampel?“ Richtig ist: nur geparkt.
+
+Notieren, wo die Person zögert, ob sie das Läuten hört, ob sie auf Lenkrad oder Straße tippt und ob ihr beim Fahren unwohl wird.
 
 ## Mit Fahrgästen, am besten fünf über 65
 

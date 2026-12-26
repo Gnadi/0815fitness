@@ -17,6 +17,10 @@ Die Automodelle in `src/autos/` sind Renderings aus 3D-Modellen, die andere Mens
 | Kompaktwagen | [Mazda 3 Hatchback vector](https://sketchfab.com/models/4a169a5dec9f4407a47aa9b74f6bf5e4) | Antonis_zks |
 | Elektro-Kompaktwagen | [Nissan Leaf 2018](https://sketchfab.com/models/424e21ec6667481eb86a7faf59061843) | yokada000 |
 
+**Blick aus dem Taxi** (`src/demo/taxi/`): Der Innenraum ist der von „Mercedes E Class W212“ (better_peter), mit schwarzem Leder, ohne Zeichen am Lenkrad,
+mit neuem Spiegelglas, Handyhalterung und einem Umriss als Fahrgast. Auf der Straße stehen dasselbe Modell und „Generic USA/EU Station wagon“ (anserkon). Häuser, Laternen und Bäume
+sind selbst gebaut.
+
 **Was wir geändert haben:** Herstellerzeichen und Schriftzüge entfernt, zwei Markengrills durch neutrale Teile ersetzt, Lack, Glas und Felgen neu
 angelegt, Scheinwerfer, Dachschild und Kennzeichentafel ergänzt, alles neu beleuchtet. Welche Teile weggefallen sind, steht in `scripts/autos/modelle.json`.
 
@@ -26,4 +30,4 @@ angelegt, Scheinwerfer, Dachschild und Kennzeichentafel ergänzt, alles neu bele
 [Objaverse](https://huggingface.co/datasets/allenai/objaverse).
 
 **Offen vor dem Pilot:** Die Lizenz deckt das 3D-Modell ab. Einige Autos erinnern trotz entfernter Zeichen an echte Fahrzeuge. Ob das die
-Designrechte der Hersteller berührt, soll der Anwalt klären. Laut ihren Autoren frei entworfen sind Oberklasse und Großer SUV.
+Designrechte der Hersteller berührt, soll der Anwalt klären. Das gilt auch für den Innenraum des Taxis, der einem echten Auto nachgebaut ist. Laut ihren Autoren frei entworfen sind Oberklasse und Großer SUV.

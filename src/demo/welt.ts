@@ -36,6 +36,8 @@ export interface Welt {
   /** Echte Restzeit offener Anfragen. */
   fristen: Record<string, number>
   naechsteNr: number
+  /** Echte Millisekunden, bis sich von selbst ein erfundener Fahrgast meldet. Nur, wenn man auf ihn wartet. */
+  meldetSich?: number
 }
 
 export type Rolle = 'gast' | 'fahrer'
@@ -257,7 +259,7 @@ export function vorspulen(w: Welt, fahrtId: string): Welt | null {
 /** Man spielt ab jetzt die andere Seite. Eine laufende Fahrt geht weiter, eine beendete ist erledigt. */
 export function tausche(w: Welt, rolle: Rolle): Welt {
   const f = fahrtVon(w, w.gastFahrtId)
-  return { ...w, rolle, gastFahrtId: f && istOffen(f) ? f.id : undefined, ich: (f && istOffen(f) && f.fahrerId) || w.ich }
+  return { ...w, rolle, meldetSich: undefined, gastFahrtId: f && istOffen(f) ? f.id : undefined, ich: (f && istOffen(f) && f.fahrerId) || w.ich }
 }
 
 const TESTGAESTE = [['hauptplatz', 'klinikum', 'Maria'], ['designcenter', 'bahnhof', 'Josef'], ['klinikum', 'pluscity', 'Elif'], ['jku', 'hauptplatz', 'Peter']] as const
@@ -268,17 +270,29 @@ export function testbestellung(w: Welt): Welt | null {
   return bestelle(w, { startId, zielId, personen: 1, gast: { name, telefon: '0660 000 00 00', notiz: '' } })
 }
 
+/** Man wartet am Standplatz, und nach ein paar Sekunden läutet es wie im echten Betrieb von selbst. */
+export const warteAufFahrgast = (w: Welt): Welt => ({ ...w, meldetSich: 3500 })
+
+/** So lange dauert eine Fahrt für den, der am Steuer sitzt. Länger zuzusehen langweilt, und manchen wird dabei übel. */
+export const FAHRZEIT = 5000
+
+/** Wie viel schneller die Demo-Uhr läuft, solange ein Auto fährt. */
+function tempo(w: Welt): number {
+  const ich = w.rolle === 'fahrer' ? fahrerVon(w, w.ich) : undefined
+  return ich?.weg ? Math.max(w.zeitraffer, ich.weg.dauer / FAHRZEIT) : w.fahrer.some(rollt) ? w.zeitraffer : 1
+}
+
 /** Lässt `echt` Millisekunden vergehen. */
 export function schritt(w: Welt, echt: number): Welt {
   let neu: Welt = {
-    ...stelleVor(w, echt * (w.fahrer.some(rollt) ? w.zeitraffer : 1)),
+    ...stelleVor(w, echt * tempo(w)),
     ruhe: Object.fromEntries(w.fahrten.filter(istOffen).map((f) => [f.id, (w.ruhe[f.id] ?? 0) + echt])),
   }
 
   for (const id of Object.keys(w.fristen)) {
     const f = fahrtVon(neu, id)
     if (!f) continue
-    // Fahren alle Gefragten gerade, wartet die Frist bis zum nächsten Halt.
+    // Fahren alle Gefragten gerade, wartet die Frist bis jemand geparkt hat.
     if (f.wartetAuf.every((k) => { const x = fahrerVon(neu, k); return x ? rollt(x) : false })) continue
     const rest = w.fristen[id] - echt
     neu = rest <= 0 ? handle(neu, id, { typ: 'ablaufen' }) ?? neu : { ...neu, fristen: { ...neu.fristen, [id]: rest } }
@@ -289,6 +303,13 @@ export function schritt(w: Welt, echt: number): Welt {
     if (!f || !istOffen(f)) continue
     const zug = kollegenzug(neu, f, neu.ruhe[id] ?? 0)
     if (zug) neu = handle(neu, id, zug) ?? neu
+  }
+
+  // Gewartet wird nur, solange man frei am Standplatz steht.
+  const ich = fahrerVon(neu, neu.ich)
+  if (w.meldetSich !== undefined && ich && istFrei(neu, ich) && !rollt(ich)) {
+    const rest = w.meldetSich - echt
+    neu = rest <= 0 ? testbestellung({ ...neu, meldetSich: undefined }) ?? neu : { ...neu, meldetSich: rest }
   }
   return neu
 }

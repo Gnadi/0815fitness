@@ -123,7 +123,7 @@ function AmSteuer({ w, ich, aktiv, wartend }: { w: Welt; ich: Fahrer; aktiv?: Fa
       <h1>{hin?.name}</h1>
       <p className="minuten"><b>{minuten(restweg(ich))}</b> min</p>
       <p>Ankunft gegen {uhrzeit(w.uhr + restweg(ich))}{aktiv?.gast.notiz && <>. „{aktiv.gast.notiz}“</>}</p>
-      <p className="leise">{wartend ? `${wartend === 1 ? 'Eine Anfrage wartet' : `${wartend} Anfragen warten`} auf den nächsten Halt.` : 'Knöpfe gibt es wieder, sobald das Auto steht.'}</p>
+      <p className="leise">{wartend ? `${wartend === 1 ? 'Eine Anfrage wartet' : `${wartend} Anfragen warten`}, bis du geparkt hast.` : 'Knöpfe gibt es wieder, sobald du geparkt hast.'}</p>
     </div>
   )
 }

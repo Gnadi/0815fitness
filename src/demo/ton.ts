@@ -1,8 +1,20 @@
 // Alarm für den Fahrer: Gong und Ansage, damit er beim Fahren nicht aufs Handy schauen muss.
 let audio: AudioContext | undefined
 
+/** Browser erlauben Ton erst nach einem Tipp. Deshalb beim ersten Knopf in der Demo aufrufen, geläutet wird später. */
+export function wecke() {
+  try {
+    // Ohne diese Angabe bleibt ein iPhone still, dessen Stummschalter an ist.
+    const sitzung = (navigator as { audioSession?: { type: string } }).audioSession
+    if (sitzung) sitzung.type = 'playback'
+    audio ??= new AudioContext()
+    void audio.resume()
+  } catch { /* Kein Ton möglich. */ }
+}
+
 export function gong() {
   try {
+    navigator.vibrate?.([250, 120, 250])
     audio ??= new AudioContext()
     void audio.resume()
     for (const [i, hertz] of [659, 880, 659, 880].entries()) {

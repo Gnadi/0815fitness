@@ -33,9 +33,20 @@ describe.each([['Handy', HANDY], ['großer Bildschirm', GROSS]])('Weg über die 
     expect(-vor.tx * nach.tx - vor.ty * nach.ty).toBeGreaterThan(.97)
   })
 
+  it('lenkt überall in weiten Bögen, ohne sich auf der Stelle zu drehen', () => {
+    for (const w of [wegHinunter(s), wegHinauf(s), wegHinauf(s, 1100)]) {
+      const l = lauf(w, Math.round(dauerVon(w) * 60))
+      l.forEach((p, i) => {
+        const v = l[i - 1]
+        if (!v || v.rueckwaerts !== p.rueckwaerts) return
+        expect(Math.abs(Math.atan2(v.tx * p.ty - v.ty * p.tx, v.tx * p.tx + v.ty * p.ty)) * 180 / Math.PI).toBeLessThan(10)
+      })
+    }
+  })
+
   it('kommt auf „Zurückholen“ gleich vom unteren Rand', () => {
     const w = wegHinauf(s, 1100)
-    expect(dauerVon(w)).toBeLessThan(3)
+    expect(dauerVon(w)).toBeLessThan(4)
     expect(lageBei(w, 0).y).toBeCloseTo(1100)
   })
 })

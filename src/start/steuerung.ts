@@ -9,6 +9,8 @@ export type Phase = 'oben' | 'hinunter' | 'unten' | 'hinauf'
 export interface Orte { seite: HTMLElement; kopf: HTMLElement; bahn: HTMLElement; bucht: HTMLElement | null }
 
 const KASTEN = 1000
+/** So viele Bildpunkte hat die Leinwand höchstens in jede Richtung. */
+const SCHAERFE = 1800
 const FAHRHOEHE = 50 * Math.PI / 180
 /** Muss zur Schräge der gezeichneten Parklücke passen (.bucht in styles.css). */
 export const PARKHOEHE = 30 * Math.PI / 180
@@ -17,7 +19,16 @@ const mische = (a: number, b: number, t: number) => a + (b - a) * t
 const kurz = (w: number) => Math.atan2(Math.sin(w), Math.cos(w))
 export const wenigerBewegung = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-interface Fahrt { stuecke: Stueck[]; dauer: number; zeit: number; nach: 'oben' | 'unten'; ab: { gier: number; hoch: number; mass: number; scroll: number }; folgt: boolean; tempo: number; letzte?: Punkt; kurs?: number }
+interface Fahrt {
+  stuecke: Stueck[]; dauer: number; zeit: number; nach: 'oben' | 'unten'; ab: { gier: number; hoch: number; mass: number; feld: number; scroll: number }
+  /** So lange dauert das Ankommen: Kamera, Größe und Haltung gehen in die des Ziels über. */ ankunft: number
+  /** Einmal vor der Fahrt gemessen, damit unterwegs nichts springt und der Browser nicht nachmessen muss. */ mass: { fahrt: number; ziel: number; kopf: number; oben: number; fenster: number; ende: number }
+  folgt: boolean; /** Die Seite bleibt oben, das Auto kommt von unten ins Bild. */ bleibt: boolean; tempo: number; lenk: number; nick: number; wank: number
+  /** Richtung des Weges, ohne Sprung bei 180 Grad weitergezählt. */ richtung?: number; /** Volle Umdrehungen, bei denen das Auto oben wieder wie im Bild steht. */ rund?: number
+  letzte?: Punkt; kurs?: number
+}
+/** Wie Math.max(0, x), nur ohne Knick. */
+const abNull = (x: number, w = 160) => x <= -w ? 0 : x >= w ? x : (x + w) ** 2 / (4 * w)
 
 export class Steuerung {
   private leinwand = this.neueLeinwand()
@@ -144,15 +155,16 @@ export class Steuerung {
     this.mass = unten ? Number(getComputedStyle(unten).getPropertyValue('--mass')) || width / 6 : width / form.kamera[3]
     if (unten) this.a = { ...this.a, ...this.haltung(0, 1, PARKHOEHE), hoch: PARKHOEHE, wieBild: 0, weiss: 1, feld: FELD.steht, front: 0, bremse: 0, lenk: 0, nick: 0, wank: 0 }
     platz.append(this.leinwand)
-    this.schaerfe(1800)
+    this.schaerfe(SCHAERFE)
     // Die Bildmitte liegt im Foto etwas höher (shift_y in studio.py)
     this.setze(width / 2, height / 2 + (unten ? 0 : width * .02))
     this.zeichne()
   }
 
   private schaerfe(hoechstens: number) {
-    const n = Math.round(klemme(this.a.feld * this.mass * Math.min(3, window.devicePixelRatio || 1), 360, hoechstens))
-    if (this.leinwand.width !== n) this.leinwand.width = this.leinwand.height = n
+    const n = Math.round(klemme(this.a.feld * this.mass * Math.min(3, window.devicePixelRatio || 1), 360, hoechstens)), jetzt = this.leinwand.width
+    // Etwas zu fein stört nicht. Eine neue Größe mitten im Bild sieht man dagegen
+    if (jetzt < n || jetzt > n * 1.7) this.leinwand.width = this.leinwand.height = n
   }
   private setze(x: number, y: number) {
     this.leinwand.style.transform = `translate(${x - KASTEN / 2}px, ${y - KASTEN / 2}px) scale(${this.a.feld * this.mass / KASTEN})`
@@ -187,13 +199,14 @@ export class Steuerung {
 
   private weiter() {
     if (this.bild) return
-    this.vorhin = performance.now()
+    this.vorhin = 0
     this.bild = requestAnimationFrame(this.takt)
   }
 
-  private takt = () => {
+  /** `jetzt` ist für alle Bilder gleichmäßig getaktet, performance.now() nicht. */
+  private takt = (jetzt: number) => {
     this.bild = 0
-    const jetzt = performance.now(), dt = Math.min(.2, (jetzt - this.vorhin) / 1000)
+    const dt = this.vorhin ? klemme((jetzt - this.vorhin) / 1000, 0, .2) : 1 / 60
     this.vorhin = jetzt
     if (this.fahrt) this.fahre(this.fahrt, dt)
     else {
@@ -220,62 +233,90 @@ export class Steuerung {
     start.y += kopf.width * .02
     const fahrmass = klemme(breit / 11, 34, 60)
     const plan = { breit, start, ziel: mitte(orte.bucht), auto: 4.7 * fahrmass, abschnitte: [...orte.seite.querySelectorAll<HTMLElement>(':scope > section:not(.buehne, .bucht)')].map((e) => e.getBoundingClientRect().top - seite.top) }
-    const rand = window.innerHeight - seite.top + 4 * fahrmass
-    const stuecke = nach === 'unten' ? wegHinunter(plan) : wegHinauf(plan, vonUnten && plan.ziel.y > rand ? rand : undefined)
+    const rand = window.innerHeight - seite.top + 4 * fahrmass, bleibt = nach === 'oben' && vonUnten && plan.ziel.y > rand
+    const stuecke = nach === 'unten' ? wegHinunter(plan) : wegHinauf(plan, bleibt ? rand : undefined)
+    const kopfmass = kopf.width / form.kamera[3], parkmass = Number(getComputedStyle(orte.bucht).getPropertyValue('--mass')) || fahrmass
     this.schwung = 0
     this.haelt = false
-    this.fahrt = { stuecke, dauer: dauerVon(stuecke), zeit: 0, nach, ab: { gier: this.a.gier, hoch: this.a.hoch, mass: this.mass, scroll: window.scrollY }, folgt: true, tempo: 0 }
-    this.a.feld = FELD.faehrt
-    this.mass = fahrmass
-    this.schaerfe(1500)
-    this.mass = this.fahrt.ab.mass
-    if (nach === 'oben' && vonUnten && plan.ziel.y > rand) { this.mass = this.fahrt.ab.mass = fahrmass; this.fahrt.ab.hoch = FAHRHOEHE; this.fahrt.ab.gier = NaN }
+    this.fahrt = {
+      stuecke, dauer: dauerVon(stuecke), zeit: 0, nach, ankunft: nach === 'unten' ? 1.7 : 2.1,
+      ab: bleibt ? { gier: NaN, hoch: FAHRHOEHE, mass: fahrmass, feld: FELD.faehrt, scroll: window.scrollY } : { gier: this.a.gier, hoch: this.a.hoch, mass: this.mass, feld: this.a.feld, scroll: window.scrollY },
+      mass: { fahrt: fahrmass, ziel: nach === 'unten' ? parkmass : kopfmass, kopf: orte.kopf.closest('section')!.clientHeight, oben: orte.seite.offsetTop, fenster: window.innerHeight, ende: document.documentElement.scrollHeight - window.innerHeight },
+      folgt: true, bleibt, tempo: 0, lenk: 0, nick: 0, wank: 0,
+    }
+    // Von Anfang an so fein wie am Ziel, sonst wird das Auto beim Anhalten auf einen Schlag scharf
+    this.a.feld = FELD.steht
+    this.mass = Math.max(kopfmass, parkmass)
+    this.schaerfe(SCHAERFE)
     orte.bahn.append(this.leinwand)
     this.phase = nach === 'unten' ? 'hinunter' : 'hinauf'
     this.melde(this.phase, true, true)
     this.fahre(this.fahrt, 0)
   }
 
+  /** Richtung des Weges zu einer Zeit, als Winkel des Autos. Zählt über 180 Grad hinaus weiter. */
+  private richtung(f: Fahrt, zeit: number, hoch: number, zuletzt: number) {
+    const l = lageBei(f.stuecke, zeit), s = l.rueckwaerts ? -1 : 1, w = this.haltung(l.tx * s, l.ty * s, Math.max(hoch, PARKHOEHE)).gier
+    return Number.isNaN(zuletzt) ? w : zuletzt + kurz(w - zuletzt)
+  }
+
   private fahre(f: Fahrt, dt: number) {
-    const orte = this.orte(), form = this.auto?.form
-    if (!orte?.bucht || !form) return this.fertig(f.nach, false)
+    if (!this.auto?.form) return this.fertig(f.nach, false)
     f.zeit += dt
-    const l = lageBei(f.stuecke, f.zeit), rest = f.dauer - f.zeit, a = this.a
-    const an = glatt(f.zeit / 1.5), ab = glatt(1 - rest / 1.7), oben = f.nach === 'oben'
-    const fahrmass = klemme(orte.seite.clientWidth / 11, 34, 60)
-    const zielmass = oben ? orte.kopf.clientWidth / form.kamera[3] : Number(getComputedStyle(orte.bucht).getPropertyValue('--mass')) || fahrmass
+    const l = lageBei(f.stuecke, f.zeit), rest = f.dauer - f.zeit, a = this.a, m = f.mass
+    const an = glatt(f.zeit / 1.5), ab = glatt(1 - rest / f.ankunft), oben = f.nach === 'oben'
     a.hoch = mische(mische(f.ab.hoch, FAHRHOEHE, an), oben ? AUGENHOEHE : PARKHOEHE, ab)
-    this.mass = mische(mische(f.ab.mass, fahrmass, an), zielmass, ab)
-    a.wieBild = oben ? ab : 1 - an
-    a.weiss = oben ? 1 - glatt((orte.kopf.closest('section')!.clientHeight - l.y) / 300) : glatt((l.y - orte.kopf.closest('section')!.clientHeight + 150) / 300)
-    const s = l.rueckwaerts ? -1 : 1
-    let kurs = this.haltung(l.tx * s, l.ty * s, Math.max(a.hoch, PARKHOEHE)).gier
-    if (Number.isNaN(f.ab.gier)) f.ab.gier = kurs
-    kurs = f.ab.gier + kurz(kurs - f.ab.gier) * (f.zeit < 1 ? glatt(f.zeit) : 1)
-    if (oben) kurs += kurz(-kurs) * ab
+    this.mass = mische(mische(f.ab.mass, m.fahrt, an), m.ziel, ab)
+    a.feld = mische(mische(f.ab.feld, FELD.faehrt, an), FELD.steht, ab)
+    a.wieBild = oben ? ab : f.bleibt ? 0 : 1 - an
+    a.weiss = oben ? (1 - glatt((m.kopf - l.y) / 300)) * (1 - ab) : glatt((l.y - m.kopf + 150) / 300)
+    f.richtung = this.richtung(f, f.zeit, a.hoch, f.richtung ?? f.ab.gier)
+    if (Number.isNaN(f.ab.gier)) f.ab.gier = f.richtung
+    let kurs = mische(f.ab.gier, f.richtung, glatt(f.zeit))
+    if (oben && ab > 0) {
+      if (f.rund === undefined) {
+        // Wohin der Weg am Ende zeigt, entscheidet, in welche Richtung sich das Auto ins Bild dreht
+        let w = f.richtung
+        for (let i = 1; i <= 60; i++) w = this.richtung(f, f.zeit + rest * i / 60, a.hoch, w)
+        f.rund = Math.round(w / (2 * Math.PI)) * 2 * Math.PI
+      }
+      kurs = mische(kurs, f.rund, ab)
+    }
     // Räder, Lenkung und Neigung folgen aus dem Weg am Boden
-    const boden = f.letzte ? Math.hypot(l.x - f.letzte.x, (l.y - f.letzte.y) / Math.sin(Math.max(a.hoch, .35))) / this.mass : 0
+    const s = l.rueckwaerts ? -1 : 1, boden = f.letzte ? Math.hypot(l.x - f.letzte.x, (l.y - f.letzte.y) / Math.sin(Math.max(a.hoch, .35))) / this.mass : 0
     if (dt > 0) {
       a.rollweg += boden * s
-      const knick = f.kurs === undefined ? 0 : kurz(kurs - f.kurs), v = boden / dt, sanft = 1 - Math.exp(-dt * 9)
-      if (boden > .004) a.lenk = mische(a.lenk, klemme(Math.atan(knick / boden * 2.85) * s, -.6, .6), sanft)
-      a.nick = mische(a.nick, klemme((f.tempo - v) / dt * .0011 * s, -.03, .03), sanft * .5)
-      a.wank = mische(a.wank, klemme(knick / dt * v * .0011, -.045, .045), sanft * .5)
+      const knick = f.kurs === undefined ? 0 : kurs - f.kurs, v = boden / dt, sanft = 1 - Math.exp(-dt * 9)
+      if (boden > .004) f.lenk = mische(f.lenk, klemme(Math.atan(knick / boden * 2.85) * s, -.6, .6), sanft)
+      f.nick = mische(f.nick, klemme((f.tempo - v) / dt * .0011 * s, -.03, .03), sanft * .5)
+      f.wank = mische(f.wank, klemme(knick / dt * v * .0011, -.045, .045), sanft * .5)
       f.tempo = v
+      a.bremse = mische(a.bremse, l.rueckwaerts || (l.bremst && rest > .6) ? 1 : 0, 1 - Math.exp(-dt * 12))
     }
+    // Bis zum Stillstand stehen die Räder gerade und das Auto liegt wieder eben
+    const still = glatt(rest / .9)
+    a.lenk = f.lenk * still
+    a.nick = f.nick * still
+    a.wank = f.wank * still
     f.letzte = { x: l.x, y: l.y }
     f.kurs = kurs
     a.gier = kurs
-    a.front = Math.min(glatt(f.zeit / .3), glatt(rest / .5))
-    a.bremse = l.rueckwaerts || (l.bremst && rest > .15) ? 1 : 0
-    this.setze(l.x, l.y)
+    // Das Licht reicht über den Ausschnitt hinaus, den das stehende Auto braucht. Es geht mit ihm an und aus
+    a.front = glatt((a.feld - FELD.steht) / (FELD.faehrt - FELD.steht) * 1.25 - .25)
+    let y = l.y
     if (f.folgt) {
-      const mitte = l.y + orte.seite.offsetTop - window.innerHeight * .48, ziel = oben ? mitte * (1 - ab) : mitte
-      window.scrollTo({ top: Math.max(0, mische(f.ab.scroll, ziel, glatt(f.zeit / 1.4))), behavior: 'instant' })
+      const mitte = l.y + m.oben - m.fenster * .48, folge = m.ende - abNull(m.ende - abNull(mitte))
+      // Oben steht die Seite schon still, während das Auto noch ausrollt
+      const soll = klemme(mische(f.ab.scroll, f.bleibt ? 0 : oben ? folge * (1 - glatt(1 - (rest - .45) / (f.ankunft - .45))) : folge, glatt(f.zeit / 1.4)), 0, m.ende)
+      // Die Seite scrollt nur um ganze Bildpunkte. Das Auto gleicht den Rest aus, sonst zittert es
+      const punkte = window.devicePixelRatio || 1, ist = Math.round(soll * punkte) / punkte
+      window.scrollTo({ top: ist, behavior: 'instant' })
+      y += ist - soll
     }
+    this.setze(l.x, y)
     this.zeichne()
     if (rest <= 0) this.fertig(f.nach, true)
-    else { this.vorhin ||= performance.now(); if (!this.bild) this.weiter() }
+    else if (!this.bild) this.bild = requestAnimationFrame(this.takt)
   }
 
   /** Das Auto steht. Ohne Bewegung geht es gleich hierher. */

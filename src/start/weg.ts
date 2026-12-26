@@ -7,15 +7,18 @@ export interface Lage extends Punkt { /** Fahrtrichtung im Bild. */ tx: number; 
 export const klemme = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x))
 export const glatt = (x: number) => { const t = klemme(x, 0, 1); return t * t * (3 - 2 * t) }
 
+/** Ein Punkt am Weg, wenn nötig mit der Richtung, in der es dort durchgeht. */
+type Halt = Punkt & { r?: Punkt }
 /** Kurve durch alle Punkte. Start- und Zielrichtung lassen sich vorgeben, ihre Länge bestimmt, wie weit sie nachwirken. */
-export function kurve(p: Punkt[], anfang?: Punkt, ende?: Punkt): Linie {
-  const n = p.length - 1, t = p.map((_, i) => {
+export function kurve(p: Halt[], anfang?: Punkt, ende?: Punkt): Linie {
+  const n = p.length - 1, t = p.map((q, i) => {
     if (i === 0 && anfang) return anfang
     if (i === n && ende) return ende
+    if (q.r) return q.r
     const a = p[Math.max(0, i - 1)]!, b = p[Math.min(n, i + 1)]!
     return { x: (b.x - a.x) / 2, y: (b.y - a.y) / 2 }
   })
-  const punkte: Punkt[] = [p[0]!], laengen = [0], je = 40
+  const punkte: Punkt[] = [p[0]!], laengen = [0], je = 120
   for (let i = 0; i < n; i++) {
     const a = p[i]!, b = p[i + 1]!, u = t[i]!, w = t[i + 1]!
     for (let k = 1; k <= je; k++) {
@@ -59,9 +62,10 @@ export function lageBei(stuecke: Stueck[], zeit: number): Lage {
 export interface Seite { breit: number; /** Oberkanten der Abschnitte zwischen Kopf und Parkplatz, von oben nach unten. */ abschnitte: number[]; start: Punkt; ziel: Punkt; /** So lang ist das Auto von oben, in Bildpunkten. */ auto: number }
 
 /** Außen an den Texten vorbei, bei jedem Abschnitt auf die andere Seite. */
-const spur = (s: Seite) => {
-  const rand = s.breit < 700 ? .2 : .07
-  return s.abschnitte.map((y, i) => ({ x: s.breit * (i % 2 ? rand : 1 - rand), y: y + Math.min(260, ((s.abschnitte[i + 1] ?? s.ziel.y) - y) * .3) }))
+const spur = (s: Seite, hinauf = false): Halt[] => {
+  const rand = s.breit < 700 ? .2 : .07, p = s.abschnitte.map((y, i) => ({ x: s.breit * (i % 2 === (hinauf ? 0 : 1) ? rand : 1 - rand), y: y + Math.min(260, ((s.abschnitte[i + 1] ?? s.ziel.y) - y) * .3) }))
+  // Am Rand geht es gerade hinunter oder hinauf, dort wendet das Auto in einem weiten Bogen
+  return p.map((q, i) => { const vor = p[i - 1] ?? s.start, nach = p[i + 1] ?? s.ziel, r = (Math.hypot(q.x - vor.x, q.y - vor.y) + Math.hypot(nach.x - q.x, nach.y - q.y)) / 2; return { ...q, r: { x: 0, y: hinauf ? -r : r } } })
 }
 const zeitFuer = (l: Linie, s: Seite) => klemme(l.lang / (s.breit < 700 ? 1050 : 900), 4.5, 8.5)
 
@@ -72,12 +76,13 @@ export function wegHinunter(s: Seite): Stueck[] {
 
 /** Erst rückwärts aus der Lücke, dann vorwärts hinauf. Mit `ab` beginnt der Weg auf dieser Höhe, wenn man das Ausparken gar nicht sieht. */
 export function wegHinauf(s: Seite, ab?: number): Stueck[] {
-  const a = s.auto, oben = [{ x: s.start.x - a * .9, y: s.start.y - a * .2 }, s.start], an = { x: a * 1.5, y: a * .5 }
+  // Oben kommt das Auto links herauf und biegt in einem weiten Bogen nach rechts auf seinen Platz
+  const a = s.auto, w = Math.min(a * 1.9, s.start.x * .9), an = { x: w, y: w * .4 }
   if (ab !== undefined) {
-    const linie = kurve([{ x: s.breit * (s.breit < 700 ? .3 : .45), y: ab }, ...oben], { x: 0, y: -a * 2 }, an)
-    return [{ linie, dauer: 2.6 }]
+    const links = { x: Math.max(s.breit * .13, s.start.x - a * 1.7), y: s.start.y + a * 1.1, r: { x: 0, y: -a * 1.8 } }
+    return [{ linie: kurve([{ x: links.x, y: Math.max(ab, links.y + a * .9) }, links, s.start], { x: 0, y: -a * 1.6 }, an), dauer: 3.4 }]
   }
-  const heraus = { x: s.ziel.x - a * 1.1, y: s.ziel.y - a * 1.75 }
-  const linie = kurve([heraus, ...spur(s).reverse(), ...oben], { x: a * 2.2, y: -a * .4 }, an)
-  return [{ linie: kurve([s.ziel, heraus], { x: 0, y: -a * 3 }, { x: -a * 1.6, y: a * .3 }), rueckwaerts: true, dauer: 1.7 }, { linie, dauer: zeitFuer(linie, s) }]
+  const rand = spur(s, true).reverse(), nach = (rand[0] ?? s.start).x < s.ziel.x ? -1 : 1, heraus = { x: s.ziel.x - nach * a * .9, y: s.ziel.y - a * 1.75 }
+  const linie = kurve([heraus, ...rand, s.start], { x: nach * a * 2.2, y: -a * .4 }, an)
+  return [{ linie: kurve([s.ziel, heraus], { x: 0, y: -a * 3 }, { x: -nach * a * 1.6, y: a * .3 }), rueckwaerts: true, dauer: 1.7 }, { linie, dauer: zeitFuer(linie, s) }]
 }

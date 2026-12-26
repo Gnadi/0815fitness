@@ -3,7 +3,7 @@ import lage from './taxi/lage.json'
 import { aufEcken, szene, type Halt, type Innen } from './szene'
 import type { Welt } from './welt'
 import film from './taxi/fahrt.mp4'
-import filmKlein from './taxi/fahrt.webm'
+import filmWebm from './taxi/fahrt.webm'
 
 const BILDER = import.meta.glob<string>('./taxi/*.avif', { eager: true, query: '?url', import: 'default' })
 const bild = (name: string) => BILDER[`./taxi/${name}.avif`]
@@ -79,7 +79,7 @@ const mitFilm = () => !window.matchMedia('(prefers-reduced-motion: reduce)').mat
 
 /** Was hinter der Scheibe liegt: ein Standbild am Straßenrand, beim Fahren die Schleife. */
 function Draussen({ halt, faehrt }: { halt: Halt; faehrt?: number }) {
-  const [film_] = useState(mitFilm)
+  const [bewegt] = useState(mitFilm)
   const video = useRef<HTMLVideoElement>(null)
   const rollt = faehrt !== undefined
   // Anfahren und Bremsen: Am Anfang und am Ende läuft die Schleife langsamer.
@@ -100,7 +100,7 @@ function Draussen({ halt, faehrt }: { halt: Halt; faehrt?: number }) {
     <div className="draussen">
       {HALTE.map((x) => <img key={x} className={x === halt ? 'zeigt' : undefined} src={bild(x)} alt="" decoding="async" />)}
       <img className={rollt ? 'zeigt' : undefined} src={bild('fahrt')} alt="" decoding="async" />
-      {film_ && <video ref={video} className={rollt ? 'zeigt' : undefined} muted loop playsInline disablePictureInPicture preload="auto"><source src={filmKlein} type="video/webm" /><source src={film} type="video/mp4" /></video>}
+      {bewegt && <video ref={video} className={rollt ? 'zeigt' : undefined} muted loop playsInline disablePictureInPicture preload="auto"><source src={film} type="video/mp4" /><source src={filmWebm} type="video/webm" /></video>}
     </div>
   )
 }

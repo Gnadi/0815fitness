@@ -23,4 +23,4 @@ shutil.copy(f'{von}/innen/lage.json', f'{nach}/lage.json')
 PY
 film=(-v error -y -framerate 24 -i "$arbeit/film/%03d.png" -pix_fmt yuv420p -an)
 ffmpeg "${film[@]}" -c:v libx264 -profile:v main -preset veryslow -crf 27 -movflags +faststart "$ziel/fahrt.mp4"
-ffmpeg "${film[@]}" -c:v libvpx-vp9 -b:v 0 -crf 38 -row-mt 1 "$ziel/fahrt.webm"
+ffmpeg "${film[@]}" -c:v libvpx-vp9 -b:v 0 -crf 44 -row-mt 1 "$ziel/fahrt.webm"

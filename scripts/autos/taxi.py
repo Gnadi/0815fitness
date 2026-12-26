@@ -2,6 +2,7 @@
 
 Zustände: ruhe, gelb (es läutet), tuer (Innenlicht), gast (Fahrgast im Rückspiegel). Die Scheibe bleibt durchsichtig, dahinter läuft die Straße.
 Vorbild ist ein echtes Taxi, Herstellerzeichen werden verdeckt. Wo das Handy sitzt, landet als Anteil des Bildes in lage.json.
+Mit NUR_SPIEGEL=1 entsteht nur der Rückspiegel, der Rest bleibt leer. So lässt er sich schnell ausprobieren.
 """
 import json
 import math
@@ -134,20 +135,30 @@ def toene(teile):
                 ein.default_value = (.03, .03, .032, 1)
 
 
-def spiegel():
-    """Das Glas im Rückspiegel wird eine glatte Fläche, die auf die Rückbank zeigt."""
-    mitte = V((.352, .02, 1.236))
-    ziel = V((-1.0, -.30, 1.05))
+def spiegel(teile):
+    """Das Glas im Rückspiegel spiegelt wirklich und zeigt auf die Rückbank. Verstellt wird nur die Richtung der Spiegelung, das Glas bleibt im Rahmen."""
+    mitte, ziel = V((.366, .019, 1.238)), V((-1.0, -.30, 1.05))
     n = ((AUGE - mitte).normalized() + (ziel - mitte).normalized()).normalized()
-    netz = bpy.data.meshes.new('spiegelglas')
-    rund = [(math.copysign(abs(math.cos(w)) ** .35, math.cos(w)) * .134, math.copysign(abs(math.sin(w)) ** .35, math.sin(w)) * .034, 0) for w in (math.tau * i / 96 for i in range(96))]
-    netz.from_pydata(rund, [], [range(96)])
-    o = bpy.data.objects.new('spiegelglas', netz)
-    bpy.context.scene.collection.objects.link(o)
-    o.location = mitte + n * .008
-    quer = V((0, 0, 1)).cross(n).normalized()
-    o.rotation_mode, o.rotation_quaternion = 'QUATERNION', mu.Matrix((quer, n.cross(quer), n)).transposed().to_quaternion()
-    o.data.materials.append(stoff('spiegelglas', (.8, .82, .85), .07, 1))
+    m = bpy.data.materials.new('spiegelglas')
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    glanz, richtung, aus = nt.nodes.new('ShaderNodeBsdfAnisotropic'), nt.nodes.new('ShaderNodeCombineXYZ'), nt.nodes.new('ShaderNodeOutputMaterial')
+    glanz.inputs['Color'].default_value, glanz.inputs['Roughness'].default_value = (.80, .82, .85, 1), .055
+    for i in range(3):
+        richtung.inputs[i].default_value = n[i]
+    nt.links.new(richtung.outputs[0], glanz.inputs['Normal'])
+    nt.links.new(glanz.outputs[0], aus.inputs[0])
+    blick = (AUGE - mitte).normalized()
+    for o in teile:
+        treffer = [f for f in o.data.polygons
+                   if abs((c := o.matrix_world @ f.center).x - mitte.x) < .06 and abs(c.y - mitte.y) < .15 and abs(c.z - mitte.z) < .05
+                   and (o.matrix_world.to_3x3() @ f.normal).normalized().dot(blick) > .8]
+        if treffer:
+            print('SPIEGEL', o.name, len(treffer), round(sum(f.area for f in treffer), 4))
+            o.data.materials.append(m)
+            for f in treffer:
+                f.material_index = len(o.data.materials) - 1
 
 
 def neutrale_nabe():
@@ -187,7 +198,7 @@ def figur():
     haut, haar, jacke = stoff('haut', (.42, .25, .18)), stoff('haar', (.05, .03, .02), .8), stoff('jacke', (.10, .16, .24), .9)
     y = float(os.environ.get('GAST_Y', '-.30'))
     teile = []
-    for ort, gr, m in (((-.98, y, 1.10), (.085, .075, .115), haut), ((-1.01, y, 1.135), (.095, .092, .115), haar), ((-1.02, y, .80), (.13, .23, .23), jacke), ((-1.0, y, .98), (.05, .05, .07), haut)):
+    for ort, gr, m in (((-.98, y, 1.10), (.085, .075, .115), haut), ((-1.00, y, 1.165), (.098, .094, .085), haar), ((-1.02, y, .80), (.13, .23, .23), jacke), ((-1.0, y, .98), (.05, .05, .07), haut), ((-.905, y - .03, 1.115), (.012, .017, .010), haar), ((-.905, y + .03, 1.115), (.012, .017, .010), haar), ((-.897, y, 1.065), (.012, .024, .006), stoff('mund', (.22, .08, .07)))):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=ort, segments=48, ring_count=24)
         o = bpy.context.object
         o.scale = gr
@@ -202,11 +213,12 @@ def haupt():
     breite, proben = int(sys.argv[3]) if len(sys.argv) > 3 else 1536, int(sys.argv[4]) if len(sys.argv) > 4 else 96
     zustaende = sys.argv[5:] or ['ruhe', 'gelb', 'tuer', 'gast']
     sc = leer()
-    toene(hole_auto('limousine', arbeit))
+    teile = hole_auto('limousine', arbeit)
+    toene(teile)
     himmel(sc, arbeit, .2, .45, float(os.environ.get('DREH', 90)))
     auge = kamera(sc, breite)
     neutrale_nabe()
-    spiegel()
+    spiegel(teile)
     schein, ecken = halterung(sc, auge)
     json.dump({'handy': ecken}, open(f'{ziel}/lage.json', 'w'))
     print('HANDY', ecken)
@@ -216,6 +228,12 @@ def haupt():
     sc.collection.objects.link(o)
     o.location, o.visible_camera, o.visible_glossy = (.05, 0, 1.30), False, False
     gast = figur()
+    hinten = bpy.data.lights.new('hinten', 'AREA')
+    hinten.size, hinten.color, hinten.energy = .3, (1, .95, .9), 0
+    o = bpy.data.objects.new('hinten', hinten)
+    sc.collection.objects.link(o)
+    o.location, o.visible_camera, o.visible_glossy = (-.62, -.05, 1.25), False, False
+    o.rotation_euler = V((-.4, -.25, -.2)).to_track_quat('-Z', 'Y').to_euler()
     zurueck = bpy.data.lights.new('widerschein', 'AREA')
     zurueck.size, zurueck.color, zurueck.energy = .5, (1, .62, .04), 0
     o = bpy.data.objects.new('widerschein', zurueck)
@@ -226,10 +244,14 @@ def haupt():
     sc.render.film_transparent = True
     sc.render.image_settings.color_mode = 'RGBA'
     sc.view_settings.exposure = 1.0
+    if os.environ.get('NUR_SPIEGEL'):
+        r = sc.render
+        r.use_border, r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = True, .49, .81, .73, .91
     for z in zustaende:
         schein.energy = 9.0 if z == 'gelb' else 0
         zurueck.energy = 2.6 if z == 'gelb' else 0
         lampe.energy = 2.2 if z == 'tuer' else 0
+        hinten.energy = .45 if z == 'gast' else 0
         for t in gast:
             t.hide_render = z != 'gast'
         sc.render.filepath = f'{ziel}/{z}.png'

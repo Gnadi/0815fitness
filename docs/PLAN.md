@@ -66,10 +66,15 @@ Bestellung aus und füllt sich wieder, während das Auto näher kommt.
   leicht hängen. Eine graue Leiste sagt jetzt bei jedem Schritt, was zu tun ist.
 - **Als Fahrer sitzt man in der Demo im Taxi.** Taxler kennen diesen Platz, neu ist für sie nur das Handy. Es ist die echte App: klein in der Halterung, groß
   beim Drücken, weil „Annehmen“ sonst auf einem schmalen Bildschirm aus dem Bild rutscht. Gedrückt wird nur geparkt, denn beim Fahren und an der Ampel ist das in
-  Österreich verboten (§ 102 Abs. 3 KFG). Eine Fahrt dauert fünf Sekunden und lässt sich vorspulen, weil manchen bei längeren Fahrszenen am Bildschirm übel wird.
-- **Der Blick aus dem Taxi besteht aus fertigen Bildern und einem kurzen Film.** Geprüft haben wir auch Spiel-Engines (Dezember 2026): Three.js braucht rund
-  150 KB, PlayCanvas 280 KB, Babylon.js 450 KB, Godot 9 MB (alles gepackt, ohne Szene). Unity und Unreal scheiden wegen Größe, Kosten oder fehlendem Web-Export
-  aus. Bei fester Kamera sehen fertige Bilder besser aus und laufen auf alten Handys. Eine Engine lohnt sich, sobald man sich im Auto umschauen soll.
+  Österreich verboten (§ 102 Abs. 3 KFG).
+- **Die Fahrt ist eine 3D-Szene, in der man sich umschauen kann.** Das Auto fährt von selbst, eine Fahrt dauert höchstens 15 Sekunden und lässt sich vorspulen, weil
+  manchen bei längeren Fahrszenen am Bildschirm übel wird. Wer am Gerät weniger Bewegung eingestellt hat, Daten spart oder ein zu langsames Handy hat, sieht Standbilder.
+- **Engine: Three.js mit WebGL2.** Verglichen im Dezember 2026: Im [offenen Vergleich mehrerer Web-Engines](https://github.com/mvaligursky/webgpu-webgl-benchmarks)
+  hat Three.js den kleinsten Download (166 KB gepackt, PlayCanvas 202 KB, Babylon.js 279 KB) und zeigt mit PlayCanvas am schnellsten ein erstes Bild. PlayCanvas ist bei sehr
+  vielen Lichtern schneller. Die braucht die Szene nicht, weil das Licht vorab berechnet ist. Handys wurden dort nicht gemessen. Godot (rund 9 MB), Unity und Unreal scheiden wegen
+  Größe, Kosten oder fehlendem Web-Export aus. WebGPU bringt hier nichts: Der neue Renderer von Three.js war im selben Vergleich langsamer als der bewährte.
+- **Die Stadt ist erfunden.** Alles Licht steht in einem Lichtbild, das Blender berechnet. Dazu kommen im Browser nasse Straßen mit Spiegelung, Zimmer hinter den
+  Fenstern, Gegenverkehr, Passanten, echte Rückspiegel und Laternen, deren Schein durchs Auto wandert.
 
 Geprüft und verworfen: Bestellen per Sprache (am iPhone unzuverlässig, am Android nicht lokal), Abfahrtstafel (die Zeilen mit Ziel und Preis
 blieben), Zeitband (daraus wurde „Dort sein um“), Türklingel (daraus wurde der QR-Code, der den Abholort kennt), Bestellung als ausfüllbarer Satz.
@@ -78,7 +83,7 @@ blieben), Zeitband (daraus wurde „Dort sein um“), Türklingel (daraus wurde 
 
 - Mit zwei Taxlern testen, die sonst wenig am Handy machen: Kommen sie ohne Hilfe durch die Demo?
 - Mit fünf Menschen über 65 testen: Verstehen sie den Unterschied zwischen „Gesendet“ und „Fix“? Was denken sie bei „Licht aus“?
-- Den Blick aus dem Taxi auf einem günstigen Android und einem älteren iPhone prüfen: Startet der Film, ruckelt etwas, ist das Läuten zu hören?
+- Die 3D-Fahrt auf einem günstigen Android und einem älteren iPhone prüfen: Wie viele Bilder je Sekunde, wird das Handy heiß, hält der Speicher, ist das Läuten zu hören?
 - Gelb und das gedämpfte Nachtlicht auf echten Handys prüfen, in der Sonne und im Dunkeln.
 - „Frei“ braucht ein frisches Lebenszeichen vom Fahrerhandy. Fehlt es, steht dort „Bitte ruf an“ statt „Frei“.
 - Das Licht darf bei Verspätung nicht sinken. Stattdessen steht dort in Worten „3 Minuten später als gedacht“.

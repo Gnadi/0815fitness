@@ -25,7 +25,8 @@ Man spielt den Fahrer (`/demo?als=fahrer`) oder den Fahrgast (`/demo?als=fahrgas
 Schritt, was zu tun ist. Am Computer liegen beide Handys nebeneinander. Die Rolle lässt sich auch mitten in der Fahrt wechseln.
 
 Als Fahrer sitzt man im Taxi. Das Handy steckt in der Halterung und läutet von selbst, dabei wird es im ganzen Auto gelb. Zum Drücken kommt das Handy groß
-nach vorn, beim Fahren steckt es in der Halterung. „Ohne Szene“ (`&szene=aus`) zeigt nur das Handy.
+nach vorn, beim Fahren steckt es in der Halterung. Die Straße ist eine 3D-Szene: Das Taxi fährt von selbst, man kann sich dabei umschauen. `&grafik=aus` zeigt
+Standbilder, „Ohne Szene“ (`&szene=aus`) nur das Handy.
 
 - Ziel antippen, Fixpreis sehen, bestellen; oder „Dort sein um“ angeben und die Abholzeit ausrechnen lassen
 - „Vorspulen“ überspringt das Warten, „Testbestellung schicken“ lässt einen erfundenen Fahrgast bestellen
@@ -45,10 +46,11 @@ Punkt auf der Karte. Ziele weiter weg wählt man über den Ort und dann auf der 
 | | |
 |---|---|
 | `src/shared/` | Fahrtablauf, Tarif, Zeit, Fahrersuche. Reines TypeScript, später auch für die Cloud Functions |
-| `src/demo/` | Demo-Welt mit Fahrern und Uhr, Anleitung (`anleitung.ts`), Blick aus dem Taxi (`szene.ts`, `Taxi.tsx`), beide Ansichten, Orte und Routen |
+| `src/demo/` | Demo-Welt mit Fahrern und Uhr, Anleitung (`anleitung.ts`), Blick aus dem Taxi (`szene.ts`, `Taxi.tsx`, 3D-Szene mit Three.js in `fahrt/`), beide Ansichten, Orte und Routen |
 | `src/bausteine/` | Großschrift, Zieltafel, Zusagekarte, Ortswahl, Karte, Name und Farbe des Unternehmens |
 | `src/autos/` | Automodelle: 11 Modelle in 5 Klassen und 8 Farben, je mit vier Lichtern. Herkunft: [docs/QUELLEN.md](docs/QUELLEN.md) |
-| `scripts/autos/` | Lädt die 3D-Modelle und rendert mit Blender die Autos (`alle.sh`) und den Blick aus dem Taxi (`taxi.sh`) neu |
+| `scripts/autos/` | Lädt die 3D-Modelle und rendert mit Blender die Autos neu (`alle.sh`) |
+| `scripts/fahrt/` | Baut Stadt, Innenraum, Verkehr und Menschen der 3D-Fahrt mit Blender neu (`fahrt.sh`) |
 | `src/adressen/` | Rund 100.000 Adressen und alle Gemeinden, lädt erst beim Suchen |
 | `scripts/adressen.mjs` | Erzeugt `src/adressen/` aus einem neuen Stand des Adressregisters |
 | `scripts/demo-daten.mjs` | Lädt die Routen einmalig neu (`npm run demo:daten`) |

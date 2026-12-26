@@ -6,6 +6,8 @@ import { aktiveFahrt, anfragenFuer, fahrerVon, fahrtVon, restweg, rollt, type We
 export type Innen = 'ruhe' | 'gelb' | 'tuer' | 'gast'
 /** Wo das Auto steht. Immer am Rand, denn gedrückt wird nur, wenn man geparkt hat. */
 export type Halt = 'standplatz' | 'abholung' | 'ziel'
+/** Was der Fahrgast tut: am Gehsteig warten, einsteigen, hinten sitzen oder am Ziel davongehen. */
+export type Gast = 'keiner' | 'wartet' | 'steigt' | 'sitzt' | 'geht'
 export interface Szene {
   innen: Innen
   halt: Halt
@@ -13,7 +15,11 @@ export interface Szene {
   faehrt?: number
   /** Am Handy ist etwas zu tun oder abzuwarten: Es kommt groß nach vorn. */
   handy: boolean
+  gast: Gast
 }
+
+/** Welches Standbild dazu passt, wenn das Gerät keine 3D-Szene zeigt. */
+export const standbild = (s: Szene) => (s.faehrt !== undefined ? 'fahrt' : s.innen === 'gelb' ? 'laeutet' : s.innen === 'tuer' ? 'einstieg' : s.halt)
 
 export function szene(w: Welt): Szene {
   const ich = fahrerVon(w, w.ich)!
@@ -27,6 +33,7 @@ export function szene(w: Welt): Szene {
     halt: f?.status === 'unterwegs' || f?.status === 'da' ? 'abholung' : f?.status === 'fahrt' || war ? 'ziel' : 'standplatz',
     faehrt: ich.weg && 1 - restweg(ich) / ich.weg.dauer,
     handy: !rollt(ich) && (Boolean(f) || laeutet || verabredet),
+    gast: f?.status === 'unterwegs' ? 'wartet' : f?.status === 'da' ? 'steigt' : f?.status === 'fahrt' ? 'sitzt' : war && !f ? 'geht' : 'keiner',
   }
 }
 

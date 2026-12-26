@@ -80,7 +80,7 @@ export function Startseite() {
           <div><dt>Sehen Fahrgäste, wo ich stehe?</dt><dd>Ja, ab dem Zeitpunkt, zu dem du zu ihnen losfährst. Davor bekommen sie eine ungefähre Wartezeit angezeigt.</dd></div>
         </dl>
       </section>
-      <footer><Marke /><p>Freie Software unter der <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL</a>, im Aufbau. Alle Namen, Zeiten und Preise auf dieser Seite sind Beispiele. <a href={`${QUELLTEXT}/blob/main/docs/QUELLEN.md`}>Wer die Automodelle gebaut hat</a></p><a href={QUELLTEXT}>Quelltext</a><a href="/demo">Zur Demo</a></footer>
+      <footer><Marke /><p>Freie Software unter der <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL</a>, im Aufbau. Alle Namen, Zeiten und Preise auf dieser Seite sind Beispiele. <a href={`${QUELLTEXT}/blob/main/docs/QUELLEN.md`}>Wer die Automodelle und Figuren gebaut hat</a></p><a href={QUELLTEXT}>Quelltext</a><a href="/demo">Zur Demo</a></footer>
     </main>
   )
 }

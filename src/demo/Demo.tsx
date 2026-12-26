@@ -91,8 +91,8 @@ export default function Demo() {
         </div>
         {a.knoepfe.length > 0 && <div className="tun">{a.knoepfe.map((k, i) => <button key={k.tat} type="button" className={i ? 'knopf' : 'knopf haupt'} onClick={() => tat(k)}>{k.text}</button>)}</div>}
       </section>
-      <main className={imTaxi ? 'flaechen im-taxi' : 'flaechen'} key={durchgang}>
-        {imTaxi ? <Taxi w={w} melde={setHinweis}><FahrerAnsicht w={w} melde={setHinweis} stumm={false} /></Taxi>
+      <main className={imTaxi ? 'flaechen im-taxi' : 'flaechen'} key={imTaxi ? 'taxi' : durchgang}>
+        {imTaxi ? <Taxi w={w} melde={setHinweis}><FahrerAnsicht key={durchgang} w={w} melde={setHinweis} stumm={false} /></Taxi>
           : handy('fahrer', <FahrerAnsicht w={w} melde={setHinweis} stumm={w.rolle !== 'fahrer'} />)}
         {handy('gast', <FahrgastAnsicht w={w} melde={setHinweis} beiWahl={setWahl} />)}
       </main>

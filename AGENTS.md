@@ -20,9 +20,13 @@ taksi ist eine Bestellseite für Taxiunternehmen. Plan, Entscheidungen und Phase
 - Kennzeichen immer mit `Kennzeichen` (`src/bausteine/Kennzeichen.tsx`) zeigen. Es zeichnet die österreichische Tafel, bisher nur mit dem Wappen von Oberösterreich.
 - **In der Demo spielt man immer nur eine Seite.** Die andere handelt von selbst (`kollegenzug` in `src/demo/welt.ts`). Neue Zustände brauchen einen Satz und einen Weg
   weiter in `src/demo/anleitung.ts`, samt Test. Grau ist der Rahmen der Demo, alles im Handy ist die App.
-- **Als Fahrer sitzt man in der Demo im Taxi** (`src/demo/szene.ts`). Ist etwas zu drücken, kommt das Handy groß nach vorn, und das Auto steht am Straßenrand. Rollt es,
-  steckt das Handy klein in der Halterung. Eine Fahrt dauert höchstens fünf Sekunden. Der Film hinter der Scheibe ist die einzige Ausnahme von „nur `transform`,
-  `opacity` und `clip-path`“. Bei weniger Bewegung oder Datensparen bleibt er weg. Schreib „sobald du geparkt hast“ statt „beim nächsten Halt“.
+- **Als Fahrer sitzt man in der Demo im Taxi** (`src/demo/szene.ts`, `Taxi.tsx`, 3D-Szene in `src/demo/fahrt/`). Ist etwas zu drücken, kommt das Handy groß nach vorn,
+  und das Auto steht am Straßenrand. Rollt es, steckt das Handy klein in der Halterung. Lenken kann man nicht, umschauen schon. Eine Fahrt dauert in 3D höchstens
+  15 Sekunden, mit Standbildern fünf, und lässt sich immer vorspulen. Schreib „sobald du geparkt hast“ statt „beim nächsten Halt“.
+- **Die Demo muss ohne 3D genauso funktionieren.** Bei weniger Bewegung, Datensparen, fehlendem WebGL2 oder zu langsamer Grafik stehen dort Standbilder (`?grafik=aus`
+  zum Ausprobieren, `?grafik=an` erzwingt 3D). Nach Änderungen an der Szene die Standbilder neu aufnehmen (`scripts/fahrt/standbilder.mjs`).
+- **3D-Szene:** Three.js wird erst geladen, wenn jemand den Fahrer spielt. Ruhendes Licht wird in Blender berechnet, im Browser gibt es keine Schattenberechnung. Maße und
+  Orte stehen doppelt, in `scripts/fahrt/` und `src/demo/fahrt/`, und müssen zusammenpassen. Ein Bild soll unter 900.000 Dreiecken bleiben.
 - **Die Startseite erklärt taksi für Taxiunternehmen, bedient wird nur in der Demo.** Bilder der App stehen dort in einem Handyrahmen. Knöpfe in die Demo sagen „Demo“.
 - Nach jeder Änderung an der Startseite bei 320, 360 und 430 px Breite nachsehen, ob Text abgeschnitten ist.
 - **Fahrgäste sehen zuerst Zustand und Uhrzeit.** Die Karte öffnet sich nur auf Wunsch und wird erst dann geladen.

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ABLEHNGRUENDE, ANTWORTFRIST, type Status } from '../shared/fahrt'
+import { dauerVon } from './fahrt/strecke'
 import { anleitung, SCHRITTE, type Knopf } from './anleitung'
 import { aktiveFahrt, anfragenFuer, bestelle, fahrerVon, fahrtVon, handle, neueWelt, rollt, schritt, setzeDienst, tausche, testbestellung, vorschlagIn, vorspulen, warteAufFahrgast, type Bestellung, type Welt } from './welt'
 
@@ -95,6 +96,16 @@ describe('Als Fahrer', () => {
       let w = handle(testbestellung({ ...neueWelt(START), naechsteNr: n })!, `F${n}`, { typ: 'annehmen', fahrerId: 'ayla' })!
       w = handle(w, `F${n}`, { typ: 'losfahren', fahrerId: 'ayla' })!
       expect(rollt(fahrerVon(warte(w, 5.1), 'ayla')!)).toBe(false)
+    }
+  })
+  it('dauert jede Fahrt in der 3D-Szene genau so lange wie ihr Weg durch die Stadt', () => {
+    for (let n = 1; n <= 4; n++) {
+      const sekunden = dauerVon(n - 1)
+      expect(sekunden).toBeLessThan(15)
+      let w = handle(testbestellung({ ...neueWelt(START), naechsteNr: n, fahrzeit: sekunden * 1000 })!, `F${n}`, { typ: 'annehmen', fahrerId: 'ayla' })!
+      w = handle(w, `F${n}`, { typ: 'losfahren', fahrerId: 'ayla' })!
+      expect(rollt(fahrerVon(warte(w, sekunden - .5), 'ayla')!)).toBe(true)
+      expect(rollt(fahrerVon(warte(w, sekunden + .3), 'ayla')!)).toBe(false)
     }
   })
   it('hat jede Testbestellung eine echte Strecke', () => {

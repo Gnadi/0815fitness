@@ -283,23 +283,27 @@ small { font-size: .9rem; font-weight: 400; }
 .meldung.da { opacity: 1; }
 
 /* ── Im Taxi ───────────────────────────────────────────────────────────────
-   Der Blick vom Fahrersitz. Unten liegt die Straße, darüber der Innenraum mit durchsichtiger Scheibe, darüber das Handy.
-   Das gelbe Licht blendet über den ruhigen Innenraum, deshalb bleibt der immer darunter stehen. */
-.taxi { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #14161a; }
-.blick, .draussen { position: absolute; }
-.draussen { left: 0; top: 0; width: 100%; height: 50%; overflow: hidden; background: #3f4660; }
-.blick img, .blick video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .45s; }
-.blick img.zeigt, .blick video.zeigt { opacity: 1; }
-.taxi[data-innen='gelb'] .blick > img { transition-duration: .12s; }
+   Unten liegt ein Standbild, darüber die 3D-Szene, darüber das Handy. Wo das Handy liegt, rechnet Taxi.tsx in jedem Bild aus. */
+.taxi { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #14161a; user-select: none; -webkit-user-select: none; }
+.taxi[data-grafik] { touch-action: none; cursor: grab; }
+.taxi[data-grafik]:active { cursor: grabbing; }
+.taxi:focus-visible { outline-offset: -4px; }
+.blick { position: absolute; }
+.blick img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .45s; }
+.blick img.zeigt { opacity: 1; }
+.leinwand { position: absolute; inset: 0; opacity: 0; transition: opacity .7s; }
+.taxi[data-grafik] .leinwand { opacity: 1; }
+.leinwand canvas { display: block; width: 100%; height: 100%; }
 .schleier { position: absolute; inset: 0; background: #0b0d10; opacity: 0; transition: opacity .5s; pointer-events: none; }
 .taxi[data-nah] .schleier { opacity: .45; }
-.taxihandy { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform .55s cubic-bezier(.3, .8, .3, 1); }
+.taxihandy { position: absolute; left: 0; top: 0; transform-origin: 0 0; cursor: auto; touch-action: auto; user-select: auto; -webkit-user-select: auto; }
 .taxihandy > div { display: grid; height: 100%; overflow: hidden; border: 9px solid #08090a; border-radius: 34px; background: #08090a; }
 @media (max-width: 359px) { .taxihandy > div { border-width: 5px; } }
 .taxihandy .schild { border-radius: 25px; }
 .laeutet { animation: laeutet .5s linear 3; }
 @keyframes laeutet { 0%, 60%, 100% { transform: none; } 10%, 30%, 50% { transform: translateX(-7px) rotate(-.8deg); } 20%, 40% { transform: translateX(7px) rotate(.8deg); } }
-.nimm { position: absolute; padding: 0; border: 0; background: none; }
+.nimm { position: absolute; padding: 0; border: 0; background: none; touch-action: none; }
+.schauhinweis { position: absolute; bottom: 10px; left: 50%; translate: -50% 0; width: max-content; max-width: calc(100% - 20px); padding: .5rem .9rem; background: #dfe4e7; color: var(--tinte); font-weight: 700; text-align: center; pointer-events: none; }
 .steck { position: absolute; bottom: 6px; left: 50%; translate: -50% 0; min-height: 44px; white-space: nowrap; padding: 0 1rem; border: 0; background: #dfe4e7; color: var(--tinte); font-weight: 700; }
 
 /* Karte */

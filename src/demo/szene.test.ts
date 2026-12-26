@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { anleitung } from './anleitung'
-import { aufEcken, szene } from './szene'
+import { aufEcken, standbild, szene } from './szene'
 import { fahrerVon, handle, neueWelt, rollt, schritt, testbestellung, vorschlagIn, vorspulen, fahrtVon, type Welt } from './welt'
 
 const START = Date.parse('2026-11-24T09:00:00Z')
@@ -23,6 +23,8 @@ describe('Der Blick vom Fahrersitz', () => {
       ['ruhe', 'standplatz', false], ['gelb', 'standplatz', true], ['ruhe', 'standplatz', true], ['ruhe', 'fährt', false], ['ruhe', 'abholung', true],
       ['tuer', 'abholung', true], ['gast', 'fährt', false], ['gast', 'ziel', true], ['ruhe', 'ziel', false],
     ])
+    expect(lagen.map((w) => szene(w).gast)).toEqual(['keiner', 'keiner', 'keiner', 'wartet', 'wartet', 'steigt', 'sitzt', 'sitzt', 'geht'])
+    expect(lagen.map((w) => standbild(szene(w)))).toEqual(['standplatz', 'laeutet', 'standplatz', 'fahrt', 'abholung', 'einstieg', 'fahrt', 'ziel', 'ziel'])
     // Steht in der Anleitung kein Knopf, muss das Handy vorn sein oder das Auto fahren.
     for (const w of lagen) expect(anleitung(w, 'ziel').knoepfe.length > 0 || szene(w).handy || rollt(fahrerVon(w, 'ayla')!)).toBe(true)
   })

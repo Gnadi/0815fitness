@@ -38,6 +38,8 @@ export interface Welt {
   naechsteNr: number
   /** Echte Millisekunden, bis sich von selbst ein erfundener Fahrgast meldet. Nur, wenn man auf ihn wartet. */
   meldetSich?: number
+  /** So viele echte Millisekunden dauert die nächste Fahrt des gespielten Fahrers. Die 3D-Szene braucht mehr als ein Standbild. */
+  fahrzeit?: number
 }
 
 export type Rolle = 'gast' | 'fahrer'
@@ -273,12 +275,13 @@ export function testbestellung(w: Welt): Welt | null {
 /** Man wartet am Standplatz, und nach ein paar Sekunden läutet es wie im echten Betrieb von selbst. */
 export const warteAufFahrgast = (w: Welt): Welt => ({ ...w, meldetSich: 3500 })
 
-/** So lange dauert eine Fahrt für den, der am Steuer sitzt. Länger zuzusehen langweilt, und manchen wird dabei übel. */
+/** So lange dauert eine Fahrt für den, der am Steuer sitzt, wenn er nur Standbilder sieht. */
 export const FAHRZEIT = 5000
 
 /** Wie viel schneller die Demo-Uhr läuft, solange ein Auto fährt. */
 function tempo(w: Welt): number {
   const ich = w.rolle === 'fahrer' ? fahrerVon(w, w.ich) : undefined
+  if (ich?.weg && w.fahrzeit) return ich.weg.dauer / w.fahrzeit
   return ich?.weg ? Math.max(w.zeitraffer, ich.weg.dauer / FAHRZEIT) : w.fahrer.some(rollt) ? w.zeitraffer : 1
 }
 

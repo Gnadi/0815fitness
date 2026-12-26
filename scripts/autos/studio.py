@@ -144,6 +144,14 @@ for r in (1,-1):
 # Kennzeichentafel vorn: weiß, die Schrift legt die App darüber
 K=A['tafel']; km=neu('tafel',(.78,.78,.76),.4)[0]; bpy.ops.mesh.primitive_cube_add(size=1,location=(K['x'],0,K['z']),rotation=(0,math.radians(K.get('neig',0)),0)); kz=bpy.context.object; kz.scale=(.012,.52,.12); kz.data.materials.append(km); b=kz.modifiers.new('b','BEVEL'); b.width=.004; b.segments=3
 bpy.context.view_layer.update()
+if os.environ.get('FORM'):  # Nur die fertige Form mit ihren Stoffen, für die 3D-Fahrt (scripts/fahrt/autos.py)
+    dg=bpy.context.evaluated_depsgraph_get(); Pk,Nk,Rk,Sk=[],[],[],[]
+    for o in sc.objects:
+        if o.type not in ('MESH','FONT'): continue
+        e=o.evaluated_get(dg); me=e.to_mesh(); me.calc_loop_triangles(); M=np.array(o.matrix_world); p=np.empty(len(me.vertices)*3); me.vertices.foreach_get('co',p); p=p.reshape(-1,3)@M[:3,:3].T+M[:3,3]
+        i=np.empty(len(me.loop_triangles)*3,int); me.loop_triangles.foreach_get('vertices',i); m=np.empty(len(me.loop_triangles),int); me.loop_triangles.foreach_get('material_index',m); n=np.empty(len(i)*3); me.loop_triangles.foreach_get('split_normals',n)
+        namen=[q.name.split('.')[0] if q else 'kunst' for q in me.materials] or ['kunst']; Pk.append(p[i].reshape(-1,3,3)); Nk.append((n.reshape(-1,3)@np.linalg.inv(M[:3,:3])).reshape(-1,3,3)); Rk+=[namen[min(q,len(namen)-1)] for q in m]; Sk+=[o.name.split('.')[0] in ('schild','fuss','t')]*len(m)
+    np.savez(os.environ['FORM'],p=np.concatenate(Pk),n=np.concatenate(Nk),rolle=np.array(Rk),schild=np.array(Sk)); print('FORM',len(Rk),sorted(set(Rk))); sys.exit()
 # Kamera auf Augenhöhe
 az,el,ab=math.radians(A.get('az',42)),math.radians(5.2),14.; zp=V((A.get('mitte',.05),0,A.get('hoch',.80))); c=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',c); sc.collection.objects.link(co); sc.camera=co
 co.location=zp+V((math.cos(el)*math.cos(az),-math.cos(el)*math.sin(az),math.sin(el)))*ab; co.rotation_euler=(zp-co.location).to_track_quat('-Z','Y').to_euler(); c.sensor_width=36; c.lens=36*ab/A.get('breit',5.55)

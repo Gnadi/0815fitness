@@ -1,3 +1,4 @@
+import { de } from '../locales/de'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { BEISPIELE } from '../demo/daten'
@@ -54,4 +55,8 @@ describe('Plakatstile', () => {
     }
     expect(H).toBeGreaterThan(W)
   })
+})
+
+it('zeigt auf der Seite keine offenen Notizen', () => {
+  expect(JSON.stringify(de)).not.toMatch(/TODO/)
 })

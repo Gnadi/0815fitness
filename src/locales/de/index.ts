@@ -104,12 +104,12 @@ export const de = {
     titel: 'So läuft der Abend', text: 'In unserem Club in {{ort}} läuft einen Abend lang nur die Musik von einem Plakat. Die Handys bleiben in der Tasche.',
     fragen: 'Häufige Fragen',
     f1: 'Treten die Artists selbst auf?', a1: 'Nein. Wir legen ihre Musik auf, die Artists sind nicht vor Ort und haben mit Creators nichts zu tun.',
-    f2: 'Was passiert mit meinem Handy?', a2: 'Am Eingang kommt es in eine Tasche, die sich versperren lässt. Du behältst sie bei dir und sperrst sie beim Ausgang wieder auf. TODO(Johannes): Taschen oder Schließfächer?',
-    f3: 'Und wenn mich jemand dringend erreichen muss?', a3: 'Gib zu Hause die Nummer vom Club weiter. Das Team holt dich. Beim Ausgang gibt es ein Eck, wo du dein Handy jederzeit benutzen kannst. TODO(Johannes): Nummer eintragen.',
+    f2: 'Was passiert mit meinem Handy?', a2: 'Am Eingang kommt es in eine Tasche, die sich versperren lässt. Du behältst sie bei dir und sperrst sie beim Ausgang wieder auf.', // TODO(Johannes): Taschen oder Schließfächer?
+    f3: 'Und wenn mich jemand dringend erreichen muss?', a3: 'Gib zu Hause die Nummer vom Club weiter. Das Team holt dich. Beim Ausgang gibt es ein Eck, wo du dein Handy jederzeit benutzen kannst.', // TODO(Johannes): Nummer eintragen
     f4: 'Kostet das etwas?', a4: 'Line-ups, Stimmen, Tickets und Eintritt sind gratis.',
     f5: 'Warum brauche ich ein Ticket?', a5: 'Damit nur Leute da sind, die genau diese Musik hören wollen. Anmelden geht bis zum Vortag um 23:59 Uhr.',
     f6: 'Darf ich jemanden mitnehmen?', a6: 'Ja, eine Person. Trag ihren Namen bei der Anmeldung ein und kommt gemeinsam.',
-    f7: 'Ab welchem Alter?', a7: 'Ab 18, mit Ausweis. TODO(Johannes): Alter bestätigen.',
+    f7: 'Ab welchem Alter?', a7: 'Ab 18, mit Ausweis.', // TODO(Johannes): Alter bestätigen
     f8: 'Läuft wirklich nur Musik von den Artists am Plakat?', a8: 'Ja. Remixe und Features zählen dazu.',
   },
   fuss: { hinweis: 'Das ist ein Showcase. Line-ups, Mitglieder und Abende sind erfunden. Die genannten Artists gibt es, sie treten nicht auf und stehen in keiner Verbindung mit dieser Seite.', sogehts: 'So läuft der Abend', wand: 'Plakatwand', quellen: 'Schriften und Bilder' },

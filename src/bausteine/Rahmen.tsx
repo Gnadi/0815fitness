@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
-import { BETREIBER } from '../config/betreiber'
+import { BETREIBER, VORSCHAU } from '../config/betreiber'
 import { naechsterSchritt } from '../demo/anleitung'
 import { useWelt } from '../demo/laden'
 import type { Rolle } from '../demo/welt'
@@ -50,7 +50,7 @@ function Demoleiste() {
         <div className="demo-uhr">
           <span>{jetztText(w.jetzt)}</span>
           <button type="button" onClick={() => tu({ art: 'tag' })}>{t('demo.tag')}</button>
-          <button type="button" onClick={() => { if (confirm(t('demo.wirklich'))) { vonVorne(); weiter('/') } }}>{t('demo.von_vorne')}</button>
+          <button type="button" onClick={() => { if (VORSCHAU || confirm(t('demo.wirklich'))) { vonVorne(); weiter('/') } }}>{t('demo.von_vorne')}</button>
         </div>
         <p className="demo-name">{t('demo.name')}</p>
       </div>
@@ -64,7 +64,7 @@ function Fuss() {
   return (
     <footer className="fuss">
       <p>{t('fuss.hinweis')}</p>
-      <p><button type="button" className="textknopf" onClick={() => { if (confirm(t('demo.wirklich'))) { vonVorne(); weiter('/') } }}>{t('demo.neu')}</button></p>
+      <p><button type="button" className="textknopf" onClick={() => { if (VORSCHAU || confirm(t('demo.wirklich'))) { vonVorne(); weiter('/') } }}>{t('demo.neu')}</button></p>
       <p><Link to="/plakatwand">{t('fuss.wand')}</Link><Link to="/so-gehts">{t('fuss.sogehts')}</Link></p>
     </footer>
   )

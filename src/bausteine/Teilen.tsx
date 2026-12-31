@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { adresse } from '../config/betreiber'
+import { adresse, VORSCHAU } from '../config/betreiber'
 import { t } from '../locales'
 import type { Lineup } from '../shared/lineup'
 import { alsPng } from '../plakat/bild'
@@ -9,11 +9,12 @@ export function Teilen({ l, datum, findetStatt, zu }: { l: Lineup; datum: string
   const dialog = useRef<HTMLDialogElement>(null)
   const bild = useRef<HTMLDivElement>(null)
   const [format, setFormat] = useState<Format>('hoch')
-  const [stand, setStand] = useState<'' | 'baut' | 'kaputt' | 'kopiert'>('')
+  const [stand, setStand] = useState<'' | 'baut' | 'kaputt' | 'kopiert' | 'vorschau'>('')
   const pfad = `/nacht/${l.id}`
   useEffect(() => { dialog.current?.showModal() }, [])
 
   const mitBild = async (senden: boolean) => {
+    if (VORSCHAU) { setStand('vorschau'); return }
     setStand('baut')
     try {
       const png = await alsPng(bild.current!.querySelector('svg')!, MASS[format].b, MASS[format].h)

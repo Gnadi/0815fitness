@@ -1,0 +1,37 @@
+{
+  "name": "creators",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:vorschau": "tsc -b && vite build --mode vorschau --base ./ --outDir dist-vorschau",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/anybody": "^6.0.2",
+    "@fontsource-variable/special-gothic": "^6.0.1",
+    "@fontsource/boldonse": "^6.0.1",
+    "@fontsource/instrument-serif": "^6.0.1",
+    "i18next": "^27.2.17",
+    "motion": "^15.0.1",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.5",
+    "react-router": "^8.5.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

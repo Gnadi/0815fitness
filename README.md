@@ -3,12 +3,24 @@
 Webseite für einen handyfreien Club in Linz. Du stellst ein Line-up aus 4 bis 8 Artists zusammen und bekommst dafür ein Plakat. Bekommt es genug
 Stimmen, findet die Nacht wirklich statt, einen Abend lang mit der Musik genau dieser Artists. „Creators“ ist der Arbeitstitel.
 
-**Stand: Planung.** Als Nächstes kommt ein Showcase im Browser mit erfundenen Daten.
+**Stand: Showcase.** Die ganze Idee zum Durchklicken im Browser, mit Beispieldaten und ohne Konto. Unten läuft eine graue Leiste mit, die immer den nächsten Schritt sagt. Dort lässt sich
+auch die Zeit vorspulen und zwischen Gast, Einlass und Club wechseln. Alles bleibt im eigenen Browser gespeichert.
 
-- [Konzept](docs/KONZEPT.md): Idee, Einwände, offene Fragen, Statuswechsel, Datenmodell, Rechte, Seiten
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm test
+npm run build
+npm run preview  # wie online, mit denselben Headern
+```
+
+- [Konzept](docs/KONZEPT.md): Idee, Einwände, Entscheidungen, Statuswechsel, Datenmodell, Rechte, Seiten
 - [Plan](docs/PLAN.md): Phasen als Checkliste
-- [Plakatentwürfe](docs/entwuerfe/plakate.html): drei Stile zum Ausprobieren, Datei im Browser öffnen
+- [Recherche](docs/RECHERCHE.md): Plakate aktueller Festivals und was wir daraus machen
+- [Quellen](docs/QUELLEN.md): Schriften und Bilder
+
+Die Artists in den Beispieldaten gibt es wirklich. Sie treten nicht auf und haben mit diesem Projekt nichts zu tun. Deshalb steht der Showcase auf `noindex`.
 
 ## Lizenz
 
-[GNU Affero General Public License](LICENSE), Version 3 oder jede spätere. Die Schriften in den Entwürfen (Archivo, Anton, Alfa Slab One, Dela Gothic One) stehen unter der SIL Open Font License.
+[GNU Affero General Public License](LICENSE), Version 3 oder jede spätere. Schriften: siehe [Quellen](docs/QUELLEN.md).

@@ -1,0 +1,5 @@
+@font-face { font-family: 'Special Gothic'; font-weight: 400 700; font-stretch: 75% 125%; font-display: swap; src: url('@fontsource-variable/special-gothic/files/special-gothic-latin-standard-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Special Gothic'; font-weight: 400 700; font-stretch: 75% 125%; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1EFF; src: url('@fontsource-variable/special-gothic/files/special-gothic-latin-ext-standard-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Anybody'; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url('@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Boldonse'; font-weight: 400; font-display: swap; src: url('@fontsource/boldonse/files/boldonse-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-weight: 400; font-display: swap; src: url('@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2') format('woff2'); }

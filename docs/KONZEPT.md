@@ -1,6 +1,6 @@
 # Creators: Konzept
 
-> Stand: 31. Dezember 2026, Entwurf vor dem Showcase. Punkte mit **F1** bis **F8** warten auf eine Antwort von Johannes. Bis dahin gilt die Empfehlung als Annahme.
+> Stand: 31. Dezember 2026, mit Showcase. **F1** bis **F4** hat Johannes entschieden, **F5** bis **F8** sind offen. Bis dahin gilt die Empfehlung als Annahme.
 
 ## Idee
 
@@ -10,8 +10,10 @@ lang, in einem Club ohne Handys. Du bist der Creator dieser Party, und die Leute
 Jede Entscheidung wird daran gemessen, ob sie dieses Gefühl stärkt. Das Plakat ist deshalb der Mittelpunkt: Es entsteht beim Tippen, sammelt die
 Stimmen, wird geteilt und hängt am Ende im Club.
 
-**Das Bild, das alles verbindet, ist der Abreißzettel.** Am unteren Rand jedes Plakats hängen Zettel mit „Bin dabei“. Wer abstimmt, reißt einen ab.
-Sind alle weg, bekommt das Plakat den Stempel „Findet statt“. Das Ticket ist später der Abriss von genau diesem Plakat.
+**Das Bild, das alles verbindet, ist das Festivalband.** Unter jedem Plakat läuft ein Streifen, der sich mit den Stimmen füllt. Wer „Bin dabei“ sagt, bekommt ihn als gewebtes Band in den
+Farben des Plakats. Ist der Abend fix, klebt auf dem Plakat der Sticker „Findet statt“.
+
+**Für wen:** junge Leute, die auf aktuelle Festivals gehen. Aussehen, Artists und Texte richten sich danach, ein 90er-Revival ist es nicht. Mehr dazu in der [Recherche](RECHERCHE.md).
 
 ## Einwände (Devil's Advocate)
 
@@ -20,7 +22,7 @@ Sind alle weg, bekommt das Plakat den Stempel „Findet statt“. Das Ticket ist
 | **Am Anfang erreicht kein Line-up 150 Stimmen.** | Zehn offene Line-ups brauchen zusammen 1.500 Stimmen. Stimmt jedes Mitglied für drei, sind das 500 aktive Mitglieder in 28 Tagen. Lauter abgelaufene Plakate zerstören das Versprechen. | Der Club schreibt freie Termine aus, um die sich Line-ups bewerben. Das beliebteste über einer Mindestzahl gewinnt. Mit kleinem Ziel starten, die ersten Nächte mit Freunden vorbereiten (**F1**) |
 | **Eine Stimme kostet nichts und sagt nichts.** | Freunde stimmen aus Höflichkeit ab, am Abend stehen 30 Leute im Club. | Die Stimme heißt „Bin dabei“. Wer gestimmt hat, kann sich 48 Stunden früher anmelden (**F2**) |
 | **Gratis heißt, viele kommen nicht.** | Nach dem Anmeldeschluss rückt niemand nach. Leere Plätze bleiben leer, obwohl Leute auf der Warteliste stehen. | Zwei Tage vorher fragt eine E-Mail „Bist du noch dabei?“ mit Abmelden per Klick. Bis zum Anmeldeschluss rückt die Warteliste nach. Die E-Mail an Weggebliebene bleibt freundlich |
-| **Vier Artists sind wenig Musik.** | Bei sechs Stunden sind das 90 Minuten pro Artist, bei acht noch 45. Viele Eurodance-Acts haben keine 45 Minuten, die eine Tanzfläche halten. | Remixe, Features und Nebenprojekte zählen dazu, oder Artists teilen sich Blöcke. Vorab an einem Testabend ausprobieren (**F6**) |
+| **Vier Artists sind wenig Musik.** | Bei sechs Stunden sind das 90 Minuten pro Artist, bei acht noch 45. Viele jüngere Acts haben keine 45 Minuten, die eine Tanzfläche halten. | Remixe, Features und Nebenprojekte zählen dazu, oder Artists teilen sich Blöcke. Vorab an einem Testabend ausprobieren (**F6**) |
 | **Das Plakat sieht nach Live-Konzert aus.** | Wer den Künstler erwartet, ist enttäuscht. Namen von Künstlern in der Werbung können rechtlich heikel sein. | „Die Musik von:“ und „Aufgelegt, keine Live-Auftritte“ sind fester Teil jedes Plakats. Vor dem echten Start prüft das eine Anwältin oder ein Anwalt |
 | **Ohne Handys gibt es keine Fotos zum Teilen.** | Jede andere Party wirbt mit Videos ihrer Gäste, diese nicht. | Das Plakat ist die Werbung. Dazu Einwegkameras oder ein Fotoeck, die Bilder kommen Tage später auf die Seite der Nacht |
 | **Das Handy ist auch Geldtasche, Fahrkarte und Treffpunkt.** | Kein Zahlen mit dem Handy an der Bar, kein „Wo bist du?“, kein Taxi. | Karte oder Bargeld ansagen, Uhr und Timetable groß im Club aufhängen, ein Handy-Eck beim Ausgang (**F8**) |
@@ -34,14 +36,16 @@ Sind alle weg, bekommt das Plakat den Stempel „Findet statt“. Das Ticket ist
 - **Du drückst auf Start.** Der Creator spielt den ersten Song der Nacht an.
 - **„Von Anfang an dabei“:** Die ersten 20 Stimmen dürfen, wenn sie zustimmen, mit Namen klein auf dem Plakat stehen.
 
-## Offene Fragen
+## Fragen
 
-| | Frage | Empfehlung (gilt bis zur Antwort) |
+F1 bis F4 sind entschieden wie empfohlen. F5 bis F8 sind offen, bis zur Antwort gilt die Empfehlung.
+
+| | Frage | Entscheidung oder Empfehlung |
 |---|---|---|
-| **F1** | Reines Stimmenziel oder feste Termine, um die sich Line-ups bewerben? | Feste Termine mit Mindestzahl. Der Showcase zeigt beides in einem Bild: „Für den 13. März, 112 von 150“ |
-| **F2** | Bekommen Leute, die abgestimmt haben, bei der Anmeldung einen Vorsprung? | Ja, 48 Stunden. Danach können sich alle Mitglieder anmelden |
-| **F3** | Ein Creator oder eine Crew? | Eine Person legt an, bis zu drei weitere kommen dazu |
-| **F4** | Welche Plakatstile kommen weiter? | Alle drei Entwürfe, dazu mindestens zwei neue |
+| **F1** | Reines Stimmenziel oder feste Termine, um die sich Line-ups bewerben? | **Entschieden:** Der Club schreibt freie Samstage aus. Mit 150 Stimmen gehört der Abend sofort dem Line-up. Sonst gewinnt am Ende das beliebteste mit mindestens 60. Die anderen ziehen mit ihren Stimmen zum nächsten freien Abend weiter |
+| **F2** | Bekommen Leute, die abgestimmt haben, bei der Anmeldung einen Vorsprung? | **Entschieden:** Ja, 48 Stunden. Danach können sich alle Mitglieder anmelden |
+| **F3** | Ein Creator oder eine Crew? | **Entschieden:** Eine Person legt an, bis zu drei weitere kommen dazu |
+| **F4** | Welche Plakatstile kommen weiter? | **Entschieden:** Fünf neue Stile nach dem Vorbild aktueller Festivals. Die drei Entwürfe im 90er-Stil sind verworfen |
 | **F5** | Prüft der Betreiber Line-ups vor oder nach dem Veröffentlichen? | Vorher. Der Auftrag kennt „abgelehnt“, aber keinen Zustand davor, deshalb kommt `eingereicht` dazu |
 | **F6** | Läuft streng nur die Musik der Artists? | Ja, Remixe und Features zählen dazu |
 | **F7** | Ab welchem Alter? | Ab 18, bestätigt beim Registrieren und mit Ausweis am Einlass |
@@ -119,25 +123,25 @@ damit eine Änderung sofort gilt.
 | `/` | Idee in einem Satz, beliebte Plakate, nächste Nacht, drei Schritte |
 | `/erstellen` | Plakat live, daneben oder darunter das Formular |
 | `/plakatwand` | alle offenen Line-ups, sortieren und nach Genre filtern |
-| `/l/:id` | ein Line-up: Plakat, Zettel abreißen, teilen |
-| `/party/:id` | Plakat, Timetable, Anmeldung, Ablauf mit Handy |
+| `/nacht/:id` | eine Nacht von der Abstimmung bis zum Rückblick: „Bin dabei“, teilen, Timetable, Anmeldung, Ticket. Der geteilte Link bleibt so immer derselbe |
 | `/ich` | Pass, Tickets, eigene Plakate, Konto |
-| `/ticket/:id` | Eintrittskarte mit QR-Code |
 | `/einlass` | Scanner, Namenssuche, Zähler, Gästeliste |
-| `/verwaltung` | Freigaben, Termine, Partys, Mitglieder, Einstellungen |
+| `/club` | Freigaben, Termine, Partys, Mitglieder, Einstellungen |
 | `/so-gehts`, `/impressum`, `/datenschutz`, `/teilnahme` | Erklärung und Rechtstexte |
 
 ## Plakat
 
-Eine Funktion zeichnet das Plakat als SVG, im Editor, auf der Plakatwand, im geteilten Bild und auf dem Ticket. Schriftgrößen rechnet sie aus der
-Breite der Namen: Headliner werden so groß wie möglich, die übrigen Zeilen nach unten kleiner. Der Hinweis „Aufgelegt, keine Live-Auftritte“ ist
-fest eingebaut, und kein Element darf ihn verdecken. Drei Entwürfe: [entwuerfe/plakate.html](entwuerfe/plakate.html).
+Eine Komponente zeichnet das Plakat als SVG, im Editor, auf der Plakatwand, im geteilten Bild und auf dem Ticket. Schriftgrößen rechnet sie aus der Breite der Namen: Headliner werden so
+groß wie möglich, die übrigen Zeilen nach unten kleiner. Der Hinweis „Aufgelegt, keine Live-Auftritte“ ist fest eingebaut, und kein Element verdeckt ihn. Die fünf Stile beschreibt die
+[Recherche](RECHERCHE.md).
 
 ## Abweichungen vom Auftrag
 
 - **Repository:** Gebaut wird in `0815fitness` statt in `0815creators`. Ein Umzug wie bei taksi ist später möglich.
-- **Zuerst ein Showcase** ohne Firebase, mit erfundenen Daten im Browser. Die Regeln (Stimmen, Fristen, Plätze) entstehen dabei schon als reine, getestete Module in `src/shared/` und werden später von den Functions benutzt.
+- **Zuerst ein Showcase** ohne Firebase, mit Beispieldaten im Browser. Die Regeln (Stimmen, Fristen, Plätze) entstehen dabei schon als reine, getestete Module in `src/shared/` und werden später von den Functions benutzt.
 - **Englisch kommt nach dem Showcase.** Texte liegen von Anfang an in `src/locales/de`, übersetzt wird, wenn sie sich nicht mehr täglich ändern.
+- **Aussehen:** Der Auftrag wollte 90er-Flyer. Johannes hat das am 31. Dezember auf aktuelle Festivals geändert.
+- **Echte Namen aktueller Artists** in den Beispieldaten statt erfundener. Dafür steht der Showcase auf `noindex`, ist sichtbar als solcher markiert und sagt im Fuß, dass keine Verbindung besteht.
 - **Neu dazu:** Status `eingereicht`, Termine, Crew, Vorsprung für Stimmen, Mindestalter, Erinnerung zwei Tage vorher. Alles davon hängt an den Fragen oben.
 
 ## Vor dem echten Start zu klären (Johannes)

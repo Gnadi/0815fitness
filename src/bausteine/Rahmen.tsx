@@ -1,18 +1,23 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
-import { BETREIBER, VORSCHAU } from '../config/betreiber'
+import { VORSCHAU } from '../config/betreiber'
 import { naechsterSchritt } from '../demo/anleitung'
 import { useWelt } from '../demo/laden'
-import type { Rolle } from '../demo/welt'
+import { holeLineup, type Rolle } from '../demo/welt'
 import { t } from '../locales'
+import { Marke } from '../marke/Marke'
 import { jetztText } from './zeitText'
 
 function Kopf() {
   const { w } = useWelt()
   const neu = w.post.filter((p) => !p.gelesen).length
+  const { pathname } = useLocation()
+  // Das Logo zeigt das Line-up, um das es gerade geht.
+  const nacht = pathname.startsWith('/nacht/') ? holeLineup(w, pathname.slice(7)) : undefined
+  const namen = (nacht ?? (pathname === '/' || pathname === '/erstellen' ? w.entwurf : undefined))?.artists.map((a) => a.name)
   return (
     <header className="kopf">
-      <Link to="/" className="marke">{BETREIBER.name}</Link>
+      <Link to="/" className="marke"><Marke namen={namen} /></Link>
       <nav aria-label={t('kopf.navigation')}>
         <NavLink to="/plakatwand">{t('kopf.wand')}</NavLink>
         <NavLink to="/ich">{t('kopf.ich')}{neu > 0 && <span className="zahl" aria-label={t('kopf.neu', { count: neu })}>{neu}</span>}</NavLink>

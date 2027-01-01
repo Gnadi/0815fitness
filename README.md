@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo/creators-weiss.svg">
+  <img src="docs/logo/creators.svg" alt="Creators" width="220">
+</picture>
+
 # Creators
 
 Webseite für einen handyfreien Club in Linz. Du stellst ein Line-up aus 4 bis 8 Artists zusammen und bekommst dafür ein Plakat. Bekommt es genug

@@ -4,10 +4,10 @@ import { Karte } from '../bausteine/Karte'
 import { datumVon } from '../bausteine/Stand'
 import { Ticket } from '../bausteine/Ticket'
 import { datumLang, jetztText } from '../bausteine/zeitText'
-import { BETREIBER } from '../config/betreiber'
 import { useWelt } from '../demo/laden'
 import { holeLineup, ICH, meine } from '../demo/welt'
 import { t } from '../locales'
+import { Marke } from '../marke/Marke'
 import { GRENZEN } from '../shared/lineup'
 import { anmeldungVon } from '../shared/nacht'
 
@@ -26,7 +26,7 @@ export function Ich() {
       <h1>{t('ich.titel')}</h1>
       <div className="ich">
         <section className="pass">
-          <p className="pass-marke">{BETREIBER.name}</p>
+          <Marke className="pass-marke" />
           <p className="pass-name">{w.name.trim() || t('ich.gast')}</p>
           <p>{t('ich.pass')}<br />{t('ich.mitglied', { n: '0417' })}</p>
         </section>

@@ -9,6 +9,8 @@ Regeln: `docs/KONZEPT.md`. Phasen: `docs/PLAN.md`. Gerade gibt es nur den Showca
 - **Ein Plakat zeichnet nur `src/plakat/Plakat.tsx`**, immer auf 1000 × 1414 Einheiten. Größen rechnet `satz.ts` aus. Neue Stile brauchen drei Farben in `farben.ts`, Platz für den Sticker
   rechts oben (alles rechts von 740 und über 270) und müssen mit 4 kurzen und 8 langen Namen gut aussehen.
 - **Die Seite ist weiß, Farbe kommt vom Plakat** über `farbenVon()`. Keine eigenen Akzentfarben erfinden.
+- **Das Logo zeichnet nur `src/marke/marke.ts`.** Jeder Buchstabe ist ein Plakat, seine Breite folgt der Länge des Namens an derselben Stelle im Line-up (`breitenVon`). Ohne Line-up gilt
+  die Grundform. Es ist immer einfarbig. Nach Änderungen `node scripts/logo/bauen.ts` laufen lassen, das schreibt Symbol und Dateien in `docs/logo/`.
 - **Keine Logos und Fotos von Artists oder Festivals.** Motive bauen wir selbst, siehe `scripts/motive/`.
 - **`src/shared/` importiert weder React noch den Browser noch Demo-Daten.** Der Code läuft später in Cloud Functions.
 - **Die Welt des Showcase ändert nur `handle` (`src/demo/welt.ts`).** Neue Zustände brauchen einen Schritt in `src/demo/anleitung.ts`, sonst steckt man fest. Der Test „Durchlauf“ folgt der Anleitung.

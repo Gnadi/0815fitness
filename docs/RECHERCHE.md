@@ -27,3 +27,17 @@
 | Aura | Weiche Lichter und kleingeschriebene Namen |
 
 Die Artists in den Beispieldaten stammen aus den Line-ups 2025 bis 2027 dieser Festivals und aus ihrem Umfeld.
+
+# Recherche: Logo
+
+> Stand: 1. Jänner 2027. Das ist eine Einschätzung zur Gestaltung und keine Markenprüfung. In den Markenregistern haben wir nicht nachgesehen.
+
+- **Breite, fette Schrift allein reicht nicht.** So sehen schon Boiler Room und HÖR aus.
+- **Ein C mit Punkt ist vergeben oder austauschbar.** Nah dran sind Coinbase, Clockify, Crunchyroll und die „Creators' App“ von Sony. Ein C aus mehreren Bögen erinnert an Pocket Casts.
+- **Festivals wie Field Day halten ihr Logo fest** und wechseln jedes Jahr Farbe und Bilder. Gabonsa aus Innsbruck dehnt die Buchstaben auf Plakaten.
+- **Klein zählt die einfache Form.** Gut funktionieren Zeichen aus einem einzigen Teil wie bei Awakenings, Fabric und HÖR.
+
+Unser Logo hat acht Buchstaben, ein Line-up hat höchstens acht Acts. Deshalb ist jeder Buchstabe ein Plakat, und lange Namen machen ihren Buchstaben breiter. Act 1 bis 4 steuern „CREA“, 5 bis 8 „TORS“.
+Die Grundform bleibt fest und gilt überall, wo es um kein bestimmtes Line-up geht. Als Symbol steht das C allein.
+
+**Zum Namen:** „Creators“ beschreibt, was die Leute hier tun, und wird schon oft verwendet, etwa von Sony, YouTube und Spotify. Als Marke ist er deshalb vermutlich schwach. Vor dem Start gehört er fachlich geprüft.

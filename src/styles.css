@@ -56,7 +56,8 @@ input[type='checkbox'] { width: 26px; height: 26px; accent-color: var(--tinte); 
 .wahl button:focus-visible { outline-offset: -4px; }
 
 .kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px var(--rand); position: relative; z-index: 5; background: #fff; }
-.marke { font-size: 1.3rem; font-weight: 700; font-stretch: 122%; letter-spacing: -0.04em; text-decoration: none; }
+.marke { display: block; flex: none; }
+.marke svg { display: block; height: 46px; }
 .kopf nav { display: flex; align-items: center; gap: clamp(12px, 3vw, 28px); font-weight: 600; }
 .kopf nav a { white-space: nowrap; }
 .kopf nav a:not(.knopf) { text-decoration: none; padding: 10px 0; }
@@ -187,7 +188,7 @@ input[type='checkbox'] { width: 26px; height: 26px; accent-color: var(--tinte); 
 /* Eigener Bereich */
 .ich { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 460px); gap: 28px 48px; align-items: center; }
 .pass { aspect-ratio: 1.586; padding: 22px 24px; border-radius: 18px; color: #fff; background: radial-gradient(90% 120% at 90% 0%, #ff4fa8, transparent 60%), radial-gradient(90% 120% at 10% 100%, #ff7a3d, transparent 55%), #4a1fff; display: grid; grid-template-rows: auto 1fr auto; line-height: 1.3; font-weight: 600; text-shadow: 0 0 14px rgb(40 0 80 / 0.5); }
-.pass-marke { font-stretch: 122%; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.04em; }
+.pass-marke { display: block; height: clamp(40px, 14vw, 56px); justify-self: start; }
 .pass-name { align-self: end; font-size: clamp(1.7rem, 7vw, 2.4rem); font-weight: 700; line-height: 1; overflow-wrap: anywhere; margin-bottom: 8px; }
 .seite > section { display: grid; gap: 18px; margin-top: 26px; min-width: 0; }
 .post { display: grid; gap: 0; max-width: 760px; }
@@ -308,12 +309,11 @@ details p { padding-bottom: 14px; }
   .demo-name { display: none; }
 }
 @media (max-width: 345px) {
-  .marke { font-size: 0.92rem !important; }
-  .kopf nav { gap: 8px !important; font-size: 0.82rem !important; }
+  .kopf nav { gap: 9px !important; font-size: 0.86rem !important; }
 }
 @media (max-width: 520px) {
   .nur-breit { display: none; }
-  .marke { font-size: 1.02rem; }
+  .marke svg { height: 42px; }
   .kopf { gap: 6px; }
   .kopf nav { font-size: 0.9rem; gap: 12px; }
   .kopf .zahl { position: absolute; translate: -6px -7px; min-width: 17px; height: 17px; font-size: 0.68rem; }

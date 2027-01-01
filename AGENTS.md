@@ -1,6 +1,6 @@
 # Hinweise für Coding-Agents
 
-Creators ist eine Web-App für einen handyfreien Club in Linz: Leute stellen Line-ups zusammen, andere stimmen ab, die beliebtesten finden statt. Idee und
+Creators ist eine Web-App für Partys in Linz: Leute stellen Line-ups zusammen, andere stimmen ab, die beliebtesten finden statt. Idee und
 Regeln: `docs/KONZEPT.md`. Phasen: `docs/PLAN.md`. Gerade gibt es nur den Showcase ohne Server. Vor jedem Commit: `npm test` und `npm run build`.
 
 - **Aussehen und Beispiele orientieren sich an aktuellen Festivals und Artists.** Kein 90er-Revival, keine Retro-Muster. Was wir uns angeschaut haben: `docs/RECHERCHE.md`.
@@ -13,6 +13,7 @@ Regeln: `docs/KONZEPT.md`. Phasen: `docs/PLAN.md`. Gerade gibt es nur den Showca
   die Grundform. Es ist immer einfarbig. Nach Änderungen `node scripts/logo/bauen.ts` laufen lassen, das schreibt Symbol und Dateien in `docs/logo/`.
 - **Keine Logos und Fotos von Artists oder Festivals.** Motive bauen wir selbst, siehe `scripts/motive/`.
 - **`src/shared/` importiert weder React noch den Browser noch Demo-Daten.** Der Code läuft später in Cloud Functions.
+- **Handys sind erlaubt.** Handyfreie Nächte kommen später als Wahl beim Line-up dazu. Bis dahin verspricht kein Text einen handyfreien Abend.
 - **Die Welt des Showcase ändert nur `handle` (`src/demo/welt.ts`).** Neue Zustände brauchen einen Schritt in `src/demo/anleitung.ts`, sonst steckt man fest. Der Test „Durchlauf“ folgt der Anleitung.
 - Ändert sich die Form von `Welt`, `VERSION` in `src/demo/daten.ts` erhöhen. Alte Stände im Browser werden dann verworfen.
 - Fristen rechnen in `Europe/Vienna` über `src/shared/zeit.ts`.

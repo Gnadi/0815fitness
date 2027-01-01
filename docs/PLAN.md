@@ -36,5 +36,6 @@ Klickbar im Browser, mit aktuellen Artists und erfundenen Mitgliedern, ohne Kont
 - [ ] **4 Partys und Anmeldung:** Planung, Tickets mit QR-Code, +1, Warteliste, E-Mails
 - [ ] **5 Einlass und Verwaltung:** Scanner, Gästeliste, Abend abschließen, Moderation, Einstellungen
 - [ ] **6 Feinschliff:** Rechtstexte-Gerüst, Barrierefreiheit, Ladezeit, Anleitung für Firebase, Brevo und Vercel
+- [ ] **7 Handyfreie Nächte:** Wahl beim Line-up, sichtbar beim Plakat und am Ticket. Erst nach den ersten echten Abenden
 
 Die zwölf Pflichttests aus dem Auftrag gehören zu den Phasen 3 bis 5. Was davon reine Regel ist, prüft schon der Showcase.

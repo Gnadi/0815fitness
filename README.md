@@ -5,7 +5,7 @@
 
 # Creators
 
-Webseite für einen handyfreien Club in Linz. Du stellst ein Line-up aus 4 bis 8 Artists zusammen und bekommst dafür ein Plakat. Bekommt es genug
+Webseite für Partys in Linz, deren Musik das Publikum bestimmt. Du stellst ein Line-up aus 4 bis 8 Artists zusammen und bekommst dafür ein Plakat. Bekommt es genug
 Stimmen, findet die Nacht wirklich statt, einen Abend lang mit der Musik genau dieser Artists. „Creators“ ist der Arbeitstitel.
 
 **Stand: Showcase.** Die ganze Idee zum Durchklicken im Browser, mit Beispieldaten und ohne Konto. Unten läuft eine graue Leiste mit, die immer den nächsten Schritt sagt. Dort lässt sich

@@ -32,7 +32,7 @@ export const de = {
     schritte: 'So wird aus deinem Plakat eine Party',
     s1: 'Du stellst das Line-up auf', s1t: 'Vier bis acht Artists, ein Name, ein Plakatstil. Bis zu drei Freunde kommen als Crew dazu.',
     s2: 'Andere sagen „Bin dabei“', s2t: 'Der Club schreibt freie Samstage aus. Mit {{ziel}} Stimmen gehört der Abend sofort dir, sonst gewinnt am Ende das beliebteste Line-up.',
-    s3: 'Ihr feiert es', s3t: 'Wer dabei sein will, holt sich ein Gratis-Ticket. Am Abend läuft nur die Musik von deinem Plakat, und die Handys bleiben am Eingang.',
+    s3: 'Ihr feiert es', s3t: 'Wer dabei sein will, holt sich ein Gratis-Ticket. Am Abend läuft nur die Musik von deinem Plakat.',
     mehr: 'So läuft der Abend',
   },
   bauen: {
@@ -67,7 +67,7 @@ export const de = {
     timetable: 'Timetable', ab_ende: '{{uhr}} Licht an', anmeldung: 'Hol dir dein Ticket', anmeldung_deine: 'Dein Platz ist fix reserviert. Hol dir dein Ticket.', frei_one: 'Noch {{count}} Platz frei', frei_other: 'Noch {{count}} Plätze frei', keine: 'Alle Plätze sind weg. Auf der Warteliste rückst du nach, sobald jemand absagt.',
     schluss: 'Anmelden geht bis {{tag}}, 23:59 Uhr. Ohne Ticket kommt niemand hinein.', name: 'Dein Name', plus: 'Ich nehme jemanden mit', plus_name: 'Name deiner Begleitung', plus_info: 'Ihr kommt nur gemeinsam hinein.', holen: 'Ticket holen', warten: 'Auf die Warteliste', vorsprung: 'Bis {{bis}} gehört die Anmeldung den Leuten, die abgestimmt haben.',
     warteliste: 'Du stehst auf der Warteliste, Platz {{n}}.', warteliste_text: 'Wird ein Platz frei, bekommst du automatisch ein Ticket. Bis zum Vortag um Mitternacht kann das passieren.', abmelden: 'Ich kann doch nicht', gespielt: 'Diese Nacht ist gespielt', gespielt_text: '{{n}} Leute haben am {{datum}} dazu getanzt.',
-    ablauf: 'So läuft der Abend', a1: 'Ticket zeigen', a1t: 'Halte am Eingang den QR-Code und einen Ausweis bereit.', a2: 'Handy abgeben', a2t: 'Nach dem Scannen kommt dein Handy in eine versperrte Tasche. Sie bleibt bei dir und geht beim Ausgang wieder auf.', a3: 'Feiern', a3t: 'Die Timetable hängt groß im Club. Es läuft nur Musik von diesem Plakat.', mehr: 'Alle Fragen und Antworten',
+    ablauf: 'So läuft der Abend', a1: 'Ticket zeigen', a1t: 'Halte am Eingang den QR-Code und einen Ausweis bereit.', a2: 'Ankommen', a2t: 'Die Timetable hängt groß im Club. Schau gleich nach, wann dein Artist dran ist.', a3: 'Feiern', a3t: 'Ein DJ legt auf, und es läuft nur Musik von diesem Plakat.', mehr: 'Alle Fragen und Antworten',
     teilen: 'Plakat teilen',
   },
   ticket: { ticket: 'Ticket', creator: 'Creator-Ticket', plus: 'mit {{name}}', einlass: 'Einlass {{uhr}} Uhr', persoenlich: 'Gratis und persönlich. Gilt mit Ausweis für einen Einlass.', eingecheckt: 'Eingecheckt um {{uhr}}', qr: 'QR-Code deines Tickets', ungueltig: 'Du hast dich abgemeldet.' },
@@ -92,8 +92,8 @@ export const de = {
   },
   einlass: {
     titel: 'Einlass', nacht: 'Nacht', drin: 'drin', fehlen: 'fehlen noch', warten: 'Als Nächstes in der Schlange', tippen: 'Tipp ein Ticket an, das ist hier der Scan. In der echten Version liest die Kamera den QR-Code.', scannen: 'Ticket scannen', dein: 'Dein Ticket',
-    anderer: 'Ticket für einen anderen Abend', fremd: 'QR-Code von einer anderen Seite', suche: 'Nach Namen suchen', suche_info: 'Für Gäste ohne Handy. Vergleich den Namen mit dem Ausweis.', keine: 'Niemand mit diesem Namen auf der Liste.', liste: 'Gästeliste drucken', liste_titel: 'Gästeliste',
-    willkommen: 'Willkommen', schon_drin: 'Schon drin', falscher_abend: 'Falscher Abend', nicht_angemeldet: 'Nicht angemeldet', creator: 'Creator des Abends', plus: 'mit {{name}}', allein: 'ohne Begleitung', ausweis: 'Ausweis kontrollieren, dann Handy in die Tasche.', seit: 'Eingecheckt um {{uhr}}. Bitte zur Seite nehmen und nachfragen.', falsch_text: 'Dieses Ticket gilt für eine andere Nacht.', unbekannt_text: 'Zu diesem Code gibt es kein Ticket.', weiter: 'Nächster Gast',
+    anderer: 'Ticket für einen anderen Abend', fremd: 'QR-Code von einer anderen Seite', suche: 'Nach Namen suchen', suche_info: 'Für Gäste, die ihr Ticket nicht zeigen können. Vergleich den Namen mit dem Ausweis.', keine: 'Niemand mit diesem Namen auf der Liste.', liste: 'Gästeliste drucken', liste_titel: 'Gästeliste',
+    willkommen: 'Willkommen', schon_drin: 'Schon drin', falscher_abend: 'Falscher Abend', nicht_angemeldet: 'Nicht angemeldet', creator: 'Creator des Abends', plus: 'mit {{name}}', allein: 'ohne Begleitung', ausweis: 'Bitte den Ausweis kontrollieren.', seit: 'Eingecheckt um {{uhr}}. Bitte zur Seite nehmen und nachfragen.', falsch_text: 'Dieses Ticket gilt für eine andere Nacht.', unbekannt_text: 'Zu diesem Code gibt es kein Ticket.', weiter: 'Nächster Gast',
     noch_nicht: 'Bis zum Einlass am {{datum}} ist hier noch Ruhe.', springen: 'Zum Abend springen', keine_nacht: 'Gerade ist keine Nacht geplant.', status_eingecheckt: 'drin', status_angemeldet: 'offen', leer: 'Alle mit Ticket sind drin.',
   },
   club: {
@@ -101,16 +101,15 @@ export const de = {
     planen: 'Nächte vorbereiten', nichts_zu_planen: 'Sobald ein Line-up genug Stimmen hat, planst du hier den Abend.', plaetze: 'Plätze', plus: '+1 erlauben', veroeffentlichen: 'Anmeldung öffnen', naechte: 'Geplante Nächte', angemeldet: '{{n}} von {{max}} Plätzen, {{w}} auf der Warteliste', drin: '{{n}} drin', abschliessen: 'Abend abschließen', abschliessen_info: 'Danach bekommen alle mit Ticket, die nicht da waren, eine freundliche E-Mail.', abgeschlossen: 'Abgeschlossen. {{n}} Leute waren da, {{f}} haben mit Ticket gefehlt.', vor_abend: 'Abschließen geht ab dem Einlass.', einlass: 'Zum Einlass', gespielt: 'Gespielt',
   },
   sogehts: {
-    titel: 'So läuft der Abend', text: 'In unserem Club in {{ort}} läuft einen Abend lang nur die Musik von einem Plakat. Die Handys bleiben in der Tasche.',
+    titel: 'So läuft der Abend', text: 'In unserem Club in {{ort}} läuft einen Abend lang nur die Musik von einem Plakat.',
     fragen: 'Häufige Fragen',
     f1: 'Treten die Artists selbst auf?', a1: 'Nein. Wir legen ihre Musik auf, die Artists sind nicht vor Ort und haben mit Creators nichts zu tun.',
-    f2: 'Was passiert mit meinem Handy?', a2: 'Am Eingang kommt es in eine Tasche, die sich versperren lässt. Du behältst sie bei dir und sperrst sie beim Ausgang wieder auf.', // TODO(Johannes): Taschen oder Schließfächer?
-    f3: 'Und wenn mich jemand dringend erreichen muss?', a3: 'Gib zu Hause die Nummer vom Club weiter. Das Team holt dich. Beim Ausgang gibt es ein Eck, wo du dein Handy jederzeit benutzen kannst.', // TODO(Johannes): Nummer eintragen
-    f4: 'Kostet das etwas?', a4: 'Line-ups, Stimmen, Tickets und Eintritt sind gratis.',
-    f5: 'Warum brauche ich ein Ticket?', a5: 'Damit nur Leute da sind, die genau diese Musik hören wollen. Anmelden geht bis zum Vortag um 23:59 Uhr.',
-    f6: 'Darf ich jemanden mitnehmen?', a6: 'Ja, eine Person. Trag ihren Namen bei der Anmeldung ein und kommt gemeinsam.',
-    f7: 'Ab welchem Alter?', a7: 'Ab 18, mit Ausweis.', // TODO(Johannes): Alter bestätigen
-    f8: 'Läuft wirklich nur Musik von den Artists am Plakat?', a8: 'Ja. Remixe und Features zählen dazu.',
+    f2: 'Darf ich mein Handy verwenden?', a2: 'Ja, du darfst auch fotografieren und filmen. Frag vorher, wenn andere groß im Bild sind. Handyfreie Nächte kommen später dazu, dann als Wahl beim Line-up.',
+    f3: 'Kostet das etwas?', a3: 'Line-ups, Stimmen, Tickets und Eintritt sind gratis.',
+    f4: 'Warum brauche ich ein Ticket?', a4: 'Damit nur Leute da sind, die genau diese Musik hören wollen. Anmelden geht bis zum Vortag um 23:59 Uhr.',
+    f5: 'Darf ich jemanden mitnehmen?', a5: 'Ja, eine Person. Trag ihren Namen bei der Anmeldung ein und kommt gemeinsam.',
+    f6: 'Ab welchem Alter?', a6: 'Ab 18, mit Ausweis.', // TODO(Johannes): Alter bestätigen
+    f7: 'Läuft wirklich nur Musik von den Artists am Plakat?', a7: 'Ja. Remixe und Features zählen dazu.',
   },
   fuss: { hinweis: 'Das ist ein Showcase. Line-ups, Mitglieder und Abende sind erfunden. Die genannten Artists gibt es, sie treten nicht auf und stehen in keiner Verbindung mit dieser Seite.', sogehts: 'So läuft der Abend', wand: 'Plakatwand', quellen: 'Schriften und Bilder' },
   nichts: { titel: 'Hier hängt kein Plakat', knopf: 'Zur Startseite' },

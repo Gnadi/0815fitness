@@ -1,0 +1,113 @@
+import type { CSSProperties } from 'react'
+import { uhr } from '../bausteine/zeitText'
+import { BETREIBER, SEITEN } from '../config/betreiber'
+import { NACHTSCHICHT } from '../demo/beispiele'
+import { t } from '../locales'
+import { Marke } from '../marke/Marke'
+import { palette } from '../plakat/farben'
+import { Plakat } from '../plakat/Plakat'
+import { GRENZEN, type Inhalt } from '../shared/lineup'
+import { timetable } from '../shared/nacht'
+
+// Ein Plakat begleitet die ganze Seite. Die Seite entsteht beim Bauen als fertiges HTML (scripts/landing/vorbau.ts), im
+// Browser läuft davon kein React. Erst wenn jemand einen Namen eintippt, zeichnet lebendig.tsx die drei Inseln neu.
+
+const DATUM = '2027-04-17'
+const ZIEL = 150
+
+/** Das Line-up der Seite, mit dem eingetippten Namen als Headliner. */
+function lineup(name: string): Inhalt {
+  const neu = name.trim().replace(/\s+/g, ' ')
+  const rest = NACHTSCHICHT.artists.slice(1).filter((a) => a.name.toLocaleLowerCase('de-AT') !== neu.toLocaleLowerCase('de-AT'))
+  return { ...NACHTSCHICHT, crew: [''], artists: [{ name: neu || NACHTSCHICHT.artists[0].name, headliner: true }, ...rest] }
+}
+
+/** Das Plakat in jedem Zustand. Das fertige liegt unten, die früheren darüber und verschwinden beim Scrollen der Reihe nach. */
+export function Stapel({ name = '' }: { name?: string }) {
+  const i = lineup(name)
+  const frueher: Inhalt[] = [
+    { ...i, stil: 'haende', farbe: 0, titel: '', artists: i.artists.slice(0, 1) },
+    { ...i, stil: 'haende', farbe: 0, titel: '', artists: i.artists.slice(0, 3) },
+    { ...i, stil: 'haende', farbe: 0 },
+    { ...i, stil: 'chrom', farbe: 0 },
+    { ...i, stil: 'tor', farbe: 0 },
+    i,
+  ]
+  return (
+    <>
+      <Plakat inhalt={i} datum={DATUM} findetStatt className="l-fertig" />
+      {frueher.map((x, k) => <div key={k} className={`l-ebene l-ebene-${k + 1}`} aria-hidden="true"><Plakat inhalt={x} /></div>).reverse()}
+    </>
+  )
+}
+
+export function Logo({ name = '' }: { name?: string }) {
+  return <Marke zeile namen={name.trim() ? lineup(name).artists.map((a) => a.name) : undefined} />
+}
+
+export function Abend({ name = '' }: { name?: string }) {
+  return <>{timetable(lineup(name).artists, DATUM, '21:00', '03:00').map((b) => <li key={b.artist.name} className={b.artist.headliner ? 'l-haupt' : ''}><time>{uhr(b.von)}</time><span>{b.artist.name}</span></li>)}</>
+}
+
+const farben = (() => {
+  const f = palette(NACHTSCHICHT.stil, NACHTSCHICHT.farbe)
+  return { '--grund': f.grund, '--laut': f.laut, '--dunkel': f.tinte } as CSSProperties
+})()
+
+export function Landing() {
+  return (
+    <div className="landing" style={farben}>
+      <a className="sprung" href="#inhalt">{t('kopf.sprung')}</a>
+      <main id="inhalt" tabIndex={-1}>
+        <div className="l-geschichte">
+          <div className="l-raster">
+            <div className="l-logo" data-insel="logo"><Logo /></div>
+            <section className="l-held">
+              <h1>{t('start.titel')}</h1>
+              <p>{t('landing.text', { ort: BETREIBER.ort, ziel: ZIEL })}</p>
+              <form action={SEITEN.demo} method="get" className="l-form">
+                <label htmlFor="artist">{t('start.feld')}</label>
+                <div>
+                  <input id="artist" name="artist" maxLength={GRENZEN.artist} autoComplete="off" autoCapitalize="words" enterKeyHint="go" placeholder={t('start.beispiel')} />
+                  <button type="submit" className="knopf">{t('landing.demo')}</button>
+                </div>
+              </form>
+              <p className="klein">{t('landing.stand')}</p>
+            </section>
+            <div className="l-plakat"><div className="l-stapel" data-insel="plakat"><Stapel /></div></div>
+            <ol className="l-schritte">
+              {([1, 2, 3, 4, 5] as const).map((k) => <li key={k} className={`l-schritt-${k}`}><div><h2>{t(`landing.s${k}`, { ziel: ZIEL })}</h2><p>{t(`landing.s${k}t`, { ziel: ZIEL })}</p></div></li>)}
+            </ol>
+          </div>
+          <div className="l-flut" aria-hidden="true" />
+          <div className="l-band" aria-hidden="true"><p><span className="l-zahl" />{t('landing.band', { ziel: ZIEL })}</p><Marke zeile /></div>
+        </div>
+
+        <section className="l-nacht">
+          <h2>{t('landing.abend')}</h2>
+          <p>{t('landing.abend_text')}</p>
+          <p className="l-hinweis">{t('plakat.musik_von')}</p>
+          <ol className="l-zeiten" data-insel="abend"><Abend /></ol>
+          <p className="l-hinweis">{t('nacht.ab_ende', { uhr: '03:00' })}. {t('plakat.hinweis')}.</p>
+        </section>
+
+        <section className="l-preis">
+          <h2>{t('landing.preis')} <span>{t('landing.zehn')}</span></h2>
+          <ul>{([1, 2, 3] as const).map((k) => <li key={k}><h3>{t(`landing.p${k}`)}</h3><p>{t(`landing.p${k}t`)}</p></li>)}</ul>
+        </section>
+
+        <section className="l-fragen">
+          <h2>{t('landing.fragen')}</h2>
+          <div>{([1, 2, 3, 4, 5, 6] as const).map((k) => <details key={k} open={k === 1}><summary>{t(`landing.f${k}`, { ziel: ZIEL })}</summary><p>{t(`landing.a${k}`, { ort: BETREIBER.ort })}</p></details>)}</div>
+        </section>
+
+        <section className="l-schluss">
+          <h2>{t('landing.schluss')}</h2>
+          <p>{t('landing.schluss_text')}</p>
+          <a className="knopf knopf-gross" href={SEITEN.demo} data-demo>{t('landing.demo')}</a>
+        </section>
+      </main>
+      <footer className="l-fuss"><p>{t('landing.fuss')}</p></footer>
+    </div>
+  )
+}

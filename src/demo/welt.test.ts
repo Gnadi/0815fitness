@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { pruefeInhalt, type Inhalt } from '../shared/lineup'
 import { anmeldungVon, belegt, frei } from '../shared/nacht'
 import { naechsterSchritt } from './anleitung'
-import { BEISPIELE, neueWelt, vorschlaege, LEER } from './daten'
+import { BEISPIELE, LEER, vorschlaege } from './beispiele'
+import { neueWelt } from './daten'
 import { handle, holeLineup, holeNacht, ICH, meine, type Welt } from './welt'
 
 const START = Date.parse('2027-01-02T10:00:00Z')
@@ -36,8 +37,8 @@ describe('Beispieldaten', () => {
     }
   })
   it('schlägt nichts vor, was schon am Plakat steht', () => {
-    expect(vorschlaege(MEINS, 'biz')).toEqual([])
-    expect(vorschlaege(LEER, 'biz')).toEqual(['Bibiza'])
+    expect(vorschlaege(MEINS, 'zwet')).toEqual([])
+    expect(vorschlaege(LEER, 'zwet')).toEqual(['Yung Zwetschke'])
     expect(vorschlaege(MEINS, '')).toHaveLength(6)
   })
 })

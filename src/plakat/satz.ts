@@ -22,10 +22,24 @@ export const formt = (t: string, s: Schrift) => (s.form === 'gross' ? t.toLocale
 const speicher = new Map<string, number>()
 let probe: HTMLSpanElement | null = null
 
-/** Breite bei Schriftgröße 1. Ohne Browser (Tests) genügt eine Schätzung. */
+let vorab: Record<string, number> = {}
+/** Im Browser gemessene Breiten für Plakate, die schon beim Bauen entstehen (siehe src/landing/masse.json). Gibt zurück, was darin fehlt. */
+export function nimmMasse(m: Record<string, number>): Set<string> {
+  vorab = m
+  fehlend.clear()
+  return fehlend
+}
+const fehlend = new Set<string>()
+/** Alles, was dieser Browser bisher gemessen hat. */
+export const masse = () => Object.fromEntries(speicher)
+
+/** Breite bei Schriftgröße 1. Ohne Browser gelten die mitgelieferten Maße, sonst genügt eine Schätzung. */
 function messe(text: string, s: Schrift, weite: number): number {
-  if (typeof document === 'undefined') return text.length * 0.6 * (weite / 100)
   const k = `${s.familie}|${s.gewicht}|${weite}|${text}`
+  if (typeof document === 'undefined') {
+    if (vorab[k] === undefined) fehlend.add(k)
+    return vorab[k] ?? text.length * 0.6 * (weite / 100)
+  }
   const da = speicher.get(k)
   if (da !== undefined) return da
   if (!probe) {

@@ -1,5 +1,12 @@
 {
-  "rewrites": [{ "source": "/((?!assets/|icon\\.svg|apple-touch-icon\\.png|robots\\.txt).*)", "destination": "/index.html" }],
+  "redirects": [
+    { "source": "/:seite(erstellen|plakatwand|ich|einlass|club|so-gehts)", "destination": "/demo/:seite", "permanent": false },
+    { "source": "/nacht/:id", "destination": "/demo/nacht/:id", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/demo/:pfad*", "destination": "/demo/index.html" },
+    { "source": "/investoren", "destination": "/investoren/index.html" }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

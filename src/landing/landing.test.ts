@@ -1,0 +1,21 @@
+import { describe, expect, it } from 'vitest'
+import { NACHTSCHICHT } from '../demo/beispiele'
+import { html } from './html'
+
+describe('Landingpage', () => {
+  // html() wirft, wenn in masse.json etwas fehlt. Dann: node scripts/landing/messen.ts
+  const seite = html()
+  it('kennt alle Maße und zeigt das ganze Line-up', () => {
+    for (const a of NACHTSCHICHT.artists) expect(seite).toContain(`<span>${a.name}</span>`)
+  })
+  it('sagt auf jedem Plakat und beim Abend, dass niemand live auftritt', () => {
+    const plakate = seite.split('<svg').filter((s) => s.startsWith(' class="plakat'))
+    expect(plakate).toHaveLength(7)
+    for (const p of plakate) expect(p).toMatch(/>Die Musik von:<[\s\S]*>Aufgelegt, keine Live-Auftritte</)
+    expect(seite).toMatch(/class="l-hinweis">[^<]*Aufgelegt, keine Live-Auftritte/)
+  })
+  it('führt in die Demo und verrät die Investorenseite nicht', () => {
+    expect(seite).toContain('action="/demo"')
+    expect(seite).not.toContain('investoren')
+  })
+})

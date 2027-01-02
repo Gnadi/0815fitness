@@ -12,7 +12,7 @@ Jede Phase bekommt einen eigenen Pull Request. Fragen und Begründungen stehen i
 
 ## Phase S: Showcase
 
-Klickbar im Browser, mit aktuellen Artists und erfundenen Mitgliedern, ohne Konto und ohne Server. Er soll in drei Minuten zeigen, wie sich die Idee anfühlt.
+Klickbar im Browser, mit erfundenen Artists und Mitgliedern, ohne Konto und ohne Server. Er soll in drei Minuten zeigen, wie sich die Idee anfühlt.
 
 - [x] Recherche zu aktuellen Festivals
 - [x] Gerüst: React, Vite, TypeScript, Schriften, Texte in `src/locales/de`, CI, `AGENTS.md`
@@ -25,6 +25,8 @@ Klickbar im Browser, mit aktuellen Artists und erfundenen Mitgliedern, ohne Kont
 - [x] Einlass: Ticket prüfen, „Creator des Abends“, „Schon drin“, Zähler
 - [x] Rolle wechseln: Creator, Gast, Einlass, Betreiber
 - [x] Regeln in `src/shared/` mit Tests: eine Stimme pro Person, Ziel löst einmal aus, Anmeldeschluss samt Zeitumstellung, letzter Platz mit +1, 4 bis 8 Artists, Pflichthinweis auf jedem Plakat
+- [x] Landingpage auf `/`, Demo unter `/demo`, Seite für Investoren unter `/investoren`
+- [ ] Impressum, Kontakt und Team, bevor die Seiten verschickt werden (Angaben von Johannes)
 
 **Danach entscheiden wir gemeinsam**, ob und wie es mit echten Konten weitergeht.
 

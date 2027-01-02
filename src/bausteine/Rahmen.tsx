@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
-import { VORSCHAU } from '../config/betreiber'
+import { SEITEN, VORSCHAU } from '../config/betreiber'
 import { naechsterSchritt } from '../demo/anleitung'
 import { useWelt } from '../demo/laden'
 import { holeLineup, type Rolle } from '../demo/welt'
@@ -57,7 +57,7 @@ function Demoleiste() {
           <button type="button" onClick={() => tu({ art: 'tag' })}>{t('demo.tag')}</button>
           <button type="button" onClick={() => { if (VORSCHAU || confirm(t('demo.wirklich'))) { vonVorne(); weiter('/') } }}>{t('demo.von_vorne')}</button>
         </div>
-        <p className="demo-name">{t('demo.name')}</p>
+        <p className="demo-name"><a href={SEITEN.start}>{t('demo.website')}</a> {t('demo.name')}</p>
       </div>
     </aside>
   )
@@ -70,7 +70,7 @@ function Fuss() {
     <footer className="fuss">
       <p>{t('fuss.hinweis')}</p>
       <p><button type="button" className="textknopf" onClick={() => { if (VORSCHAU || confirm(t('demo.wirklich'))) { vonVorne(); weiter('/') } }}>{t('demo.neu')}</button></p>
-      <p><Link to="/plakatwand">{t('fuss.wand')}</Link><Link to="/so-gehts">{t('fuss.sogehts')}</Link></p>
+      <p><a href={SEITEN.start}>{t('demo.website')}</a><Link to="/plakatwand">{t('fuss.wand')}</Link><Link to="/so-gehts">{t('fuss.sogehts')}</Link></p>
     </footer>
   )
 }

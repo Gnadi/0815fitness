@@ -8,7 +8,7 @@
 Webseite für Partys in Linz, deren Musik das Publikum bestimmt. Du stellst ein Line-up aus 4 bis 8 Artists zusammen und bekommst dafür ein Plakat. Bekommt es genug
 Stimmen, findet die Nacht wirklich statt, einen Abend lang mit der Musik genau dieser Artists. „Creators“ ist der Arbeitstitel.
 
-**Stand: Showcase.** Die ganze Idee zum Durchklicken im Browser, mit Beispieldaten und ohne Konto. Unten läuft eine graue Leiste mit, die immer den nächsten Schritt sagt. Dort lässt sich
+**Stand: Website und Demo.** Die Startseite erklärt die Idee. Unter `/demo` lässt sie sich im Browser durchspielen, mit Beispieldaten und ohne Konto. Unten läuft eine graue Leiste mit, die immer den nächsten Schritt sagt. Dort lässt sich
 auch die Zeit vorspulen und zwischen Gast, Einlass und Club wechseln. Alles bleibt im eigenen Browser gespeichert.
 
 ```bash
@@ -24,7 +24,7 @@ npm run preview  # wie online, mit denselben Headern
 - [Recherche](docs/RECHERCHE.md): Plakate aktueller Festivals und was wir daraus machen
 - [Quellen](docs/QUELLEN.md): Schriften und Bilder
 
-Die Artists in den Beispieldaten gibt es wirklich. Sie treten nicht auf und haben mit diesem Projekt nichts zu tun. Deshalb steht der Showcase auf `noindex`.
+Artists, Line-ups, Mitglieder und Abende sind erfunden. Die ganze Website steht auf `noindex`, solange es keinen echten Abend gibt.
 
 ## Lizenz
 

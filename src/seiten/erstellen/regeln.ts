@@ -1,5 +1,5 @@
 import { GRENZEN, type Inhalt } from '../../shared/lineup'
-import { ALLE_NAMEN } from '../../demo/daten'
+import { ALLE_NAMEN } from '../../demo/beispiele'
 
 const gleich = (a: string, b: string) => a.toLocaleLowerCase('de-AT') === b.toLocaleLowerCase('de-AT')
 export const schonDa = (i: Inhalt, name: string) => i.artists.some((a) => gleich(a.name, name.trim()))

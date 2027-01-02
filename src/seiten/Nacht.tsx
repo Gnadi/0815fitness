@@ -87,7 +87,7 @@ function Anmeldung({ w, l, n }: { w: Welt; l: Lineup; n: NachtTyp }) {
   return (
     <section>
       <h2>{creator ? t('nacht.anmeldung_deine') : t('nacht.anmeldung')}</h2>
-      {!creator && <p>{voll ? t('nacht.keine') : t('nacht.frei', { count: frei(n) })}</p>}
+      {!creator && <p>{voll ? t('nacht.keine') : t('nacht.frei', { count: frei(n) })} {t('nacht.preis')}</p>}
       <form className="felder" onSubmit={senden}>
         <label>{t('nacht.name')}<input required value={name} maxLength={GRENZEN.name} autoComplete="name" onChange={(e) => setName(e.target.value)} /></label>
         {n.plusEins && <label className="haken"><input type="checkbox" checked={plus} onChange={(e) => setPlus(e.target.checked)} />{t('nacht.plus')}</label>}

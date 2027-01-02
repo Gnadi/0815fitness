@@ -1,6 +1,6 @@
 # Creators: Konzept
 
-> Stand: 31. Dezember 2026, mit Showcase. **F1** bis **F4** hat Johannes entschieden, **F5** bis **F8** sind offen. Bis dahin gilt die Empfehlung als Annahme.
+> Stand: 2. Jänner 2027, mit Website und Demo. **F1** bis **F4** hat Johannes entschieden, **F5** bis **F8** sind offen. Bis dahin gilt die Empfehlung als Annahme.
 
 ## Idee
 
@@ -129,7 +129,9 @@ damit eine Änderung sofort gilt.
 
 | Adresse | Inhalt |
 |---|---|
-| `/` | Idee in einem Satz, beliebte Plakate, nächste Nacht, drei Schritte |
+| `/` | Landingpage: Ein Plakat entsteht beim Scrollen, sammelt Stimmen und wird zum Abend. Wer einen Namen eintippt, nimmt ihn in die Demo mit |
+| `/demo` | Idee in einem Satz, beliebte Plakate, nächste Nacht, drei Schritte |
+| `/investoren` | Seite für Investoren mit Rechner. Nicht verlinkt, `noindex` |
 | `/erstellen` | Plakat live, daneben oder darunter das Formular |
 | `/plakatwand` | alle offenen Line-ups, sortieren und nach Genre filtern |
 | `/nacht/:id` | eine Nacht von der Abstimmung bis zum Rückblick: „Bin dabei“, teilen, Timetable, Anmeldung, Ticket. Der geteilte Link bleibt so immer derselbe |
@@ -137,6 +139,8 @@ damit eine Änderung sofort gilt.
 | `/einlass` | Scanner, Namenssuche, Zähler, Gästeliste |
 | `/club` | Freigaben, Termine, Partys, Mitglieder, Einstellungen |
 | `/so-gehts`, `/impressum`, `/datenschutz`, `/teilnahme` | Erklärung und Rechtstexte |
+
+Alles ab `/erstellen` liegt zurzeit unter `/demo/…`. Alte Adressen leiten dorthin weiter.
 
 ## Plakat
 
@@ -150,7 +154,7 @@ groß wie möglich, die übrigen Zeilen nach unten kleiner. Der Hinweis „Aufge
 - **Zuerst ein Showcase** ohne Firebase, mit Beispieldaten im Browser. Die Regeln (Stimmen, Fristen, Plätze) entstehen dabei schon als reine, getestete Module in `src/shared/` und werden später von den Functions benutzt.
 - **Englisch kommt nach dem Showcase.** Texte liegen von Anfang an in `src/locales/de`, übersetzt wird, wenn sie sich nicht mehr täglich ändern.
 - **Aussehen:** Der Auftrag wollte 90er-Flyer. Johannes hat das am 31. Dezember auf aktuelle Festivals geändert.
-- **Echte Namen aktueller Artists** in den Beispieldaten statt erfundener. Dafür steht der Showcase auf `noindex`, ist sichtbar als solcher markiert und sagt im Fuß, dass keine Verbindung besteht.
+- **Erfundene Artists:** Zwischendurch standen echte Namen in den Beispieldaten. Seit 2. Jänner sind alle erfunden, weil die Website öffentlich erreichbar ist und für die Idee wirbt.
 - **Neu dazu:** Status `eingereicht`, Termine, Crew, Vorsprung für Stimmen, Mindestalter, Erinnerung zwei Tage vorher. Alles davon hängt an den Fragen oben.
 
 ## Vor dem echten Start zu klären (Johannes)

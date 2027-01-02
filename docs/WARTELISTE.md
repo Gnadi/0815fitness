@@ -9,10 +9,13 @@ Solange die Angaben unter Punkt 1 fehlen, zeigt die echte Website keine Wartelis
 2. **Konto bei Brevo** anlegen, eine Absenderadresse hinzufügen und bestätigen. Mit eigener Domain und deren Bestätigung landen weniger E-Mails im Spam.
 3. **Liste anlegen** (Kontakte, Listen), zum Beispiel „Warteliste“. Die Nummer der Liste notieren.
 4. **Vorlage anlegen** (E-Mail-Vorlagen). Sie braucht das Tag `optin` und einen Knopf mit dem Link `{{ params.DOIurl }}`. Danach aktivieren und ihre Nummer notieren. Textvorschlag unten.
-5. **Messen abschalten:** In den Einstellungen von Brevo das Verfolgen von Öffnungen und Klicks ausschalten. Die Datenschutzseite sagt nichts von einer solchen Messung.
-6. **Schlüssel bei Vercel eintragen** (Settings, Environment Variables): `BREVO_API_KEY`, `BREVO_LISTE` und `BREVO_VORLAGE`. Danach neu deployen. Der Schlüssel kommt nie ins Repository.
-7. **Bremse einschalten:** In der Firewall von Vercel eine Regel für `/api/warteliste` anlegen, zum Beispiel höchstens 10 Aufrufe in 10 Minuten je IP-Adresse. Der Code bremst auch selbst, aber nur je laufender Instanz.
-8. **Ausprobieren:** mit eigener Adresse eintragen, bestätigen und in Brevo nachsehen, ob sie auf der Liste steht. Dann abmelden.
+5. **Messung anonymisieren:** Settings, Automations, Transactional emails, Tracking, dort „anonymous email tracking“ auf Yes. Dasselbe für Kampagnen unter Settings, Default settings, Tracking. Ganz abschalten
+   kann man die Messung nur mit einem Enterprise-Vertrag. So steht es auch unter `/datenschutz`.
+6. **Schlüssel erstellen** und unter Settings, Security, Authorized IPs das Sperren unbekannter IP-Adressen für die API ausschalten. Vercel hat keine feste IP-Adresse, sonst lehnt Brevo die Aufrufe mit 401 ab.
+   Wer den Schlüssel kennt, kann ihn dann von überall verwenden. Ist er irgendwo sichtbar geworden, sofort löschen und einen neuen erstellen.
+7. **Schlüssel bei Vercel eintragen** (Settings, Environment Variables): `BREVO_API_KEY`, `BREVO_LISTE` und `BREVO_VORLAGE`. Danach neu deployen. Der Schlüssel kommt nie ins Repository.
+8. **Bremse einschalten:** In der Firewall von Vercel eine Regel für `/api/warteliste` anlegen, zum Beispiel höchstens 10 Aufrufe in 10 Minuten je IP-Adresse. Der Code bremst auch selbst, aber nur je laufender Instanz.
+9. **Ausprobieren:** mit eigener Adresse eintragen, bestätigen und in Brevo nachsehen, ob sie auf der Liste steht. Dann abmelden.
 
 Den Text unter `/datenschutz` soll vor dem Start jemand prüfen, der sich damit auskennt. Mit Brevo und Vercel braucht es einen Vertrag zur Auftragsverarbeitung.
 

@@ -38,7 +38,7 @@ describe('Beispieldaten', () => {
   })
   it('schlägt nichts vor, was schon am Plakat steht', () => {
     expect(vorschlaege(MEINS, 'zwet')).toEqual([])
-    expect(vorschlaege(LEER, 'zwet')).toEqual(['Yung Zwetschke'])
+    expect(vorschlaege(LEER, 'yuna')).toEqual(['Yuna Blau'])
     expect(vorschlaege(MEINS, '')).toHaveLength(6)
   })
 })

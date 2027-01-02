@@ -6,7 +6,7 @@ import { gastName, neueTermine, type Welt } from './welt'
 
 // Beispieldaten für den Showcase. Artists, Mitglieder, Nächte und Stimmen sind erfunden.
 
-export const VERSION = 4
+export const VERSION = 5
 
 const stimmen = (id: string, n: number) => Array.from({ length: n }, (_, k) => `g${id}-${k}`)
 const schluessel = (id: string, k: number) => `demo${id.replace(/[^a-z0-9]/g, '')}${String(k).padStart(4, '0')}`

@@ -27,7 +27,7 @@ export const de = {
   },
   start: {
     titel: 'Bau dein Festival für eine Nacht', text: 'Such vier bis acht Artists aus. Wollen genug Leute dabei sein, läuft in unserem Club in {{ort}} einen Abend lang nur diese Musik. Dein Name steht auf dem Plakat.',
-    feld: 'Wen willst du hören?', beispiel: 'z. B. Yung Zwetschke', dazu: 'Aufs Plakat', weiter: 'Weiter bauen', oder: 'Oder schau, wer gerade Leute sucht',
+    feld: 'Wen willst du hören?', beispiel: 'z. B. Yuna Blau', dazu: 'Aufs Plakat', weiter: 'Weiter bauen', oder: 'Oder schau, wer gerade Leute sucht',
     wand: 'Diese Nächte suchen noch Leute', alle: 'Alle Plakate', naechste: 'Die nächste Nacht', naechste_text: '{{datum}}, Einlass ab {{uhr}} Uhr', voll: 'Ausgebucht, Warteliste offen', frei_one: 'Noch {{count}} Platz frei', frei_other: 'Noch {{count}} Plätze frei', ansehen: 'Zur Nacht',
     schritte: 'So wird aus deinem Plakat eine Party',
     s1: 'Du stellst das Line-up auf', s1t: 'Vier bis acht Artists, ein Name, ein Plakatstil. Bis zu drei Freunde kommen als Crew dazu.',

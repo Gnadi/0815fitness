@@ -24,7 +24,8 @@ Regeln: `docs/KONZEPT.md`. Phasen: `docs/PLAN.md`. Gerade gibt es nur die Websit
 - **Nach Änderungen an Formularen mit offener Tastatur nachsehen** (etwa 412 × 395 px). Feld und Knopf müssen beide zu sehen sein.
 - **`/investoren` ist nirgends verlinkt und bleibt auf `noindex`.** Keine Beträge für Anteile, keine Bedingungen, kein Aufruf zum Investieren. Die Texte stehen direkt in `investoren/index.html`. Die Rechnung steht in
   `src/investoren/rechnung.ts`, und die Zahlen im Text müssen dazu passen.
-- **Alle Artists sind erfunden** (`src/demo/beispiele.ts`). Neue Namen vorher suchen, ob es sie schon gibt.
+- **Alle Artists sind erfunden** (`src/demo/beispiele.ts`) und klingen wie Namen auf aktuellen Festivalplakaten. Keine Witznamen, keine Wortspiele, keine Stabreime. Neue Namen vorher bei Deezer, Apple Music und
+  MusicBrainz suchen, ob es sie schon gibt.
 - **Keine Logos und Fotos von Artists oder Festivals.** Motive bauen wir selbst, siehe `scripts/motive/`.
 - **`src/shared/` importiert weder React noch den Browser noch Demo-Daten.** Der Code läuft später in Cloud Functions.
 - **Handys sind erlaubt.** Handyfreie Nächte kommen später als Wahl beim Line-up dazu. Bis dahin verspricht kein Text einen handyfreien Abend.

@@ -9,36 +9,36 @@ const artists = (kopf: string[], rest: string[]): Artist[] => [...kopf.map((name
 const inhalt = (titel: string, satz: string, genres: Genre[], kopf: string[], rest: string[], crew: string[], stil: StilId, farbe: number): Inhalt =>
   ({ titel, satz, genres, artists: artists(kopf, rest), crew, stil, farbe })
 
-export const NACHTSCHICHT = inhalt('Nachtschicht', 'Techno ab 145 BPM, bis um drei das Licht angeht.', ['Hard Techno', 'Techno'], ['Kaltstart Kathi'], ['Kessel Neun', 'Betonfee', 'Rotlicht Ruth', 'Schraubstock', 'Nora Nebelhorn'], ['Lena', 'Jakob'], 'echo', 0)
-export const SINGEN = inhalt('Alle singen mit', 'Deutschrap und Pop, bei dem alle den Text können.', ['Deutschrap', 'Pop'], ['Yung Zwetschke', 'Lilli Lametta'], ['Mc Semmel', 'Plan Zeh', 'Kapuzen Klaus', 'Gloss Gloria'], ['Mira'], 'haende', 0)
-export const HERZ = inhalt('Herz auf 174', 'Drum and Bass von melodisch bis zum Umfallen.', ['Drum and Bass'], ['Föhnsturm'], ['Amen Ahoi', 'Rollbrett Rita', 'Bassgeige', 'Onkel Basslinie'], ['Emir', 'Zoe'], 'chrom', 1)
-export const SONNE = inhalt('Sonne ab zehn', 'Afro House und Melodien, die sich Zeit lassen.', ['Afro House', 'House'], ['Okoumé Nord'], ['Wüstenradio', 'Amadi Mondlicht', 'Kalimba Kartell', 'Marillenmond', 'Seeblick'], ['Valentina'], 'tor', 0)
-export const ROSA = inhalt('Alles in Rosa', 'Trance und Hyperpop, zu denen niemand cool dreinschauen muss.', ['Trance', 'Hyperpop'], ['Trixi Trancefee', 'Cyberkeks'], ['Lasertante', 'Glitzerkreisel', 'Handy Mandy', 'Diskobert'], ['Aylin', 'Klara', 'Paul'], 'chrom', 0)
-export const RAGE = inhalt('Moshpit Mittwoch', 'Rage-Rap ohne Pause. Am Samstag, der Name bleibt trotzdem.', ['Rap'], ['Rage Rosi', 'Lil Leberkas'], ['Blackout Benni', 'Sirenenkind', 'Kid Kaputt', 'Blechdach'], ['Luis'], 'echo', 1)
-export const LEISE = inhalt('Laut und leise', 'Indie zum Tanzen und zum Heulen.', ['Indie', 'Pop'], ['Fahrrad ohne Licht'], ['Nasse Haare', 'Sommer am Damm', 'Ruhetag Montag', 'Kuschelkurve'], ['Hanna', 'Felix'], 'aura', 1)
-export const KANTE = inhalt('Volle Kante', 'Hardstyle von Anfang bis Ende.', ['Hardstyle'], ['Abrissbirgit'], ['Kickstarter Karl', 'Mosergeist', 'Hartholz', 'Donnerbalken'], ['Tobi'], 'haende', 2)
-export const GOLD = inhalt('Goldene Stunde', 'House, das nach Terrasse klingt.', ['House'], ['Luca Liegestuhl'], ['Paolo Parkett', 'Fön & Flamingo', 'Terrassentür', 'Zweite Kugel Eis'], ['Sophie', 'Noah'], 'aura', 0)
-export const KLASSE = inhalt('Klassentreffen', 'Mona Mitternacht und alle, die mit Melodie weitermachen.', ['Techno'], ['Mona Mitternacht'], ['Halb Vier Früh', 'Ostbahnsteig', 'Zuckerbeton', 'Stahlblume Süd'], ['Elias', 'Amra'], 'tor', 1)
+export const NACHTSCHICHT = inhalt('Nachtschicht', 'Techno ab 145 BPM, bis um drei das Licht angeht.', ['Hard Techno', 'Techno'], ['Rhea Volt'], ['FRKTN', 'Dasha Rauh', 'Hexa 909', 'Tara Volk', 'Skadi K'], ['Lena', 'Jakob'], 'echo', 0)
+export const SINGEN = inhalt('Alle singen mit', 'Deutschrap und Pop, bei dem alle den Text können.', ['Deutschrap', 'Pop'], ['Yuna Blau', 'Niko44'], ['Levi Nacht', 'Nela June', 'Selin Roh', 'Romy Fern'], ['Mira'], 'haende', 0)
+export const HERZ = inhalt('Herz auf 174', 'Drum and Bass von melodisch bis zum Umfallen.', ['Drum and Bass'], ['Low Harbour'], ['Tessa Flux', 'Juno Breaks', 'Mako Reeve', 'Kestrel & Roe'], ['Emir', 'Zoe'], 'chrom', 1)
+export const SONNE = inhalt('Sonne ab zehn', 'Afro House und Melodien, die sich Zeit lassen.', ['Afro House', 'House'], ['Idris Vela'], ['Sahel Drive', 'Zuri Anoma', 'Nuru Vale', 'Tembo Lane', 'Nalani Sol'], ['Valentina'], 'tor', 0)
+export const ROSA = inhalt('Alles in Rosa', 'Trance und Hyperpop, schnell und süß.', ['Trance', 'Hyperpop'], ['Glosskid', 'Kira Halo'], ['Luma 99', 'Pixie404', 'Cherry Modem', 'bbyglitch'], ['Aylin', 'Klara', 'Paul'], 'chrom', 0)
+export const RAGE = inhalt('Moshpit', 'Rage-Rap ohne Pause.', ['Rap'], ['Kid Ozon', 'Zay Chrome'], ['Lil Komet', 'Deadline Boy', 'Ozzy Slate', 'Sad Milo'], ['Luis'], 'echo', 1)
+export const LEISE = inhalt('Laut und leise', 'Indie zum Tanzen und zum Heulen.', ['Indie', 'Pop'], ['Hotel Minerva'], ['Letzte Tram', 'Paula im Regen', 'Lido Blau', 'Novembersonne'], ['Hanna', 'Felix'], 'aura', 1)
+export const KANTE = inhalt('Endgegner', 'Hardstyle von Anfang bis Ende.', ['Hardstyle'], ['Obsidian Rush'], ['Hardveil', 'Titanox', 'Kickfury', 'Raw Tempest'], ['Tobi'], 'haende', 2)
+export const GOLD = inhalt('Goldene Stunde', 'House, das nach Terrasse klingt.', ['House'], ['Nino Lazare'], ['Casa Milu', 'Mina Solei', 'Fior & Blake', 'Otis Marlo'], ['Sophie', 'Noah'], 'aura', 0)
+export const KLASSE = inhalt('Klassentreffen', 'Techno mit viel Melodie.', ['Techno'], ['Tilda Rook'], ['Ivo Tarn', 'Distrikt 40', 'Lene Astor', 'Mirel Voss'], ['Elias', 'Amra'], 'tor', 1)
 
 /** Beispiele für die Startseite, solange man selbst noch nichts getippt hat. */
 export const BEISPIELE = [SINGEN, ROSA, SONNE, NACHTSCHICHT, GOLD]
 
 /** Namen, die beim Tippen vorgeschlagen werden, damit es keine drei Schreibweisen gibt. */
 export const NAMEN: Record<Genre, string[]> = {
-  Techno: ['Mona Mitternacht', 'Halb Vier Früh', 'Ostbahnsteig', 'Zuckerbeton', 'Stahlblume Süd', 'Schotterweg'],
-  'Hard Techno': ['Kaltstart Kathi', 'Kessel Neun', 'Betonfee', 'Rotlicht Ruth', 'Schraubstock', 'Nora Nebelhorn', 'Tante Turbo'],
-  House: ['Luca Liegestuhl', 'Paolo Parkett', 'Fön & Flamingo', 'Terrassentür', 'Zweite Kugel Eis', 'Salon Sonnenstich'],
-  'Afro House': ['Okoumé Nord', 'Wüstenradio', 'Amadi Mondlicht', 'Kalimba Kartell', 'Marillenmond'],
-  Trance: ['Trixi Trancefee', 'Lasertante', 'Glitzerkreisel', 'Regenbogenrutsche', 'Milchstrasse 7'],
-  'Drum and Bass': ['Föhnsturm', 'Amen Ahoi', 'Rollbrett Rita', 'Bassgeige', 'Onkel Basslinie'],
-  Hardstyle: ['Abrissbirgit', 'Kickstarter Karl', 'Mosergeist', 'Hartholz', 'Donnerbalken'],
-  Deutschrap: ['Yung Zwetschke', 'Mc Semmel', 'Plan Zeh', 'Kapuzen Klaus', 'Die Hausmeisterin', 'Kleiner Brauner', 'Blockflöte 4020', 'Pfandflasche'],
-  Rap: ['Rage Rosi', 'Lil Leberkas', 'Blackout Benni', 'Sirenenkind', 'Kid Kaputt', 'Blechdach'],
-  Afrobeats: ['Ada Ananas', 'Kola Komet', 'Savanna Späti', 'Glühwürm', 'Palmwein Paul'],
-  Pop: ['Lilli Lametta', 'Gloss Gloria', 'Kaugummi Katja', 'Frau Hofrat', 'Lack und Liebe', 'Spiegelei'],
-  Hyperpop: ['Cyberkeks', 'Handy Mandy', 'Pixelprinzessin', 'Diskobert', 'Kaltwelle Kevin'],
-  Indie: ['Fahrrad ohne Licht', 'Nasse Haare', 'Sommer am Damm', 'Ruhetag Montag', 'Kuschelkurve', 'Zimmer mit Aussicht'],
-  Latin: ['Limón y Linz', 'Calle Kartoffel', 'Señorita Sauer', 'Tropico Toni', 'Mango Mafia'],
+  Techno: ['Tilda Rook', 'Ivo Tarn', 'Distrikt 40', 'Lene Astor', 'Mirel Voss', 'Ansa Kold'],
+  'Hard Techno': ['Rhea Volt', 'FRKTN', 'Dasha Rauh', 'Hexa 909', 'Tara Volk', 'Skadi K', 'Nika Stahl'],
+  House: ['Nino Lazare', 'Casa Milu', 'Mina Solei', 'Fior & Blake', 'Otis Marlo', 'Salon Riva'],
+  'Afro House': ['Idris Vela', 'Sahel Drive', 'Zuri Anoma', 'Nuru Vale', 'Tembo Lane', 'Nalani Sol'],
+  Trance: ['Kira Halo', 'Luma 99', 'Trixie Vega', 'Yuki Aurel', 'Iris Delay'],
+  'Drum and Bass': ['Low Harbour', 'Tessa Flux', 'Juno Breaks', 'Mako Reeve', 'Kestrel & Roe', 'Nite Drift'],
+  Hardstyle: ['Obsidian Rush', 'Hardveil', 'Titanox', 'Kickfury', 'Raw Tempest', 'Maxx Torque'],
+  Deutschrap: ['Yuna Blau', 'Niko44', 'Levi Nacht', 'Selin Roh', 'Sami 4020', 'Lio Kante', 'Tarek Blanco', 'Nura Leon'],
+  Rap: ['Kid Ozon', 'Zay Chrome', 'Lil Komet', 'Deadline Boy', 'Ozzy Slate', 'Sad Milo', 'Viper SZN'],
+  Afrobeats: ['Ada Lumi', 'Kola Rayne', 'Temi Gold', 'Bayo Lux', 'Tolu Skye'],
+  Pop: ['Nela June', 'Romy Fern', 'Lilly Arden', 'Lotte Lenz', 'Ella Morgen', 'Frida Vale'],
+  Hyperpop: ['Glosskid', 'Pixie404', 'Cherry Modem', 'bbyglitch', 'Softboy.zip', '2hot2cry'],
+  Indie: ['Hotel Minerva', 'Letzte Tram', 'Paula im Regen', 'Lido Blau', 'Novembersonne', 'Balkon Nord', 'Kino Apollo'],
+  Latin: ['La Mireya', 'Dalia Fuego', 'Tito Brisa', 'Luna Carmin', 'Mar y Neon'],
 }
 export const ALLE_NAMEN = [...new Set(Object.values(NAMEN).flat())].sort((a, b) => a.localeCompare(b, 'de'))
 

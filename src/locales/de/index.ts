@@ -123,7 +123,7 @@ export const de = {
     preis: 'Der Eintritt kostet', zehn: '10 €',
     p1: 'Die ersten zehn kommen gratis hinein', p1t: 'Das gilt für die ersten zehn Buchungen, sobald der Abend fix ist.',
     p2: 'Creators kommen gratis hinein', p2t: 'Hast du das Line-up gebaut, zahlst du nichts und darfst neun Leute auf die Gästeliste setzen.',
-    p3: 'Gebucht wird vorher', p3t: 'An der Tür gibt es keine Tickets. Buchen geht bis zum Vortag um 23:59 Uhr.',
+    p3: 'Nur für Mitglieder', p3t: 'Plätze buchen können nur Mitglieder von Creators, bis zum Vortag um 23:59 Uhr. Wer kein Mitglied ist, braucht eine Einladung.',
     fragen: 'Was du vorher wissen willst',
     f1: 'Treten die Artists selbst auf?', a1: 'Nein. Ein DJ legt ihre Musik auf. Die Artists sind nicht vor Ort und haben mit Creators nichts zu tun. Das steht auch auf jedem Plakat.',
     f2: 'Was passiert bei weniger als {{ziel}} Stimmen?', a2: 'Am Stichtag bekommt das beliebteste Line-up den Abend, wenn mindestens 60 Leute dabei sind. Die anderen nehmen ihre Stimmen zum nächsten freien Samstag mit.',

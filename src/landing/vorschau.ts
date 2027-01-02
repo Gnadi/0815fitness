@@ -15,7 +15,7 @@ export function rahmen() {
   }
   document.addEventListener('click', (e) => {
     const k = e.target instanceof Element ? e.target.closest('a, button') : null
-    if (k?.matches('a[data-demo], .l-form button')) { e.preventDefault(); void auf() }
+    if (k?.matches('a[data-demo], .l-held button')) { e.preventDefault(); void auf() }
     if (k?.getAttribute('href') === SEITEN.start) { e.preventDefault(); zu() }
   })
   feld?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); void auf() } })

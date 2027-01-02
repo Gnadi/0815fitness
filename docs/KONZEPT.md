@@ -131,6 +131,8 @@ damit eine Änderung sofort gilt.
 |---|---|
 | `/` | Landingpage: Ein Plakat entsteht beim Scrollen, sammelt Stimmen und wird zum Abend. Wer einen Namen eintippt, nimmt ihn in die Demo mit |
 | `/demo` | Idee in einem Satz, beliebte Plakate, nächste Nacht, drei Schritte |
+| `/warteliste` | Bestätigung nach dem Klick in der E-Mail |
+| `/datenschutz` | Impressum und Datenschutz der Website |
 | `/investoren` | Seite für Investoren mit Rechner. Nicht verlinkt, `noindex` |
 | `/erstellen` | Plakat live, daneben oder darunter das Formular |
 | `/plakatwand` | alle offenen Line-ups, sortieren und nach Genre filtern |
@@ -138,7 +140,7 @@ damit eine Änderung sofort gilt.
 | `/ich` | Pass, Tickets, eigene Plakate, Konto |
 | `/einlass` | Scanner, Namenssuche, Zähler, Gästeliste |
 | `/club` | Freigaben, Termine, Partys, Mitglieder, Einstellungen |
-| `/so-gehts`, `/impressum`, `/datenschutz`, `/teilnahme` | Erklärung und Rechtstexte |
+| `/so-gehts`, `/teilnahme` | Erklärung und Teilnahmebedingungen |
 
 Alles ab `/erstellen` liegt zurzeit unter `/demo/…`. Alte Adressen leiten dorthin weiter.
 

@@ -26,6 +26,8 @@ Klickbar im Browser, mit erfundenen Artists und Mitgliedern, ohne Konto und ohne
 - [x] Rolle wechseln: Creator, Gast, Einlass, Betreiber
 - [x] Regeln in `src/shared/` mit Tests: eine Stimme pro Person, Ziel löst einmal aus, Anmeldeschluss samt Zeitumstellung, letzter Platz mit +1, 4 bis 8 Artists, Pflichthinweis auf jedem Plakat
 - [x] Landingpage auf `/`, Demo unter `/demo`, Seite für Investoren unter `/investoren`
+- [x] Warteliste mit Bestätigung per E-Mail
+- [ ] Warteliste einschalten: Angaben, Brevo und Schlüssel, siehe [Anleitung](WARTELISTE.md)
 - [ ] Impressum, Kontakt und Team, bevor die Seiten verschickt werden (Angaben von Johannes)
 
 **Danach entscheiden wir gemeinsam**, ob und wie es mit echten Konten weitergeht.

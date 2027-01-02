@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { uhr } from '../bausteine/zeitText'
-import { BETREIBER, SEITEN } from '../config/betreiber'
+import { BETREIBER, SEITEN, VORSCHAU, WARTELISTE } from '../config/betreiber'
 import { NACHTSCHICHT } from '../demo/beispiele'
 import { t } from '../locales'
 import { Marke } from '../marke/Marke'
@@ -49,7 +49,7 @@ export function Abend({ name = '' }: { name?: string }) {
   return <>{timetable(lineup(name).artists, DATUM, '21:00', '03:00').map((b) => <li key={b.artist.name} className={b.artist.headliner ? 'l-haupt' : ''}><time>{uhr(b.von)}</time><span>{b.artist.name}</span></li>)}</>
 }
 
-const farben = (() => {
+export const farben = (() => {
   const f = palette(NACHTSCHICHT.stil, NACHTSCHICHT.farbe)
   return { '--grund': f.grund, '--laut': f.laut, '--dunkel': f.tinte } as CSSProperties
 })()
@@ -72,7 +72,7 @@ export function Landing() {
                   <button type="submit" className="knopf">{t('landing.demo')}</button>
                 </div>
               </form>
-              <p className="klein">{t('landing.stand')}</p>
+              <p className="klein">{t('landing.stand')}{WARTELISTE && <> <a href="#warteliste">{t('landing.zur_liste')}</a></>}</p>
             </section>
             <div className="l-plakat"><div className="l-stapel" data-insel="plakat"><Stapel /></div></div>
             <ol className="l-schritte">
@@ -93,12 +93,28 @@ export function Landing() {
 
         <section className="l-preis">
           <h2>{t('landing.preis')} <span>{t('landing.zehn')}</span></h2>
-          <ul>{([1, 2, 3] as const).map((k) => <li key={k}><h3>{t(`landing.p${k}`)}</h3><p>{t(`landing.p${k}t`)}</p></li>)}</ul>
+          <ul>{([1, 2, 3] as const).map((k) => <li key={k}><h3>{t(`landing.p${k}`)}</h3><p>{t(`landing.p${k}t`)}</p>{k === 3 && WARTELISTE && <p><a href="#warteliste">{t('landing.zur_liste')}</a></p>}</li>)}</ul>
         </section>
+
+        {WARTELISTE && <section className="l-liste" id="warteliste">
+          <h2>{t('liste.titel')}</h2>
+          <p>{t('liste.text', { ort: BETREIBER.ort })}</p>
+          <form action="/api/warteliste" method="post" className="l-form" data-warteliste>
+            <label htmlFor="mail">{t('liste.feld')}</label>
+            <div>
+              <input id="mail" name="mail" type="email" required maxLength={254} autoComplete="email" enterKeyHint="send" placeholder={t('liste.beispiel')} />
+              <button type="submit" className="knopf">{t('liste.knopf')}</button>
+            </div>
+            {/* Für Menschen unsichtbar. Programme füllen es aus und verraten sich damit. */}
+            <label className="l-falle" aria-hidden="true">{t('liste.falle')}<input name="website" tabIndex={-1} autoComplete="off" /></label>
+          </form>
+          <p className="l-meldung" role="status" tabIndex={-1} hidden />
+          <p className="klein">{t('liste.info')} {!VORSCHAU && <a href="/datenschutz">{t('liste.recht')}</a>}</p>
+        </section>}
 
         <section className="l-fragen">
           <h2>{t('landing.fragen')}</h2>
-          <div>{([1, 2, 3, 4, 5, 6] as const).map((k) => <details key={k} open={k === 1}><summary>{t(`landing.f${k}`, { ziel: ZIEL })}</summary><p>{t(`landing.a${k}`, { ort: BETREIBER.ort })}</p></details>)}</div>
+          <div>{([1, 2, 3, 4, 5, 6] as const).map((k) => <details key={k} open={k === 1}><summary>{t(`landing.f${k}`, { ziel: ZIEL })}</summary><p>{t(k === 6 && WARTELISTE ? 'landing.a6_liste' : `landing.a${k}`, { ort: BETREIBER.ort })}</p></details>)}</div>
         </section>
 
         <section className="l-schluss">
@@ -107,7 +123,7 @@ export function Landing() {
           <a className="knopf knopf-gross" href={SEITEN.demo} data-demo>{t('landing.demo')}</a>
         </section>
       </main>
-      <footer className="l-fuss"><p>{t('landing.fuss')}</p></footer>
+      <footer className="l-fuss"><p>{t('landing.fuss')}{WARTELISTE && !VORSCHAU && <> <a href="/datenschutz">{t('liste.recht')}</a></>}</p></footer>
     </div>
   )
 }

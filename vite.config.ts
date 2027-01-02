@@ -19,7 +19,8 @@ function seiten(): Plugin {
     const url = req.url ?? '/'
     if (ALT.test(url)) { res.writeHead(307, { Location: `/demo${url}` }).end(); return }
     if (/^\/demo(\/[^.]*)?(\?|$)/.test(url)) req.url = '/demo/index.html'
-    if (/^\/investoren(\?|$)/.test(url)) req.url = '/investoren/index.html'
+    const eigene = /^\/(investoren|warteliste|datenschutz)(?=\?|$)/.exec(url)
+    if (eigene) req.url = `/${eigene[1]}/index.html`
     weiter()
   }
   return { name: 'seiten', configureServer: (s) => { s.middlewares.use(um) }, configurePreviewServer: (s) => { s.middlewares.use(um) } }
@@ -29,6 +30,6 @@ export default defineConfig(({ mode }) => ({
   appType: 'mpa',
   plugins: [react(), seiten(), vorbau()],
   preview: { headers: kopfzeilen },
-  build: { rollupOptions: { input: mode === 'vorschau' ? ['index.html'] : ['index.html', 'demo/index.html', 'investoren/index.html'] } },
-  test: { environment: 'node', include: ['src/**/*.test.{ts,tsx}'] },
+  build: { rollupOptions: { input: mode === 'vorschau' ? ['index.html'] : ['index.html', 'demo/index.html', 'investoren/index.html', 'warteliste/index.html', 'datenschutz/index.html'] } },
+  test: { environment: 'node', include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'] },
 }))

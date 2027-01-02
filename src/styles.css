@@ -327,7 +327,9 @@ details p { padding-bottom: 14px; }
   .griff { width: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after { transition: none !important; }
+  /* Die Landingpage regelt das selbst, dort wechseln die Bilder nur beim Scrollen. */
+  :not(.landing *), :not(.landing *)::before, :not(.landing *)::after { animation: none !important; }
 }
 @media print {
   .kopf, .demo, .fuss, .tuer > :not(.druckliste) { display: none !important; }

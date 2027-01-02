@@ -21,6 +21,7 @@ npm run preview  # wie online, mit denselben Headern
 
 - [Konzept](docs/KONZEPT.md): Idee, Einwände, Entscheidungen, Statuswechsel, Datenmodell, Rechte, Seiten
 - [Plan](docs/PLAN.md): Phasen als Checkliste
+- [Warteliste](docs/WARTELISTE.md): Brevo und Vercel einrichten
 - [Recherche](docs/RECHERCHE.md): Plakate aktueller Festivals und was wir daraus machen
 - [Quellen](docs/QUELLEN.md): Schriften und Bilder
 

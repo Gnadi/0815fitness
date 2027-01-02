@@ -23,3 +23,21 @@ if (feld) {
   // Beim Zurückblättern füllt der Browser das Feld wieder aus.
   if (feld.value) neu()
 }
+
+// Mit offener Tastatur ist auf dem Handy wenig Platz. Der Knopf soll trotzdem zu sehen sein.
+for (const form of document.querySelectorAll<HTMLFormElement>('.l-form')) {
+  const zeige = () => { if (form.contains(document.activeElement)) form.scrollIntoView({ block: 'nearest' }) }
+  window.addEventListener('resize', zeige)
+  form.addEventListener('focusin', () => window.setTimeout(zeige, 350))
+}
+
+const liste = document.querySelector<HTMLFormElement>('form[data-warteliste]')
+if (liste) {
+  const sende = (e: Event) => { e.preventDefault(); void import('./warteliste').then((m) => m.sende(liste)) }
+  liste.addEventListener('submit', sende)
+  // Im fremden Rahmen kommt „submit“ nicht immer an.
+  if (VORSCHAU) {
+    liste.querySelector('button')!.addEventListener('click', sende)
+    liste.addEventListener('keydown', (e) => { if (e.key === 'Enter') sende(e) })
+  }
+}

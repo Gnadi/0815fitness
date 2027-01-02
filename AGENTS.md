@@ -11,7 +11,7 @@ Regeln: `docs/KONZEPT.md`. Phasen: `docs/PLAN.md`. Gerade gibt es nur die Websit
 - **Die Seite ist weiß, Farbe kommt vom Plakat** über `farbenVon()`. Keine eigenen Akzentfarben erfinden.
 - **Das Logo zeichnet nur `src/marke/marke.ts`.** Jeder Buchstabe ist ein Plakat, seine Breite folgt der Länge des Namens an derselben Stelle im Line-up (`breitenVon`). Ohne Line-up gilt
   die Grundform. Es ist immer einfarbig. Nach Änderungen `node scripts/logo/bauen.ts` laufen lassen, das schreibt Symbol und Dateien in `docs/logo/`.
-- **Drei Seiten, drei Einstiege:** Landingpage (`/`, `src/landing/`), Demo (`/demo`, `src/main.tsx` und `src/demo/`) und Investorenseite (`/investoren`, `src/investoren/`). Alles unter `/demo/` führt in die
+- **Drei Seiten, drei Einstiege:** Landingpage (`/`, `src/landing/`), Demo (`/demo`, `src/starten.tsx` und `src/demo/`) und Investorenseite (`/investoren`, `src/investoren/`). Alles unter `/demo/` führt in die
   App. Weiterleitungen und Rewrites stehen in `vercel.json` und für den eigenen Rechner noch einmal in `vite.config.ts`, beides muss zusammenpassen.
 - **Die Landingpage kommt als fertiges HTML.** `scripts/landing/vorbau.ts` baut sie beim Build aus `Landing.tsx`. React lädt erst, wenn jemand einen Namen eintippt. Breiten von Texten stehen in `masse.json`. Nach Änderungen an
   Plakaten, Logo, Schriften oder Namen auf der Landingpage `node scripts/landing/messen.ts` laufen lassen, sonst bricht der Build ab.

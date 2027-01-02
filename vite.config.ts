@@ -25,10 +25,10 @@ function seiten(): Plugin {
   return { name: 'seiten', configureServer: (s) => { s.middlewares.use(um) }, configurePreviewServer: (s) => { s.middlewares.use(um) } }
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   appType: 'mpa',
   plugins: [react(), seiten(), vorbau()],
   preview: { headers: kopfzeilen },
-  build: { rollupOptions: { input: ['index.html', 'demo/index.html', 'investoren/index.html'] } },
+  build: { rollupOptions: { input: mode === 'vorschau' ? ['index.html'] : ['index.html', 'demo/index.html', 'investoren/index.html'] } },
   test: { environment: 'node', include: ['src/**/*.test.{ts,tsx}'] },
-})
+}))

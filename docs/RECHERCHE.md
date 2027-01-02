@@ -26,7 +26,7 @@
 | Tor | Ein Tor aus Licht, darin der Name der Nacht |
 | Aura | Weiche Lichter und kleingeschriebene Namen |
 
-Die Artists in den Beispieldaten stammen aus den Line-ups 2025 bis 2027 dieser Festivals und aus ihrem Umfeld.
+Die Artists in der Demo sind erfunden. Ihre Mischung aus Rap, Pop, Techno und Bass folgt den Line-ups 2025 bis 2027 dieser Festivals. Auch die Namen selbst sollen auf so einem Plakat nicht auffallen. Am 2. Jänner 2027 gab es bei Deezer und Apple Music keinen Act, der genauso heißt.
 
 # Recherche: Logo
 

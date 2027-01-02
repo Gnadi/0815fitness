@@ -1,11 +1,11 @@
 # Creators: Konzept
 
-> Stand: 31. Dezember 2026, mit Showcase. **F1** bis **F4** hat Johannes entschieden, **F5** bis **F8** sind offen. Bis dahin gilt die Empfehlung als Annahme.
+> Stand: 2. Jänner 2027, mit Website und Demo. **F1** bis **F4** hat Johannes entschieden, **F5** bis **F8** sind offen. Bis dahin gilt die Empfehlung als Annahme.
 
 ## Idee
 
 Du denkst dir dein eigenes kleines Festival aus: 4 bis 8 Artists, ein Name, ein Plakat. Gefällt es genug Leuten, findet es statt, eine Nacht
-lang, in einem Club ohne Handys. Du bist der Creator dieser Party, und die Leute im Raum mögen dieselbe Musik wie du.
+lang, in einem echten Club. Du bist der Creator dieser Party, und die Leute im Raum mögen dieselbe Musik wie du.
 
 Jede Entscheidung wird daran gemessen, ob sie dieses Gefühl stärkt. Das Plakat ist deshalb der Mittelpunkt: Es entsteht beim Tippen, sammelt die
 Stimmen, wird geteilt und hängt am Ende im Club.
@@ -24,8 +24,6 @@ Farben des Plakats. Ist der Abend fix, klebt auf dem Plakat der Sticker „Finde
 | **Gratis heißt, viele kommen nicht.** | Nach dem Anmeldeschluss rückt niemand nach. Leere Plätze bleiben leer, obwohl Leute auf der Warteliste stehen. | Zwei Tage vorher fragt eine E-Mail „Bist du noch dabei?“ mit Abmelden per Klick. Bis zum Anmeldeschluss rückt die Warteliste nach. Die E-Mail an Weggebliebene bleibt freundlich |
 | **Vier Artists sind wenig Musik.** | Bei sechs Stunden sind das 90 Minuten pro Artist, bei acht noch 45. Viele jüngere Acts haben keine 45 Minuten, die eine Tanzfläche halten. | Remixe, Features und Nebenprojekte zählen dazu, oder Artists teilen sich Blöcke. Vorab an einem Testabend ausprobieren (**F6**) |
 | **Das Plakat sieht nach Live-Konzert aus.** | Wer den Künstler erwartet, ist enttäuscht. Namen von Künstlern in der Werbung können rechtlich heikel sein. | „Die Musik von:“ und „Aufgelegt, keine Live-Auftritte“ sind fester Teil jedes Plakats. Vor dem echten Start prüft das eine Anwältin oder ein Anwalt |
-| **Ohne Handys gibt es keine Fotos zum Teilen.** | Jede andere Party wirbt mit Videos ihrer Gäste, diese nicht. | Das Plakat ist die Werbung. Dazu Einwegkameras oder ein Fotoeck, die Bilder kommen Tage später auf die Seite der Nacht |
-| **Das Handy ist auch Geldtasche, Fahrkarte und Treffpunkt.** | Kein Zahlen mit dem Handy an der Bar, kein „Wo bist du?“, kein Taxi. | Karte oder Bargeld ansagen, Uhr und Timetable groß im Club aufhängen, ein Handy-Eck beim Ausgang (**F8**) |
 | **Mit mehreren E-Mail-Adressen kann man sich eine Party erstimmen.** | Eine gefälschte Abstimmung kostet den Club einen Abend. | Adressen mit `+` zählen als eine, Konten und Aufrufe sind gedrosselt, der Betreiber sieht Auffälligkeiten, bevor er ein Datum setzt |
 | **Jemand reicht Rechtsrock oder einen beleidigenden Namen ein.** | Das Plakat steht sofort öffentlich unter dem Namen des Clubs. | Der Betreiber gibt jedes Line-up frei, bevor es sichtbar wird (**F5**) |
 
@@ -35,6 +33,17 @@ Farben des Plakats. Ist der Abend fix, klebt auf dem Plakat der Sticker „Finde
 - **Dein Plakat hängt im Club.** Von jeder gespielten Nacht bleibt eines an der Wand, der Creator nimmt eines mit Unterschriften der Gäste heim.
 - **Du drückst auf Start.** Der Creator spielt den ersten Song der Nacht an.
 - **„Von Anfang an dabei“:** Die ersten 20 Stimmen dürfen, wenn sie zustimmen, mit Namen klein auf dem Plakat stehen.
+
+## Handyfreie Nächte kommen später
+
+Am Anfang sind Handys erlaubt. Das hat Johannes am 1. Jänner 2027 entschieden. Videos der Gäste machen das Format bekannt, und der Aufwand am Eingang bleibt klein.
+
+Nach den ersten Abenden kommt „handyfrei“ als Wahl beim Line-up dazu. Der Creator kreuzt es an, es steht sichtbar beim Plakat, und die Leute stimmen über den ganzen Abend samt dieser Regel
+ab. So zeigt sich, ob es mehr Stimmen bringt. Vorher zu klären:
+
+- Taschen oder Schließfächer, und wer haftet für verwahrte Handys
+- Fotos: Einwegkameras oder ein Fotoeck, die Bilder kommen später auf die Seite der Nacht
+- Zahlen mit Karte oder bar, Uhr und Timetable groß im Club, ein Handy-Eck beim Ausgang und eine Telefonnummer für Notfälle
 
 ## Fragen
 
@@ -49,7 +58,7 @@ F1 bis F4 sind entschieden wie empfohlen. F5 bis F8 sind offen, bis zur Antwort 
 | **F5** | Prüft der Betreiber Line-ups vor oder nach dem Veröffentlichen? | Vorher. Der Auftrag kennt „abgelehnt“, aber keinen Zustand davor, deshalb kommt `eingereicht` dazu |
 | **F6** | Läuft streng nur die Musik der Artists? | Ja, Remixe und Features zählen dazu |
 | **F7** | Ab welchem Alter? | Ab 18, bestätigt beim Registrieren und mit Ausweis am Einlass |
-| **F8** | Wie viele Leute passen hinein, an welchen Tagen ist offen, wie werden Handys verwahrt, wie zahlt man an der Bar? | Für den Showcase erfundene Werte: 150 Plätze, Samstag, 21 bis 3 Uhr |
+| **F8** | Wie viele Leute passen hinein, an welchen Tagen ist offen, wie zahlt man an der Bar? | Für den Showcase erfundene Werte: 150 Plätze, Samstag, 21 bis 3 Uhr |
 
 ## Statuswechsel
 
@@ -120,14 +129,20 @@ damit eine Änderung sofort gilt.
 
 | Adresse | Inhalt |
 |---|---|
-| `/` | Idee in einem Satz, beliebte Plakate, nächste Nacht, drei Schritte |
+| `/` | Landingpage: Ein Plakat entsteht beim Scrollen, sammelt Stimmen und wird zum Abend. Wer einen Stil antippt, färbt die Seite um. Wer einen Namen eintippt, nimmt ihn in die Demo mit |
+| `/demo` | Idee in einem Satz, beliebte Plakate, nächste Nacht, drei Schritte |
+| `/warteliste` | Bestätigung nach dem Klick in der E-Mail |
+| `/datenschutz` | Impressum und Datenschutz der Website |
+| `/investoren` | Seite für Investoren mit Rechner. Nicht verlinkt, `noindex` |
 | `/erstellen` | Plakat live, daneben oder darunter das Formular |
 | `/plakatwand` | alle offenen Line-ups, sortieren und nach Genre filtern |
 | `/nacht/:id` | eine Nacht von der Abstimmung bis zum Rückblick: „Bin dabei“, teilen, Timetable, Anmeldung, Ticket. Der geteilte Link bleibt so immer derselbe |
 | `/ich` | Pass, Tickets, eigene Plakate, Konto |
 | `/einlass` | Scanner, Namenssuche, Zähler, Gästeliste |
 | `/club` | Freigaben, Termine, Partys, Mitglieder, Einstellungen |
-| `/so-gehts`, `/impressum`, `/datenschutz`, `/teilnahme` | Erklärung und Rechtstexte |
+| `/so-gehts`, `/teilnahme` | Erklärung und Teilnahmebedingungen |
+
+Alles ab `/erstellen` liegt zurzeit unter `/demo/…`. Alte Adressen leiten dorthin weiter.
 
 ## Plakat
 
@@ -141,10 +156,10 @@ groß wie möglich, die übrigen Zeilen nach unten kleiner. Der Hinweis „Aufge
 - **Zuerst ein Showcase** ohne Firebase, mit Beispieldaten im Browser. Die Regeln (Stimmen, Fristen, Plätze) entstehen dabei schon als reine, getestete Module in `src/shared/` und werden später von den Functions benutzt.
 - **Englisch kommt nach dem Showcase.** Texte liegen von Anfang an in `src/locales/de`, übersetzt wird, wenn sie sich nicht mehr täglich ändern.
 - **Aussehen:** Der Auftrag wollte 90er-Flyer. Johannes hat das am 31. Dezember auf aktuelle Festivals geändert.
-- **Echte Namen aktueller Artists** in den Beispieldaten statt erfundener. Dafür steht der Showcase auf `noindex`, ist sichtbar als solcher markiert und sagt im Fuß, dass keine Verbindung besteht.
+- **Erfundene Artists:** Zwischendurch standen echte Namen in den Beispieldaten. Seit 2. Jänner sind alle erfunden, weil die Website öffentlich erreichbar ist und für die Idee wirbt.
 - **Neu dazu:** Status `eingereicht`, Termine, Crew, Vorsprung für Stimmen, Mindestalter, Erinnerung zwei Tage vorher. Alles davon hängt an den Fragen oben.
 
 ## Vor dem echten Start zu klären (Johannes)
 
-Musiklizenz (AKM) und Anmeldung der Veranstaltungen, Verwendung von Künstlernamen, zulässige Personenzahl, Haftung für verwahrte Handys, Jugendschutz,
+Musiklizenz (AKM) und Anmeldung der Veranstaltungen, Verwendung von Künstlernamen, zulässige Personenzahl, Jugendschutz,
 Impressum und Datenschutz, endgültiger Name und Domain.

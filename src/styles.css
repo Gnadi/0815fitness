@@ -1,4 +1,4 @@
-/* Die Seite selbst ist weiß mit dunkler Schrift. Farbe kommt immer vom Plakat: --grund und --laut setzt farbenVon(). */
+/* Die Demo ist weiß mit dunkler Schrift, die Landingpage farbig (landing.css). Farbe kommt immer vom Plakat: --grund und --laut setzt farbenVon(). */
 :root {
   --tinte: #16081f; --leise: #5d5266; --linie: #dcd7e2; --flaeche: #f3f1f6; --blau: #3a2bff;
   --rand: clamp(16px, 4vw, 48px); --demo: 104px;
@@ -256,7 +256,7 @@ details p { padding-bottom: 14px; }
 .fuss { padding: 28px var(--rand) 32px; border-top: 2px solid var(--linie); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; font-size: 0.92rem; }
 .fuss p:last-child { display: flex; gap: 20px; }
 
-/* Steuerung des Showcase, gehört nicht zur App */
+/* Steuerung der Demo, gehört nicht zur App */
 .demo { position: fixed; inset: auto 0 0; z-index: 20; background: #2c2732; color: #fff; padding: 10px var(--rand) calc(10px + env(safe-area-inset-bottom)); font-size: 0.92rem; }
 .demo-innen { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 22px; align-items: center; max-width: 1400px; margin: 0 auto; }
 .demo-satz { font-weight: 600; font-size: 1.05rem; line-height: 1.25; }
@@ -298,7 +298,7 @@ details p { padding-bottom: 14px; }
   .demo-innen { grid-template-columns: minmax(0, 1fr) auto; gap: 7px 10px; }
   .demo-uhr { display: contents; }
   .demo-uhr span { grid-column: 1 / 3; grid-row: 1; font-size: 0.78rem; line-height: 1.1; color: #cfc8d8; margin: 0; }
-  .demo-uhr span::before { content: 'Showcase, '; }
+  .demo-uhr span::before { content: 'Demo, '; }
   .demo-satz { font-size: 0.95rem; grid-row: 2; }
   .demo-weiter { grid-row: 2; }
   .demo-rollen { grid-column: 1; grid-row: 3; }
@@ -327,7 +327,9 @@ details p { padding-bottom: 14px; }
   .griff { width: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after { transition: none !important; }
+  /* Die Landingpage regelt das selbst, dort wechseln die Bilder nur beim Scrollen. */
+  :not(.landing *), :not(.landing *)::before, :not(.landing *)::after { animation: none !important; }
 }
 @media print {
   .kopf, .demo, .fuss, .tuer > :not(.druckliste) { display: none !important; }

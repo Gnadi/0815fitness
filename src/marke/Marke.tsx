@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { BETREIBER } from '../config/betreiber'
-import { breitenVon, GRUNDFORM, STAPEL, stapel } from './marke'
+import { breitenVon, GRUNDFORM, STAPEL, stapel, zeile as inZeile, ZEILE_MASS } from './marke'
 
 /** Lässt die Buchstaben zur neuen Breite gleiten. */
 function useGleiten(ziel: readonly number[]): readonly number[] {
@@ -24,8 +24,9 @@ function useGleiten(ziel: readonly number[]): readonly number[] {
   return jetzt
 }
 
-/** Das Logo in der Schriftfarbe. Mit `namen` richten sich die Buchstaben nach dem Line-up. */
-export function Marke({ namen, className }: { namen?: readonly string[]; className?: string }) {
+/** Das Logo in der Schriftfarbe. Mit `namen` richten sich die Buchstaben nach dem Line-up, `zeile` setzt alle acht nebeneinander. */
+export function Marke({ namen, zeile, className }: { namen?: readonly string[]; zeile?: boolean; className?: string }) {
   const breiten = useGleiten(namen ? breitenVon(namen) : GRUNDFORM)
-  return <svg className={className} viewBox={`0 0 ${STAPEL.b} ${STAPEL.h}`} role="img" aria-label={BETREIBER.name}><path fill="currentColor" fillRule="evenodd" d={stapel(breiten)} /></svg>
+  const m = zeile ? ZEILE_MASS : STAPEL
+  return <svg className={className} viewBox={`0 0 ${m.b} ${m.h}`} role="img" aria-label={BETREIBER.name}><path fill="currentColor" fillRule="evenodd" d={(zeile ? inZeile : stapel)(breiten)} /></svg>
 }

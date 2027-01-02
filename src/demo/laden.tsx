@@ -1,10 +1,18 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { mitArtist } from '../seiten/erstellen/regeln'
 import { neueWelt, VERSION } from './daten'
 import { handle, type Aktion, type Welt } from './welt'
 
 const SCHLUESSEL = 'creators-showcase'
 
-function lade(): Welt {
+/** `wunsch` ist ein Name von der Landingpage. Er kommt als Erster auf den Entwurf. */
+function lade(wunsch: string): Welt {
+  const w = gespeichert()
+  const entwurf = mitArtist(w.entwurf, wunsch)
+  return entwurf === w.entwurf ? w : handle(w, { art: 'entwurf', inhalt: entwurf })
+}
+
+function gespeichert(): Welt {
   try {
     const w = JSON.parse(localStorage.getItem(SCHLUESSEL) ?? 'null') as Welt | null
     if (w?.version === VERSION) return w
@@ -14,8 +22,8 @@ function lade(): Welt {
 
 const Kontext = createContext<{ w: Welt; tu: (a: Aktion) => void; vonVorne: () => void } | null>(null)
 
-export function Laden({ children }: { children: ReactNode }) {
-  const [w, setze] = useState(lade)
+export function Laden({ children, wunsch = '' }: { children: ReactNode; wunsch?: string }) {
+  const [w, setze] = useState(() => lade(wunsch))
   useEffect(() => {
     try { localStorage.setItem(SCHLUESSEL, JSON.stringify(w)) } catch { /* ohne Speicher gilt der Stand bis zum Neuladen */ }
   }, [w])

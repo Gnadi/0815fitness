@@ -1,0 +1,169 @@
+/* Landingpage. In älteren Browsern steht überall der fertige Zustand, alles Bewegte beginnt erst unten bei @supports. */
+@property --stimmen { syntax: '<integer>'; inherits: true; initial-value: 150; }
+body:has(.landing) { padding-bottom: 0; }
+.landing { --band: 58px; --platz: calc(100svh - var(--band)); }
+.landing h2 { font-size: clamp(2rem, 4.6vw, 4rem); font-stretch: 118%; letter-spacing: -0.035em; line-height: 1; }
+.landing p { font-size: clamp(1.05rem, 1.6vw, 1.5rem); line-height: 1.42; }
+.landing .klein { font-size: 0.92rem; color: inherit; }
+.landing :focus-visible { outline-color: currentColor; }
+.landing input:focus-visible { outline-color: var(--tinte); }
+
+/* Ein Plakat, ein Band und die Schritte */
+.l-geschichte { position: relative; isolation: isolate; --boden: var(--anfang); --schrift: var(--auf-anfang); background: var(--boden); color: var(--schrift); }
+.l-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr); column-gap: clamp(28px, 6vw, 110px); padding: clamp(18px, 2.4vw, 36px) var(--rand) 0; }
+.l-logo { grid-column: 1 / -1; }
+.l-logo svg { display: block; width: 100%; height: auto; }
+.l-held { display: grid; gap: clamp(14px, 1.8vw, 24px); align-content: start; padding-block: clamp(24px, 3.4vw, 52px) 24px; min-height: calc(var(--platz) - 15.3vw); }
+.landing input { color: var(--tinte); }
+.l-held h1 { font-size: clamp(2.1rem, 5.1vw, 5.2rem); }
+.l-form { display: grid; gap: 8px; max-width: 600px; }
+.l-form[hidden] { display: none; }
+.l-form label { font-weight: 700; font-size: 1.15rem; }
+.l-form > div { display: flex; gap: 8px; }
+.l-form input { flex: 1; min-width: 0; min-height: 60px; }
+.l-form, .l-form input { scroll-margin-block: 14px; }
+.l-form .knopf { flex: none; border-radius: 12px; font-size: 1.05rem; }
+.l-plakat { grid-column: 2; grid-row: 2 / 4; align-self: start; position: sticky; top: 26px; z-index: 2; margin-top: clamp(24px, 3.4vw, 52px); }
+.l-stapel { position: relative; width: min(100%, calc((var(--platz) - 52px) / 1.414)); margin: 0 auto; box-shadow: 0 18px 50px rgb(22 8 31 / 0.28); }
+.l-ebene { display: none; position: absolute; inset: 0; }
+.l-schritte { grid-column: 1; position: relative; z-index: 2; display: grid; gap: clamp(40px, 7vw, 90px); padding-block: clamp(40px, 8vw, 110px); }
+.l-schritte li > div { display: grid; gap: 16px; max-width: 600px; }
+.l-stile { display: grid; gap: 8px; min-height: 150px; align-content: start; }
+.landing .l-stile p { font-weight: 700; }
+.l-stile > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 1vw, 12px); }
+.l-stile button { display: grid; gap: 4px; padding: 0; border: 0; background: none; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.l-stile .plakat { outline: 0 solid currentColor; }
+.l-stile [aria-pressed='true'] .plakat { outline-width: 4px; }
+.l-stile [aria-pressed='true'] span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+
+/* Das Festivalband. Eine Stimme ist ein Faden, 150 füllen die ganze Breite. */
+.l-band { position: relative; z-index: 4; height: var(--band); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--rand); overflow: clip; background: #ece8f1; color: var(--tinte); isolation: isolate; }
+.l-band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--hell); transform-origin: 0 0; transform: scaleX(calc(var(--stimmen) / 150)); }
+.l-band::after { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0.16; background: repeating-linear-gradient(90deg, var(--tinte) 0 1px, transparent 1px calc(100vw / 150)), repeating-linear-gradient(0deg, var(--tinte) 0 1px, transparent 1px 5px); }
+.landing .l-band p { font-weight: 700; font-size: clamp(1.1rem, 1.9vw, 1.5rem); font-stretch: 112%; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.l-zahl::before { counter-reset: n var(--stimmen); content: counter(n); }
+.l-band svg { height: 24px; width: auto; }
+
+.l-nacht, .l-preis, .l-liste, .l-fragen, .l-schluss { padding: clamp(64px, 9vw, 150px) var(--rand); }
+.l-nacht { background: var(--dunkel); color: #fff; display: grid; gap: 18px; }
+.l-nacht h2, .l-nacht .l-haupt { color: var(--hell); }
+.landing .l-hinweis { font-weight: 600; }
+.l-nacht .l-hinweis:first-of-type { margin-top: 24px; }
+.l-zeiten li { display: grid; grid-template-columns: clamp(58px, 15vw, 250px) minmax(0, 1fr); column-gap: 10px; align-items: baseline; padding: clamp(10px, 1.1vw, 18px) 0; border-top: 2px solid #4a3f66; font-size: clamp(1.45rem, 5.2vw, 5rem); font-weight: 700; font-stretch: 112%; letter-spacing: -0.03em; line-height: 1; }
+.l-zeiten span { overflow-wrap: anywhere; }
+.l-zeiten time { font-size: clamp(1rem, 1.7vw, 1.6rem); font-weight: 600; font-stretch: 100%; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.l-zeiten .l-haupt { border-bottom: 2px solid #4a3f66; padding-block: clamp(18px, 2.4vw, 40px); font-size: clamp(2.3rem, 9.4vw, 9.5rem); font-stretch: 125%; }
+
+.l-preis { background: var(--rosa); }
+.l-preis h2 span { display: block; margin-top: 0.06em; font-size: clamp(6rem, 33vw, 33rem); line-height: 0.82; letter-spacing: -0.06em; font-stretch: 125%; white-space: nowrap; margin-left: -0.025em; }
+.l-preis ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px clamp(24px, 5vw, 80px); margin-top: clamp(40px, 6vw, 90px); }
+.l-preis li { display: grid; gap: 8px; align-content: start; }
+.l-preis h3, .l-fragen summary { font-size: clamp(1.25rem, 1.9vw, 1.6rem); }
+
+.l-liste { background: var(--rot); display: grid; gap: clamp(18px, 2.4vw, 32px); }
+.landing .l-liste h2 { font-size: clamp(2.7rem, 11vw, 11rem); line-height: 0.92; }
+.landing .l-liste > p { max-width: 36em; }
+.l-liste .l-form { scroll-margin-block: 14px; }
+.landing .l-meldung { font-weight: 700; max-width: 32em; }
+.landing .l-meldung:focus { outline: none; }
+.l-falle { position: absolute; left: -9999px; }
+
+.l-text { padding: clamp(18px, 2.4vw, 36px) var(--rand) 80px; display: grid; gap: 18px; max-width: 900px; }
+.l-text .l-logo { width: 190px; margin-bottom: clamp(24px, 5vw, 60px); }
+.landing.l-text h1 { font-size: clamp(2.1rem, 5.1vw, 4rem); overflow-wrap: break-word; }
+.landing.l-text h2 { font-size: 1.4rem; letter-spacing: -0.02em; margin-top: 18px; }
+.landing.l-text p { font-size: 1.05rem; max-width: 42em; overflow-wrap: break-word; }
+.l-text .knopf { justify-self: start; }
+/* Ohne JavaScript leitet der Server auf /warteliste#post oder /warteliste#fehler weiter. Ohne Anker kommt man vom Link in der E-Mail. */
+.l-bunt { max-width: none; min-height: 100svh; align-content: start; background: var(--gelb); }
+.l-stand { display: none; gap: 18px; }
+.l-stand:target, .l-text:not(:has(:target)) .l-stand:first-of-type { display: grid; }
+
+.l-fragen { background: var(--gelb); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 32px clamp(28px, 6vw, 110px); align-items: start; }
+.l-fragen details { border-color: var(--tinte); }
+.l-fragen details:last-child { border-bottom: 2px solid var(--tinte); }
+.l-fragen summary { line-height: 1.2; padding-block: 16px; }
+
+.l-schluss { background: var(--grund); color: var(--auf-grund); display: grid; gap: clamp(18px, 2.4vw, 32px); justify-items: start; }
+.landing .l-schluss h2 { font-size: clamp(2.7rem, 11vw, 11rem); line-height: 0.92; }
+.l-schluss .knopf { background: var(--auf-grund); color: var(--grund); border-color: var(--auf-grund); min-height: 72px; padding-inline: 40px; font-size: 1.35rem; }
+.l-fuss { background: var(--grund); color: var(--auf-grund); padding: 0 var(--rand) 36px; }
+.landing .l-fuss p { font-size: 0.92rem; }
+
+/* Niedrige Laptops: Das Eingabefeld soll ohne Scrollen zu sehen sein. */
+@media (min-width: 821px) and (max-height: 760px) {
+  .l-raster { padding-top: 16px; }
+  .l-logo svg { width: min(100%, 165svh); }
+  .l-held { gap: 12px; padding-block: 20px 12px; min-height: 0; }
+  .l-held h1 { font-size: clamp(2rem, 7.6svh, 3.4rem); }
+  .landing .l-held p { font-size: 1.05rem; }
+  .l-form input { min-height: 52px; }
+  .l-plakat { margin-top: 20px; }
+}
+
+@media (max-width: 820px) {
+  .landing { --band: 50px; --hoch: min(43svh, 120vw); }
+  .l-raster { display: block; padding-top: 16px; }
+  .l-held { min-height: 0; padding-block: 22px 26px; }
+  .l-form > div { flex-wrap: wrap; }
+  .l-form input, .l-form .knopf { flex: 1 1 100%; min-height: 54px; }
+  .l-plakat { top: 0; margin: 0 calc(var(--rand) * -1); padding: 14px 0 22px; background: linear-gradient(var(--boden) calc(100% - 22px), transparent); }
+  .l-stapel { width: calc(var(--hoch) / 1.414); box-shadow: none; }
+  .l-schritte { z-index: 1; }
+  .l-band svg { height: 17px; }
+  .l-fragen { grid-template-columns: minmax(0, 1fr); }
+  .l-schluss .knopf { width: 100%; }
+}
+
+@media (max-width: 350px) { .l-band svg { display: none; } }
+
+@supports (animation-timeline: view()) and (timeline-scope: --a) {
+  @media all {
+    .l-band { position: sticky; bottom: 0; }
+    .l-geschichte { timeline-scope: --s2, --s3, --s4, --s5; }
+    .l-schritte { gap: 0; padding-block: 6svh 0; }
+    /* Der Text bleibt kurz neben dem Plakat stehen, während es sich ändert. */
+    .l-schritte li { min-height: 84lvh; padding-bottom: 20svh; }
+    .l-schritte li > div { position: sticky; top: 24svh; }
+    .l-schritte .l-schritt-5 { min-height: 104lvh; }
+    .l-schritt-2 { view-timeline: --s2; }
+    .l-schritt-3 { view-timeline: --s3; }
+    .l-schritt-4 { view-timeline: --s4; }
+    .l-schritt-5 { view-timeline: --s5; }
+
+    /* Jede Ebene wird von unten nach oben abgezogen, darunter kommt der nächste Zustand hervor. */
+    .l-ebene { display: block; animation: abziehen 1ms linear both; }
+    .l-ebene-1 { animation-timeline: --s2; animation-range: cover 30% cover 40%; }
+    .l-ebene-2 { animation-timeline: --s2; animation-range: cover 50% cover 60%; }
+    .l-ebene-3 { animation-timeline: --s3; animation-range: cover 24% cover 34%; }
+    .l-ebene-4 { animation-timeline: --s5; animation-range: cover 20% cover 25%; }
+    .l-fertig .plakat-sticker { transform-box: view-box; animation: sticker 1ms cubic-bezier(0.5, 0, 0.8, 0.5) both; animation-timeline: --s5; animation-range: cover 25% cover 34%; }
+    .l-band { animation: zaehlen 1ms linear both; animation-timeline: --s4; animation-range: cover 32% cover 70%; }
+    /* Die Seite nimmt erst die Farbe des neuen Stils an und mit 150 Stimmen die zweite, laute. */
+    .l-geschichte { animation: zu-grund 1ms linear both, zu-laut 1ms linear forwards; animation-timeline: --s3, --s5; animation-range: cover 24% cover 32%, cover 26% cover 34%; }
+  }
+  @media (max-width: 820px) {
+    /* Beim Tippen bleibt zwischen Feld und Tastatur wenig Platz. Den braucht der Knopf. */
+    .l-geschichte:has(.l-form :focus) .l-band { position: relative; }
+    .l-schritte { padding-block: 4svh 0; }
+    .l-schritte li { min-height: 70lvh; padding-bottom: 12svh; }
+    .l-schritte li > div { top: calc(var(--hoch) + 46px); }
+    .l-schritte .l-schritt-5 { min-height: 84lvh; }
+    .l-band { animation-range: cover 28% cover 62%; }
+  }
+  /* Bei weniger Bewegung wechselt das Plakat an denselben Stellen, aber ohne Übergang und ohne fliegenden Sticker. */
+  @media (prefers-reduced-motion: reduce) {
+    .l-ebene { animation-name: weg; }
+    .l-fertig .plakat-sticker { animation-name: da; }
+    .l-geschichte { animation-timing-function: step-end; }
+  }
+}
+@property --boden { syntax: '<color>'; inherits: true; initial-value: #fff; }
+@property --schrift { syntax: '<color>'; inherits: true; initial-value: #16081f; }
+@keyframes abziehen { from { clip-path: inset(0); } 99% { visibility: visible; } to { clip-path: inset(0 0 100%); visibility: hidden; } }
+@keyframes weg { to { visibility: hidden; } }
+@keyframes da { from { visibility: hidden; } }
+@keyframes zaehlen { from { --stimmen: 0; } to { --stimmen: 150; } }
+@keyframes zu-grund { to { --boden: var(--grund); --schrift: var(--auf-grund); } }
+@keyframes zu-laut { to { --boden: var(--laut); --schrift: var(--auf-laut); } }
+@keyframes sticker { from { opacity: 0; transform: translate(856px, 150px) rotate(50deg) scale(3.2); } 35% { opacity: 1; } to { transform: translate(856px, 150px); } }

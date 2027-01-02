@@ -13,9 +13,9 @@ const Einlass = lazy(() => import('./seiten/Einlass').then((m) => ({ default: m.
 const Club = lazy(() => import('./seiten/Club').then((m) => ({ default: m.Club })))
 const SoGehts = lazy(() => import('./seiten/SoGehts').then((m) => ({ default: m.SoGehts })))
 
-export function App() {
+export function App({ wunsch = '' }: { wunsch?: string }) {
   return (
-    <Laden>
+    <Laden wunsch={wunsch}>
       <Rahmen>
         <Suspense fallback={<div className="warten" />}>
           <Routes>

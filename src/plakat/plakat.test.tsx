@@ -1,7 +1,7 @@
 import { de } from '../locales/de'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { BEISPIELE } from '../demo/daten'
+import { BEISPIELE } from '../demo/beispiele'
 import type { Inhalt } from '../shared/lineup'
 import { FARBEN_JE_STIL, STIL_IDS } from '../shared/stile'
 import { FARBEN, kontrast } from './farben'

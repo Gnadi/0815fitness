@@ -14,6 +14,8 @@ export const SERIFE: Schrift = { familie: 'Instrument Serif', gewicht: 400, weit
 const alle = [['700', 'Special Gothic'], ['400', 'Boldonse'], ['900', 'Anybody'], ['400', 'Instrument Serif']]
 let stand = 0
 let laeuft = false
+/** Lädt alle Schriften der Plakate. */
+export const ladeSchriften = () => Promise.allSettled(alle.map(([g, f]) => document.fonts.load(`${g} 40px "${f}"`, 'AÄš')))
 const hoerer = new Set<() => void>()
 
 /** Zählt hoch, sobald die Schriften da sind. Davor gemessene Breiten wären falsch. 0 heißt: noch nicht geladen. */
@@ -22,7 +24,7 @@ export function useSchriften(): number {
     hoerer.add(h)
     if (!laeuft) {
       laeuft = true
-      Promise.allSettled(alle.map(([g, f]) => document.fonts.load(`${g} 40px "${f}"`, 'AÄš'))).then(() => {
+      ladeSchriften().then(() => {
         vergissMasse()
         stand++
         hoerer.forEach((x) => x())

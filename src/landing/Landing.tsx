@@ -4,16 +4,19 @@ import { BETREIBER, SEITEN, VORSCHAU, WARTELISTE } from '../config/betreiber'
 import { NACHTSCHICHT } from '../demo/beispiele'
 import { t } from '../locales'
 import { Marke } from '../marke/Marke'
-import { palette } from '../plakat/farben'
+import { aufFarbe, kontrast, palette, TINTE } from '../plakat/farben'
 import { Plakat } from '../plakat/Plakat'
 import { GRENZEN, type Inhalt } from '../shared/lineup'
 import { timetable } from '../shared/nacht'
+import { STIL_IDS, type StilId } from '../shared/stile'
 
 // Ein Plakat begleitet die ganze Seite. Die Seite entsteht beim Bauen als fertiges HTML (scripts/landing/vorbau.ts), im
-// Browser läuft davon kein React. Erst wenn jemand einen Namen eintippt, zeichnet lebendig.tsx die drei Inseln neu.
+// Browser läuft davon kein React. Erst wenn jemand einen Namen eintippt oder bei den Stilen ankommt, zeichnet lebendig.tsx die Inseln neu.
 
 const DATUM = '2027-04-17'
 const ZIEL = 150
+/** So sieht das Plakat aus, bis der Stil dran ist. */
+const ANFANG: StilId = 'haende'
 
 /** Das Line-up der Seite, mit dem eingetippten Namen als Headliner. */
 function lineup(name: string): Inhalt {
@@ -22,21 +25,36 @@ function lineup(name: string): Inhalt {
   return { ...NACHTSCHICHT, crew: [''], artists: [{ name: neu || NACHTSCHICHT.artists[0].name, headliner: true }, ...rest] }
 }
 
-/** Das Plakat in jedem Zustand. Das fertige liegt unten, die früheren darüber und verschwinden beim Scrollen der Reihe nach. */
-export function Stapel({ name = '' }: { name?: string }) {
-  const i = lineup(name)
+/**
+ * Das Plakat in jedem Zustand. Das fertige liegt unten, die früheren darüber und verschwinden beim Scrollen der Reihe nach.
+ * Von selbst wechselt der Stil nur einmal. Hat jemand einen ausgesucht, gilt er von Anfang an.
+ */
+export function Stapel({ name = '', stil }: { name?: string; stil?: StilId }) {
+  const fertig: Inhalt = { ...lineup(name), ...(stil && { stil, farbe: 0 }) }
+  const anfang: Inhalt = { ...fertig, stil: stil ?? ANFANG, farbe: 0 }
   const frueher: Inhalt[] = [
-    { ...i, stil: 'haende', farbe: 0, titel: '', artists: i.artists.slice(0, 1) },
-    { ...i, stil: 'haende', farbe: 0, titel: '', artists: i.artists.slice(0, 3) },
-    { ...i, stil: 'haende', farbe: 0 },
-    { ...i, stil: 'chrom', farbe: 0 },
-    { ...i, stil: 'tor', farbe: 0 },
-    i,
+    { ...anfang, titel: '', artists: fertig.artists.slice(0, 1) },
+    { ...anfang, titel: '', artists: fertig.artists.slice(0, 3) },
+    anfang,
+    fertig,
   ]
   return (
     <>
-      <Plakat inhalt={i} datum={DATUM} findetStatt className="l-fertig" />
+      <Plakat inhalt={fertig} datum={DATUM} findetStatt className="l-fertig" />
       {frueher.map((x, k) => <div key={k} className={`l-ebene l-ebene-${k + 1}`} aria-hidden="true"><Plakat inhalt={x} /></div>).reverse()}
+    </>
+  )
+}
+
+/** Die fünf Stile zum Antippen. Kommt erst beim Hinscrollen dazu, damit die Bilder der Stile nicht jeder laden muss. */
+export function Stile({ name = '', stil = NACHTSCHICHT.stil, waehle }: { name?: string; stil?: StilId; waehle: (s: StilId) => void }) {
+  const i = lineup(name)
+  return (
+    <>
+      <p id="stile">{t('landing.stile')}</p>
+      <div role="group" aria-labelledby="stile">
+        {STIL_IDS.map((s) => <button key={s} type="button" aria-pressed={s === stil} onClick={() => waehle(s)}><Plakat inhalt={{ ...i, stil: s, farbe: 0 }} /><span>{t(`stil.${s}`)}</span></button>)}
+      </div>
     </>
   )
 }
@@ -49,14 +67,22 @@ export function Abend({ name = '' }: { name?: string }) {
   return <>{timetable(lineup(name).artists, DATUM, '21:00', '03:00').map((b) => <li key={b.artist.name} className={b.artist.headliner ? 'l-haupt' : ''}><time>{uhr(b.von)}</time><span>{b.artist.name}</span></li>)}</>
 }
 
-export const farben = (() => {
-  const f = palette(NACHTSCHICHT.stil, NACHTSCHICHT.farbe)
-  return { '--grund': f.grund, '--laut': f.laut, '--dunkel': f.tinte } as CSSProperties
-})()
+/** Die Farben der Seite. Alle kommen von Plakaten, in der Mitte und am Schluss vom ausgesuchten Stil. */
+export function farben(stil?: StilId) {
+  const f = palette(stil ?? NACHTSCHICHT.stil, 0)
+  return {
+    '--anfang': palette(stil ?? ANFANG, 0).grund, '--auf-anfang': aufFarbe(palette(stil ?? ANFANG, 0).grund),
+    '--grund': f.grund, '--auf-grund': aufFarbe(f.grund), '--laut': f.laut, '--auf-laut': aufFarbe(f.laut),
+    // Auf dem Band steht dunkle Schrift, im Abend steht diese Farbe auf fast Schwarz.
+    '--hell': kontrast(TINTE, f.laut) >= 4.5 ? f.laut : kontrast(TINTE, f.grund) >= 4.5 ? f.grund : f.tinte,
+  }
+}
+const FEST = { '--rot': palette('haende', 0).grund, '--rosa': palette('chrom', 0).grund, '--gelb': palette('echo', 0).laut, '--dunkel': palette('echo', 0).tinte }
+export const seitenfarben = { ...FEST, ...farben() } as CSSProperties
 
 export function Landing() {
   return (
-    <div className="landing" style={farben}>
+    <div className="landing" style={seitenfarben}>
       <a className="sprung" href="#inhalt">{t('kopf.sprung')}</a>
       <main id="inhalt" tabIndex={-1}>
         <div className="l-geschichte">
@@ -76,10 +102,9 @@ export function Landing() {
             </section>
             <div className="l-plakat"><div className="l-stapel" data-insel="plakat"><Stapel /></div></div>
             <ol className="l-schritte">
-              {([1, 2, 3, 4, 5] as const).map((k) => <li key={k} className={`l-schritt-${k}`}><div><h2>{t(`landing.s${k}`, { ziel: ZIEL })}</h2><p>{t(`landing.s${k}t`, { ziel: ZIEL })}</p></div></li>)}
+              {([2, 3, 4, 5] as const).map((k) => <li key={k} className={`l-schritt-${k}`}><div><h2>{t(`landing.s${k}`, { ziel: ZIEL })}</h2><p>{t(`landing.s${k}t`, { ziel: ZIEL })}</p>{k === 3 && <div className="l-stile" data-insel="stile" />}</div></li>)}
             </ol>
           </div>
-          <div className="l-flut" aria-hidden="true" />
           <div className="l-band" aria-hidden="true"><p><span className="l-zahl" />{t('landing.band', { ziel: ZIEL })}</p><Marke zeile /></div>
         </div>
 

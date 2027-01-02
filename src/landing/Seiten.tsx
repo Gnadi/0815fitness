@@ -1,12 +1,12 @@
 import { BETREIBER, SEITEN } from '../config/betreiber'
 import { t } from '../locales'
 import { Marke } from '../marke/Marke'
-import { farben } from './Landing'
+import { seitenfarben } from './Landing'
 
 /** Hierher führt der Link aus der Bestätigungsmail. Ohne JavaScript zeigt die Seite auch, ob das Eintragen geklappt hat. */
 export function Warteliste() {
   return (
-    <main className="landing l-text" style={farben}>
+    <main className="landing l-text l-bunt" style={seitenfarben}>
       <a className="l-logo" href={SEITEN.start}><Marke zeile /></a>
       <section className="l-stand"><h1>{t('liste.fix')}</h1><p>{t('liste.fix_text')}</p></section>
       <section className="l-stand" id="post"><h1>{t('liste.post')}</h1><p>{t('liste.post_text')}</p></section>
@@ -19,7 +19,7 @@ export function Warteliste() {
 export function Recht() {
   const { name, anschrift, mail } = BETREIBER.verantwortlich
   return (
-    <main className="landing l-text" style={farben}>
+    <main className="landing l-text" style={seitenfarben}>
       <a className="l-logo" href={SEITEN.start}><Marke zeile /></a>
       <h1>{t('recht.titel')}</h1>
       <h2>{t('recht.wer')}</h2>

@@ -114,9 +114,8 @@ export const de = {
   landing: {
     text: 'Du suchst vier bis acht Artists aus und bekommst dein eigenes Plakat. Sind {{ziel}} Leute dabei, legt ein DJ in einem Club in {{ort}} einen Abend lang ihre Musik auf. Die Artists treten nicht selbst auf.',
     demo: 'Demo ausprobieren', stand: 'Creators ist im Aufbau. Artists, Stimmen und Abende auf dieser Seite sind erfunden.', band: ' von {{ziel}} dabei',
-    s1: 'Du fängst mit einem Namen an', s1t: 'Wen willst du einen ganzen Abend lang hören? Der erste Name füllt das Plakat.',
     s2: 'Mit jedem Namen setzt sich das Plakat neu', s2t: 'Vier bis acht Artists haben Platz. Bis zu drei Freunde bauen mit und stehen mit dir auf dem Plakat.',
-    s3: 'Du wählst, wie es aussieht', s3t: 'Es gibt fünf Stile mit je drei Farben. Gib der Nacht noch einen Namen und schick das Plakat herum.',
+    s3: 'Du wählst, wie es aussieht', s3t: 'Es gibt fünf Stile mit je drei Farben. Gib der Nacht noch einen Namen und schick das Plakat herum.', stile: 'Tipp einen Stil an:',
     s4: 'Andere sagen „Bin dabei“', s4t: 'Abstimmen ist gratis. Jede Stimme füllt das Band am unteren Rand ein Stück weiter.',
     s5: 'Mit {{ziel}} Stimmen ist der Abend fix', s5t: 'Dein Plakat bekommt ein Datum und den Sticker „Findet statt“. Wer abgestimmt hat, darf 48 Stunden vor allen anderen buchen.',
     abend: 'Ein DJ legt dein Line-up auf', abend_text: 'Die Timetable hängt groß im Club. Du weißt also, wann deine Lieblinge dran sind.',

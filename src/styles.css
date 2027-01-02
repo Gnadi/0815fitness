@@ -1,4 +1,4 @@
-/* Die Seite selbst ist weiß mit dunkler Schrift. Farbe kommt immer vom Plakat: --grund und --laut setzt farbenVon(). */
+/* Die Demo ist weiß mit dunkler Schrift, die Landingpage farbig (landing.css). Farbe kommt immer vom Plakat: --grund und --laut setzt farbenVon(). */
 :root {
   --tinte: #16081f; --leise: #5d5266; --linie: #dcd7e2; --flaeche: #f3f1f6; --blau: #3a2bff;
   --rand: clamp(16px, 4vw, 48px); --demo: 104px;

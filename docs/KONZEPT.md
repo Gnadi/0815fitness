@@ -129,7 +129,7 @@ damit eine Änderung sofort gilt.
 
 | Adresse | Inhalt |
 |---|---|
-| `/` | Landingpage: Ein Plakat entsteht beim Scrollen, sammelt Stimmen und wird zum Abend. Wer einen Namen eintippt, nimmt ihn in die Demo mit |
+| `/` | Landingpage: Ein Plakat entsteht beim Scrollen, sammelt Stimmen und wird zum Abend. Wer einen Stil antippt, färbt die Seite um. Wer einen Namen eintippt, nimmt ihn in die Demo mit |
 | `/demo` | Idee in einem Satz, beliebte Plakate, nächste Nacht, drei Schritte |
 | `/warteliste` | Bestätigung nach dem Klick in der E-Mail |
 | `/datenschutz` | Impressum und Datenschutz der Website |
